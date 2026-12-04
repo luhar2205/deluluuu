@@ -57,7 +57,7 @@
     <label class="etq" for="vozes">escolhe uma voz da tua conta</label>
     <select id="vozes"><option value="">salva a chave pra carregar as vozes…</option></select>
     <label class="etq" for="vozid">ou cola o ID de uma voz (Voice Library)</label>
-    <input id="vozid" placeholder="ex.: 21m00Tcm4TlvDq8ikWAM">
+    <input id="vozid" placeholder="cola o link ou o ID da voz">
     <div class="reguas">
       <label>estabilidade <span id="vEst">0.35</span><input id="est" type="range" min="0" max="1" step=".05" value=".35"></label>
       <label>semelhança <span id="vSem">0.8</span><input id="sem" type="range" min="0" max="1" step=".05" value=".8"></label>
@@ -87,7 +87,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 async function eleven(caminho, opcoes = {}) {
   const key = localStorage.getItem(K11); if (!key) throw new Error('falta a chave da ElevenLabs');
   const r = await fetch('https://api.elevenlabs.io' + caminho, { ...opcoes, headers: { 'xi-api-key': key, ...(opcoes.headers || {}) } });
-  if (!r.ok) { let m = r.status; try { m = (await r.json()).detail?.message || m; } catch {} throw new Error('ElevenLabs: ' + m); }
+  if (!r.ok) { let m = r.status; if (r.status === 404 && caminho.includes('text-to-speech')) throw new Error('voz não encontrada na tua conta. abre a voz no site da ElevenLabs, clica em "Add to my voices" e escolhe ela na lista'); try { m = (await r.json()).detail?.message || m; } catch {} throw new Error('ElevenLabs: ' + m); }
   return r;
 }
 async function carregarVozes() {
@@ -99,7 +99,7 @@ async function carregarVozes() {
     $('#st11').innerHTML = `<span class="ok">conectado ✓</span> ${d.voices.length} vozes na conta`;
   } catch (e) { $('#st11').innerHTML = `<span class="erro">${esc(e.message)}</span>`; }
 }
-const vozAtual = () => $('#vozid').value.trim() || $('#vozes').value;
+const vozAtual = () => { const v = $('#vozid').value.trim(); if (v) { const m = v.match(/([A-Za-z0-9]{20})(?:[/?#]|$)/); return m ? m[1] : v; } return $('#vozes').value; };
 async function falar(texto) {
   const v = vozAtual(); if (!v) throw new Error('escolhe uma voz primeiro'); localStorage.setItem(KVOZ, v);
   const r = await eleven(`/v1/text-to-speech/${v}?output_format=mp3_44100_128`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
