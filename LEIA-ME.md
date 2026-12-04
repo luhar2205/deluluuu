@@ -1,17 +1,23 @@
 # The Delulu Labs — portfólio
 
-Site estático (HTML, CSS, JS, WebP). Não precisa de build.
+Site estático (HTML, CSS e JS puros). Não precisa instalar nada nem compilar.
 
-## Trocar textos, links e imagens
-1. Edite `conteudo.json` (e-mail, Instagram, TikTok estão marcados com PREENCHER).
-2. Rode `python3 montar.py` (precisa de Python 3 + Pillow) para gerar o `index.html` de novo.
+## Editar sem depender de ninguém
+1. Abra o site com `#editar` no fim do endereço (ex.: `https://luhar2205.github.io/deluluuu/#editar`),
+   ou aperte **Ctrl + Shift + E**, ou dê **três cliques no morceguinho** do rodapé.
+2. Clique em qualquer texto para escrever por cima. Clique em qualquer imagem (ou espaço reservado) para trocar.
+3. **Listas e dados**: adicionar/remover fotos, logos, campanhas, sites (com o link do site vivo), cases;
+   e-mail, WhatsApp, Instagram, TikTok, vídeo de apresentação.
+4. Tudo fica salvo como rascunho no seu navegador. Para publicar de verdade:
+   **Baixar content.json** → no GitHub, *Add file → Upload files* → solte o `content.json` → *Commit*.
+5. Fotos novas: suba em `media/` no GitHub e use o caminho (ex.: `media/ensaio-01.webp`).
+   Dá pra escolher do computador também, mas aí a foto fica dentro do content.json (pesa).
 
-## Ver no computador
-`python3 -m http.server 8080` dentro desta pasta e abra http://localhost:8080
+Textos que começam com `[preencher` aparecem tracejados: são espaços reservados.
 
-## Publicar
-GitHub Pages: suba os arquivos de dentro da pasta num repositório → Settings → Pages → branch main, pasta /.
-Netlify: arraste a pasta em app.netlify.com/drop.
+## Estrutura
+- `content.json` — todo o texto, links e imagens
+- `app.js` — animações e montagem das seções · `editor.js` — modo edição
+- `media/logo/` — o logo separado em camadas (base + fadas, sóis, estrelas, morcego) e `mapa.json` com as posições
 
-Fontes: Bricolage Grotesque, Instrument Sans e Newsreader (Google Fonts, OFL), servidas pelo próprio site.
-Rolagem suave: Lenis (MIT).
+Fontes: Unbounded, Geist e Geist Mono (Google Fonts, OFL), servidas pelo próprio site. Rolagem suave: Lenis (MIT).

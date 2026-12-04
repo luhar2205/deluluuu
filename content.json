@@ -1,0 +1,134 @@
+{
+  "meta": {
+    "titulo": "The Delulu Labs · Harley Luiz",
+    "descricao": "Laboratório criativo de Harley Luiz: campanha, identidade visual, fotografia, sites com movimento e IA. Vitória (ES)."
+  },
+  "contato": {
+    "email": "[preencher: seu e-mail]",
+    "whatsapp": "",
+    "instagram": "",
+    "tiktok": "",
+    "disponibilidade": "Aberto a freelas e estágio em 2027"
+  },
+  "hero": {
+    "linha": "laboratório criativo de Harley Luiz",
+    "apoio": "Campanha, identidade, fotografia e sites que se mexem. Ideia meio delirante, entrega pé no chão.",
+    "botao1": "Ver trabalhos",
+    "botao2": "Me chama"
+  },
+  "sobre": {
+    "oi": "oi, eu sou o",
+    "nome": "Harley",
+    "papeis": ["diretor de arte", "fotógrafo", "publicitário em formação", "criador de sites com motion", "parceiro de IA"],
+    "bio": [
+      "Estudo Publicidade e Propaganda na UVV, em Vitória, como bolsista ProUni. Venho da fotografia, do vídeo e da música, e tenho mania de transformar trabalho de faculdade em projeto de verdade.",
+      "O Delulu Labs é o laboratório onde eu testo ideias, erro rápido e assino o que dá certo. Tudo aqui foi feito pensando em quem vai receber do outro lado."
+    ],
+    "foto": "media/harley.webp",
+    "video": "",
+    "selos": ["Publicidade e Propaganda · UVV", "Direção de arte", "Fotografia", "Vídeo", "Design", "IA no processo"]
+  },
+  "cartela": {
+    "titulo": "Escolhe uma carta",
+    "apoio": "Cada porta abre um jeito diferente de ver o trabalho.",
+    "portas": [
+      { "id": "fotos", "nome": "Fotos & ensaios", "descricao": "Luz, retrato e produto", "cor": "#FF8AD4", "sprite": "fada-rosa" },
+      { "id": "identidades", "nome": "Logos & identidade", "descricao": "Marcas com brand book", "cor": "#FFE76A", "sprite": "sol-amarelo" },
+      { "id": "campanhas", "nome": "Campanhas", "descricao": "Conceito, OOH e social", "cor": "#9EE6FF", "sprite": "sol-rosa" },
+      { "id": "sites", "nome": "Sites vivos", "descricao": "Abre e navega aqui dentro", "cor": "#2BF02B", "sprite": "fada-unicornio" }
+    ]
+  },
+  "fotos": [
+    { "src": "media/foto-rembrandt.webp", "titulo": "Rembrandt", "legenda": "Exercício de aula: uma luz lateral, fundo preto." },
+    { "src": "media/foto-photopets.webp", "titulo": "Photopets", "legenda": "Retrato noturno em P&B, o pet como personagem." },
+    { "src": "media/foto-ebla.webp", "titulo": "Ebla", "legenda": "Produto de skincare. A marca viu e respondeu o story." },
+    { "src": "media/harley.webp", "titulo": "Autorretrato", "legenda": "Ensaio no veludo vermelho." },
+    { "src": "", "titulo": "[preencher: nome do ensaio]", "legenda": "[preencher: uma linha sobre a foto]" },
+    { "src": "", "titulo": "[preencher: nome do ensaio]", "legenda": "[preencher: uma linha sobre a foto]" }
+  ],
+  "identidades": [
+    { "src": "media/brasa.webp", "nome": "Brasa & Beef", "tipo": "Casa de carnes · 2026", "texto": "Selo de açougue tradicional, couro, cobre e madeira." },
+    { "src": "media/orion.webp", "nome": "Orion", "tipo": "Centro de imagem odontológica · 2026", "texto": "Efeito de raio-x do dente recriado à mão no Photoshop." },
+    { "src": "media/levve.webp", "nome": "Levve", "tipo": "Limpeza e cuidados · 2026", "texto": "Os dois v viram uma onda: Você vive. A Levve cuida!" },
+    { "src": "media/radio-1.webp", "nome": "Rádio Cidade 97.7", "tipo": "Identidade · projeto UVV · 2026", "texto": "Escolhida como a identidade oficial do projeto." },
+    { "src": "", "nome": "[preencher: marca]", "tipo": "[preencher: segmento · ano]", "texto": "[preencher: a ideia em uma linha]" }
+  ],
+  "campanhas": [
+    { "src": "media/lecard-menina.webp", "nome": "Toda hora tem LeCard", "tipo": "OOH · Maely 2026", "texto": "1º lugar no Desafio do Universo OOH." },
+    { "src": "media/radio-2.webp", "nome": "Toca aqui, toca na Cidade", "tipo": "Rádio Cidade 97.7 · 2026", "texto": "Sistema visual, brand persona e editorias." },
+    { "src": "media/coisas-naturais.webp", "nome": "Coisas Naturais", "tipo": "Cais das Artes · 2026", "texto": "Key visual brutalista para o evento." },
+    { "src": "media/grindr-capa.webp", "nome": "Planeta Grindr", "tipo": "Análise de redes · 2026", "texto": "A marca que responde como gente." }
+  ],
+  "sites": [
+    { "nome": "Planeta Grindr", "url": "https://skaladanilo-gif.github.io/apresentacao/", "descricao": "Análise de redes do Grindr em formato de site.", "credito": "Grupo UVV · site publicado por Danilo Santos" },
+    { "nome": "delulu · cartas na mesa", "url": "https://luhar2205.github.io/dwwddw/", "descricao": "Portfólio editorial em revista 3D: abre a caixa e folheia.", "credito": "Harley Luiz" },
+    { "nome": "[preencher: Rádio Cidade]", "url": "", "descricao": "[preencher: cola aqui o link do site da Rádio Cidade]", "credito": "" }
+  ],
+  "cases": [
+    {
+      "id": "lecard", "nome": "LeCard", "titulo": "Toda hora tem LeCard.", "tipo": "Campanha OOH", "ano": "2026",
+      "capa": "media/lecard-civil.webp",
+      "brief": "Fazer um cartão multibenefício ser lembrado na rua, em poucos segundos de leitura.",
+      "ideia": "A rotina muda e a escolha muda junto: cada hora do dia vira uma pergunta, e a resposta é sempre LeCard.",
+      "papel": "Direção de arte e produção das peças, em dupla com Danilo Costa dos Santos.",
+      "resultado": "1º lugar no Desafio do Universo OOH (Circuito Acadêmico Maely 2026) e viagem ao OOH Summit Brasil 2027.",
+      "link": "", "linkTexto": "Ver peças"
+    },
+    {
+      "id": "radio", "nome": "Rádio Cidade 97.7", "titulo": "Toca aqui, toca na Cidade.", "tipo": "Identidade visual", "ano": "2026",
+      "capa": "media/radio-5.webp",
+      "brief": "Renovar a cara de uma rádio local para falar com quem cresceu no feed.",
+      "ideia": "Ondas sonoras viram forma, cor e ritmo. A Cida, brand persona inspirada na DJ Malu, apresenta a rádio.",
+      "papel": "Identidade e sistema visual com o grupo: Gyovanna Blunck, Elisa Padovani, Danilo Santos e Camilly Brás.",
+      "resultado": "Escolhida como a identidade oficial que os outros grupos seguem. O dono da rádio já pensa em aplicar.",
+      "link": "", "linkTexto": "Ver o site"
+    },
+    {
+      "id": "grindr", "nome": "Planeta Grindr", "titulo": "A marca que responde como gente.", "tipo": "Análise de redes", "ano": "2026",
+      "capa": "media/grindr-numeros.webp",
+      "brief": "Entender por que o perfil do Grindr funciona quando o app quase não aparece.",
+      "ideia": "Apresentar a análise como se fosse o próprio app: notificação, conversa e números de auditório.",
+      "papel": "Análise e apresentação em grupo (Gyovanna Blunck, Elisa Padovani, Danilo Santos e Camilly Brás).",
+      "resultado": "Leitura em 3 achados: comunidade no centro, meme como posicionamento e quadro fixo como hábito.",
+      "link": "https://skaladanilo-gif.github.io/apresentacao/", "linkTexto": "Ver site vivo"
+    },
+    {
+      "id": "novo", "nome": "[preencher: projeto]", "titulo": "[preencher: frase do case]", "tipo": "[preencher: tipo]", "ano": "2027",
+      "capa": "",
+      "brief": "[preencher: qual era o problema]",
+      "ideia": "[preencher: a sacada]",
+      "papel": "[preencher: o que você fez]",
+      "resultado": "[preencher: o que aconteceu]",
+      "link": "", "linkTexto": "Ver projeto"
+    }
+  ],
+  "ia": {
+    "titulo": "Feito com IA. Dirigido por gente.",
+    "apoio": "Uso inteligência artificial como estagiário muito rápido: ele gera, eu escolho, corrijo e assino. A direção é sempre humana.",
+    "passos": [
+      { "t": "Ideia e referência", "d": "Começa no caderno e no repertório. A IA entra para expandir rotas, não para decidir." },
+      { "t": "Geração e teste", "d": "Moodboards, mockups, variações e protótipos em código em horas, não em semanas." },
+      { "t": "Direção de arte", "d": "Escolho, corto, corrijo mãos, logos e textos. Nada sai sem revisão." },
+      { "t": "Acabamento", "d": "Grid, tipografia, sangria e arquivo fechado, como peça de verdade." }
+    ],
+    "antes": "",
+    "depois": "",
+    "legendaAntes": "[preencher: o que a IA gerou]",
+    "legendaDepois": "[preencher: como ficou depois da direção]",
+    "exemplos": [
+      "Cartas do portfólio compostas com IA a partir dos personagens desenhados pelo Keven Macedo",
+      "Sites interativos como este, escritos em código com auxílio de IA",
+      "[preencher: outro exemplo]"
+    ]
+  },
+  "lab": {
+    "titulo": "Laboratório",
+    "apoio": "Brinca com os bichinhos do logo: arrasta, joga e faz um pedido."
+  },
+  "fecho": {
+    "titulo": "Bora ser delulu junto?",
+    "apoio": "Campanha, marca, ensaio ou aquele site que ninguém teve coragem de fazer.",
+    "botao": "Copiar meu e-mail"
+  },
+  "rodape": "© 2027 Harley Luiz · The Delulu Labs · Feito em código, com fadas e um pouco de IA"
+}

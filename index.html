@@ -4,205 +4,61 @@
 <script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Delulu Labs · Harley Luiz — direção de arte, campanha e fotografia</title>
-<meta name="description" content="Portfólio do The Delulu Labs, estúdio-laboratório de Harley Luiz: campanhas, identidades visuais e fotografia publicitária. Publicidade e Propaganda na UVV, Vitória (ES).">
-<meta property="og:title" content="The Delulu Labs · Harley Luiz — direção de arte, campanha e fotografia">
-<meta property="og:description" content="Portfólio do The Delulu Labs, estúdio-laboratório de Harley Luiz: campanhas, identidades visuais e fotografia publicitária. Publicidade e Propaganda na UVV, Vitória (ES).">
-<meta property="og:image" content="media/lecard-menina.webp">
-<meta name="theme-color" content="#111010">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23E8265E%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 font-family=%27Arial Black,Arial%27 font-weight=%27900%27 text-anchor=%27middle%27 fill=%27%23fff%27%3Ed%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<title>The Delulu Labs · Harley Luiz</title>
+<meta name="description" content="Laboratório criativo de Harley Luiz: campanha, identidade visual, fotografia, sites com movimento e IA.">
+<meta property="og:title" content="The Delulu Labs · Harley Luiz">
+<meta property="og:image" content="media/logo/logo.webp">
+<meta name="theme-color" content="#CBBDFF">
+<link rel="icon" href="media/logo/estrela-1.webp">
+<link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/logo/logo-base.webp" as="image">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="vendor/lenis.css">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<a class="pular" href="#trabalhos">Pular para os trabalhos</a>
+<a class="pular" href="#cartela">Pular para os trabalhos</a>
+<canvas class="poeira" aria-hidden="true"></canvas>
 
-<header class="nav">
-  <a class="nav__marca" href="#topo">The Delulu Labs</a>
-  <nav aria-label="Seções"><a href="#trabalhos">Trabalhos</a><a href="#fotografia">Fotografia</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
-  <span class="nav__status"><i aria-hidden="true"></i>Aberto a projetos</span>
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#entrada" aria-label="The Delulu Labs, início"><img src="media/logo/logo.webp" alt="" width="1640" height="856"></a>
+  <nav aria-label="Seções">
+    <a href="#oi">Oi</a><a href="#cartela">Trabalhos</a><a href="#cases">Cases</a><a href="#ia">IA</a><a href="#lab">Lab</a><a href="#contato" class="nav__cta">Me chama</a>
+  </nav>
 </header>
-<div class="cortina" aria-hidden="true"><span class="cortina__marca">delulu<em>labs</em></span><span class="cortina__num">0</span></div>
+
 <main id="conteudo">
-<section class="heroi palco" id="topo" aria-label="Apresentação">
-  <div class="palco__fixo heroi__fixo">
-    <div class="heroi__cartas" aria-hidden="true">
-      <figure class="carta" data-k="0"><img src="media/lecard-menina.webp" alt="Outdoor LeCard" class="" loading="eager" decoding="async" width="2400" height="800"></figure><figure class="carta" data-k="1"><img src="media/radio-2.webp" alt="Rádio Cidade" class="" loading="eager" decoding="async" width="1920" height="1089"></figure><figure class="carta" data-k="2"><img src="media/foto-rembrandt.webp" alt="Retrato em luz Rembrandt" class="" loading="eager" decoding="async" width="1400" height="2050"></figure><figure class="carta" data-k="3"><img src="media/orion.webp" alt="Identidade Orion" class="" loading="eager" decoding="async" width="1320" height="743"></figure><figure class="carta" data-k="4"><img src="media/grindr-capa.webp" alt="Análise Grindr" class="" loading="lazy" decoding="async" width="1920" height="1080"></figure><figure class="carta" data-k="5"><img src="media/foto-photopets.webp" alt="Ensaio Photopets" class="" loading="lazy" decoding="async" width="2000" height="1333"></figure><figure class="carta" data-k="6"><img src="media/coisas-naturais.webp" alt="Coisas Naturais" class="" loading="lazy" decoding="async" width="1320" height="660"></figure>
+  <section class="entrada" id="entrada" aria-label="The Delulu Labs">
+    <div class="entrada__ceu" aria-hidden="true"></div>
+    <h1 class="entrada__logo" id="logo"><span class="sr">The Delulu Labs</span></h1>
+    <div class="entrada__texto">
+      <p class="entrada__linha" data-k="hero.linha"></p>
+      <p class="entrada__apoio" data-k="hero.apoio"></p>
+      <div class="entrada__botoes">
+        <a class="botao botao--preto" href="#cartela" data-k="hero.botao1"></a>
+        <a class="botao botao--branco" href="#contato" data-k="hero.botao2"></a>
+      </div>
     </div>
-    <div class="heroi__texto">
-      <p class="kicker heroi__kicker">Estúdio-laboratório de Harley Luiz · Vitória, ES</p>
-      <h1 class="heroi__titulo"><span class="heroi__l1">Delírio com</span> <span class="heroi__l2">direção de arte.</span></h1>
-      <p class="heroi__apoio">Campanhas, identidades e fotografia de quem leva a ideia a sério, mesmo quando ela começa meio delulu.</p>
-    </div>
-    <ul class="heroi__meta"><li>Portfólio 2026</li><li>Publicidade e Propaganda · UVV</li><li>Role para entrar</li></ul>
-  </div>
-</section>
-<div class="letreiro" aria-label="Direção de arte · Campanha · Identidade visual · Fotografia publicitária · Estratégia de redes · Conceito">
-  <div class="letreiro__trilho" aria-hidden="true"><span class="letreiro__item">Direção de arte</span><span class="letreiro__sep" aria-hidden="true">✳</span><span class="letreiro__item">Campanha</span><span class="letreiro__sep" aria-hidden="true">✳</span><span class="letreiro__item">Identidade visual</span><span class="letreiro__sep" aria-hidden="true">✳</span><span class="letreiro__item">Fotografia publicitária</span><span class="letreiro__sep" aria-hidden="true">✳</span><span class="letreiro__item">Estratégia de redes</span><span class="letreiro__sep" aria-hidden="true">✳</span><span class="letreiro__item">Conceito</span><span class="letreiro__sep" aria-hidden="true">✳</span><span class="letreiro__item">Direção de arte</span><span class="letreiro__sep" aria-hidden="true">✳</span><span class="letreiro__item">Campanha</span><span class="letreiro__sep" aria-hidden="true">✳</span><span class="letreiro__item">Identidade visual</span><span class="letreiro__sep" aria-hidden="true">✳</span><span class="letreiro__item">Fotografia publicitária</span><span class="letreiro__sep" aria-hidden="true">✳</span><span class="letreiro__item">Estratégia de redes</span><span class="letreiro__sep" aria-hidden="true">✳</span><span class="letreiro__item">Conceito</span><span class="letreiro__sep" aria-hidden="true">✳</span><span class="letreiro__item">Direção de arte</span><span class="letreiro__sep" aria-hidden="true">✳</span><span class="letreiro__item">Campanha</span><span class="letreiro__sep" aria-hidden="true">✳</span><span class="letreiro__item">Identidade visual</span><span class="letreiro__sep" aria-hidden="true">✳</span><span class="letreiro__item">Fotografia publicitária</span><span class="letreiro__sep" aria-hidden="true">✳</span><span class="letreiro__item">Estratégia de redes</span><span class="letreiro__sep" aria-hidden="true">✳</span><span class="letreiro__item">Conceito</span><span class="letreiro__sep" aria-hidden="true">✳</span></div>
-</div>
-<section class="manifesto" id="labs" aria-label="Manifesto">
-  <p class="kicker">The Delulu Labs</p>
-  <p class="manifesto__texto" data-revela data-mascara>O The Delulu Labs é onde eu testo, erro e assino. Cada projeto começa num insight de gente de verdade e termina numa peça que dá pra defender: com conceito, grid e acabamento.</p>
-  <ul class="numeros"><li data-revela style="--d:0"><strong>1º</strong><span>lugar no Desafio do Universo OOH, Circuito Acadêmico Maely 2026</span></li><li data-revela style="--d:1"><strong>3</strong><span>identidades visuais com brand book entregues para a mesma rede em 2026</span></li><li data-revela style="--d:2"><strong>97.7</strong><span>identidade escolhida como oficial no projeto Rádio Cidade FM</span></li></ul>
-</section>
-<section class="reel palco" id="trabalhos" aria-label="Trabalhos selecionados" style="--n:5">
-  <div class="palco__fixo reel__fixo">
-    <header class="reel__topo">
-      <h2 class="reel__titulo">Trabalhos <em>selecionados</em></h2>
-      <p class="reel__contador"><span class="reel__atual">01</span> / 05</p>
-    </header>
-    <div class="reel__trilho">
-      <a class="reel__card" href="#case-lecard" style="--cor:#F5C400">
-        <div class="reel__img"><img src="media/lecard-menina.webp" alt="LeCard" class="" loading="lazy" decoding="async" width="2400" height="800"></div>
-        <div class="reel__info">
-          <span class="reel__num">01</span>
-          <span class="reel__nome">LeCard</span>
-          <span class="reel__tipo">Campanha OOH · 2026</span>
-        </div>
-      </a>
-      <a class="reel__card" href="#case-radio" style="--cor:#2F44FF">
-        <div class="reel__img"><img src="media/radio-2.webp" alt="Rádio Cidade 97.7" class="" loading="lazy" decoding="async" width="1920" height="1089"></div>
-        <div class="reel__info">
-          <span class="reel__num">02</span>
-          <span class="reel__nome">Rádio Cidade 97.7</span>
-          <span class="reel__tipo">Identidade visual · 2026</span>
-        </div>
-      </a>
-      <a class="reel__card" href="#case-rede" style="--cor:#1E3A8A">
-        <div class="reel__img"><img src="media/orion.webp" alt="Brasa &amp; Beef · Orion · Levve" class="" loading="lazy" decoding="async" width="1320" height="743"></div>
-        <div class="reel__info">
-          <span class="reel__num">03</span>
-          <span class="reel__nome">Brasa &amp; Beef · Orion · Levve</span>
-          <span class="reel__tipo">Identidades + brand books · 2026</span>
-        </div>
-      </a>
-      <a class="reel__card" href="#case-grindr" style="--cor:#FFCC00">
-        <div class="reel__img"><img src="media/grindr-capa.webp" alt="Planeta Grindr" class="" loading="lazy" decoding="async" width="1920" height="1080"></div>
-        <div class="reel__info">
-          <span class="reel__num">04</span>
-          <span class="reel__nome">Planeta Grindr</span>
-          <span class="reel__tipo">Análise de redes · 2026</span>
-        </div>
-      </a>
-      <a class="reel__card" href="#case-coisas" style="--cor:#E3261C">
-        <div class="reel__img"><img src="media/coisas-naturais.webp" alt="Coisas Naturais" class="" loading="lazy" decoding="async" width="1320" height="660"></div>
-        <div class="reel__info">
-          <span class="reel__num">05</span>
-          <span class="reel__nome">Coisas Naturais</span>
-          <span class="reel__tipo">Key visual · 2026</span>
-        </div>
-      </a>
-      <a class="reel__card reel__card--fim" href="#fotografia"><span>+ Fotografia</span><em>role para os cases</em></a>
-    </div>
-    <div class="reel__barra" aria-hidden="true"><span></span></div>
-  </div>
-</section>
-<article class="case" id="case-lecard" style="--cor:#F5C400">
-  <header class="case__topo">
-    <p class="case__indice"><span>01</span> Campanha OOH · 2026</p>
-    <h3 class="case__titulo" data-revela data-mascara>Toda hora tem LeCard.</h3>
-    <p class="case__nome">LeCard</p>
-  </header>
-  <figure class="case__capa" data-janela><img src="media/lecard-menina.webp" alt="LeCard · imagem principal" class="" loading="lazy" decoding="async" width="2400" height="800"></figure>
-  <div class="case__corpo">
-    <dl class="case__meta"><div><dt>Cliente</dt><dd>LeCard (briefing do Circuito Acadêmico Maely)</dd></div><div><dt>Dupla</dt><dd>Harley Luiz &amp; Danilo Costa dos Santos</dd></div><div><dt>Meu papel</dt><dd>Direção de arte e produção das peças</dd></div><div><dt>Resultado</dt><dd>1º lugar no Desafio do Universo OOH</dd></div></dl>
-    <div class="case__blocos"><div class="bloco" data-revela><h4>O desafio</h4><p>Fazer um cartão multibenefício ser lembrado na rua, em poucos segundos de leitura, sem cair no discurso genérico de vantagens.</p></div><div class="bloco" data-revela><h4>A ideia</h4><p>A rotina muda, a necessidade muda, e a escolha muda junto. Cada hora do dia vira uma pergunta: 7h, 12h, 18h30, 20h. A resposta é sempre a mesma: toda hora tem LeCard.</p></div><div class="bloco" data-revela><h4>O resultado</h4><p>Primeiro lugar no Desafio do Universo OOH 2026, com premiação no Makers, em Vitória, e viagem para o OOH Summit Brasil 2027, da Central de Outdoor, em São Paulo.</p></div></div>
-  </div>
-  <div class="case__galeria"><figure class="gal gal--largo" data-revela><img src="media/lecard-civil.webp" alt="Outdoor · o operário das 7h" class="" loading="lazy" decoding="async" width="2400" height="800"><figcaption>Outdoor · o operário das 7h</figcaption></figure><figure class="gal gal--meio" data-revela><img src="media/lecard-premio.webp" alt="Premiação do Circuito Acadêmico Maely 2026" class="" loading="lazy" decoding="async" width="1188" height="753"><figcaption>Premiação do Circuito Acadêmico Maely 2026</figcaption></figure><figure class="gal gal--meio" data-revela><img src="media/lecard-banner.webp" alt="Sistema de benefícios: mercado, refeição, combustível" class="" loading="lazy" decoding="async" width="1320" height="440"><figcaption>Sistema de benefícios: mercado, refeição, combustível</figcaption></figure></div>
-</article>
-<article class="case case--escuro" id="case-radio" style="--cor:#2F44FF">
-  <header class="case__topo">
-    <p class="case__indice"><span>02</span> Identidade visual · 2026</p>
-    <h3 class="case__titulo" data-revela data-mascara>Toca aqui, toca na Cidade.</h3>
-    <p class="case__nome">Rádio Cidade 97.7</p>
-  </header>
-  <figure class="case__capa" data-janela><img src="media/radio-2.webp" alt="Rádio Cidade 97.7 · imagem principal" class="" loading="lazy" decoding="async" width="1920" height="1089"></figure>
-  <div class="case__corpo">
-    <dl class="case__meta"><div><dt>Cliente</dt><dd>Rádio Cidade 97.7 FM (projeto UVV)</dd></div><div><dt>Grupo</dt><dd>Harley Luiz, Gyovanna Blunck, Elisa Padovani, Danilo Santos e Camilly Brás</dd></div><div><dt>Entregas</dt><dd>Sistema visual, brand persona, editorias e templates</dd></div><div><dt>Resultado</dt><dd>Escolhida como a identidade oficial que os outros grupos seguem</dd></div></dl>
-    <div class="case__blocos"><div class="bloco" data-revela><h4>O desafio</h4><p>Renovar a cara de uma rádio local para falar com quem cresceu no feed, sem perder o calor de quem ouve no carro, no bar e na feira.</p></div><div class="bloco" data-revela><h4>A ideia</h4><p>A cidade como pista: ondas sonoras viram forma, cor e ritmo. A Cida, brand persona inspirada na DJ Malu, apresenta a rádio, e as editorias Fofoca, Lançamento e No Radar organizam o feed.</p></div><div class="bloco" data-revela><h4>O resultado</h4><p>A proposta foi escolhida como a melhor da turma e virou o padrão do projeto. Na prévia, o dono da rádio já falou em aplicar o sistema.</p></div></div>
-  </div>
-  <div class="case__galeria"><figure class="gal gal--meio" data-revela><img src="media/radio-1.webp" alt="Assinatura e grafismo de ondas" class="" loading="lazy" decoding="async" width="1920" height="1089"><figcaption>Assinatura e grafismo de ondas</figcaption></figure><figure class="gal gal--meio" data-revela><img src="media/radio-4.webp" alt="Sistema: cores, tipografia e componentes" class="" loading="lazy" decoding="async" width="1920" height="1089"><figcaption>Sistema: cores, tipografia e componentes</figcaption></figure><figure class="gal gal--largo" data-revela><img src="media/radio-5.webp" alt="Editorias e posts" class="" loading="lazy" decoding="async" width="1920" height="1089"><figcaption>Editorias e posts</figcaption></figure><figure class="gal gal--largo" data-revela><img src="media/radio-pessoas.webp" alt="Aplicações em campo" class="" loading="lazy" decoding="async" width="1320" height="660"><figcaption>Aplicações em campo</figcaption></figure></div>
-</article>
-<article class="case" id="case-rede" style="--cor:#1E3A8A">
-  <header class="case__topo">
-    <p class="case__indice"><span>03</span> Identidades + brand books · 2026</p>
-    <h3 class="case__titulo" data-revela data-mascara>Três marcas, uma mesma rede.</h3>
-    <p class="case__nome">Brasa &amp; Beef · Orion · Levve</p>
-  </header>
-  <figure class="case__capa" data-janela><img src="media/orion.webp" alt="Brasa &amp; Beef · Orion · Levve · imagem principal" class="" loading="lazy" decoding="async" width="1320" height="743"></figure>
-  <div class="case__corpo">
-    <dl class="case__meta"><div><dt>Cliente</dt><dd>Rede de negócios de um mesmo grupo</dd></div><div><dt>Entregas</dt><dd>Três identidades visuais, cada uma com brand book completo</dd></div><div><dt>Ordem</dt><dd>Brasa &amp; Beef, depois Orion, depois Levve</dd></div><div><dt>Meu papel</dt><dd>Conceito, desenho de marca e aplicações</dd></div></dl>
-    <div class="case__blocos"><div class="bloco" data-revela><h4>Brasa &amp; Beef</h4><p>Casa de carnes com selo de açougue tradicional, couro, cobre e madeira. A marca precisava parecer que sempre esteve ali.</p></div><div class="bloco" data-revela><h4>Orion</h4><p>Centro de imagem odontológica. Não existia efeito pronto de raio-x do dente: estudei radiografias e recriei o efeito à mão no Photoshop.</p></div><div class="bloco" data-revela><h4>Levve</h4><p>Limpeza e cuidados, sem balde e sem splash. Os dois &quot;v&quot; viram uma onda contínua, e o slogan fecha a conta: Você vive. A Levve cuida!</p></div></div>
-  </div>
-  <div class="case__galeria"><figure class="gal gal--tres" data-revela><img src="media/brasa.webp" alt="Brasa &amp; Beef · aplicações" class="" loading="lazy" decoding="async" width="1207" height="680"><figcaption>Brasa &amp; Beef · aplicações</figcaption></figure><figure class="gal gal--tres" data-revela><img src="media/orion.webp" alt="Orion · ambiente e papelaria" class="" loading="lazy" decoding="async" width="1320" height="743"><figcaption>Orion · ambiente e papelaria</figcaption></figure><figure class="gal gal--tres" data-revela><img src="media/levve.webp" alt="Levve · uniforme e frota" class="" loading="lazy" decoding="async" width="1222" height="688"><figcaption>Levve · uniforme e frota</figcaption></figure></div>
-</article>
-<article class="case case--escuro" id="case-grindr" style="--cor:#FFCC00">
-  <header class="case__topo">
-    <p class="case__indice"><span>04</span> Análise de redes · 2026</p>
-    <h3 class="case__titulo" data-revela data-mascara>A marca que responde como gente.</h3>
-    <p class="case__nome">Planeta Grindr</p>
-  </header>
-  <figure class="case__capa" data-janela><img src="media/grindr-capa.webp" alt="Planeta Grindr · imagem principal" class="" loading="lazy" decoding="async" width="1920" height="1080"></figure>
-  <div class="case__corpo">
-    <dl class="case__meta"><div><dt>Objeto</dt><dd>Instagram e TikTok do Grindr, outubro de 2026</dd></div><div><dt>Grupo</dt><dd>Harley Luiz, Gyovanna Blunck, Elisa Padovani, Danilo Santos e Camilly Brás</dd></div><div><dt>Formato</dt><dd>Apresentação interativa em site</dd></div><div><dt>Leitura</dt><dd>Comunidade, cultura pop e quadros fixos</dd></div></dl>
-    <div class="case__blocos"><div class="bloco" data-revela><h4>A comunidade é a campanha</h4><p>Corpos, relações e vivências LGBTQIA+ no centro do feed, no lugar da foto publicitária tradicional. O público se reconhece antes de reconhecer a marca.</p></div><div class="bloco" data-revela><h4>Meme também é posicionamento</h4><p>Humor, cultura drag, música e collabs puxam alcance e identificação. A piada nasce do que o público já viveu, por isso circula.</p></div><div class="bloco" data-revela><h4>Quadro fixo cria hábito</h4><p>No TikTok, séries como Tap or Block, #MetOnGrindr e New Music FriGAY fazem o público voltar pelo próximo episódio.</p></div></div>
-  </div>
-  <div class="case__galeria"><figure class="gal gal--meio" data-revela><img src="media/grindr-numeros.webp" alt="Outubro em números" class="" loading="lazy" decoding="async" width="1920" height="1080"><figcaption>Outubro em números</figcaption></figure><figure class="gal gal--meio" data-revela><img src="media/grindr-comunidade.webp" alt="A comunidade no centro" class="" loading="lazy" decoding="async" width="1920" height="1080"><figcaption>A comunidade no centro</figcaption></figure><figure class="gal gal--largo" data-revela><img src="media/grindr-quadros.webp" alt="Quadros como série de TV" class="" loading="lazy" decoding="async" width="1920" height="1080"><figcaption>Quadros como série de TV</figcaption></figure></div>
-</article>
-<article class="case" id="case-coisas" style="--cor:#E3261C">
-  <header class="case__topo">
-    <p class="case__indice"><span>05</span> Key visual · 2026</p>
-    <h3 class="case__titulo" data-revela data-mascara>Cultura em volume máximo.</h3>
-    <p class="case__nome">Coisas Naturais</p>
-  </header>
-  <figure class="case__capa" data-janela><img src="media/coisas-naturais.webp" alt="Coisas Naturais · imagem principal" class="" loading="lazy" decoding="async" width="1320" height="660"></figure>
-  <div class="case__corpo">
-    <dl class="case__meta"><div><dt>Projeto</dt><dd>Coisas Naturais · Cais das Artes, Vitória</dd></div><div><dt>Com</dt><dd>Danilo Costa dos Santos</dd></div><div><dt>Entregas</dt><dd>Key visual e post de inauguração</dd></div><div><dt>Linguagem</dt><dd>Brutalista, tipografia em bloco</dd></div></dl>
-    <div class="case__blocos"><div class="bloco" data-revela><h4>A ideia</h4><p>Tratar o evento como cartaz de rua: letras em bloco, recortes e cor chapada para disputar atenção no feed como disputaria num muro.</p></div><div class="bloco" data-revela><h4>O sistema</h4><p>Um KV que se desdobra em atrações, food trucks e post de inauguração sem perder a gritaria organizada.</p></div></div>
-  </div>
-  <div class="case__galeria"><figure class="gal gal--largo" data-revela><img src="media/coisas-naturais.webp" alt="Key visual e desdobramentos" class="" loading="lazy" decoding="async" width="1320" height="660"><figcaption>Key visual e desdobramentos</figcaption></figure></div>
-</article>
-<section class="fotografia" id="fotografia" aria-label="Fotografia">
-  <header class="fotografia__topo">
-    <p class="kicker">06 · Fotografia publicitária</p>
-    <h2 class="fotografia__titulo" data-revela data-mascara>A luz é o roteiro.</h2>
-    <p class="fotografia__apoio" data-revela>Antes de apertar o botão, eu decido o que fica no escuro. Três ensaios, três quantidades de luz.</p>
-  </header>
-  <div class="fotografia__grade"><figure class="foto foto--largo" data-revela>
-      <div class="foto__img"><img src="media/foto-photopets.webp" alt="Photopets: Retrato noturno em preto e branco. O pet vem para a frente como personagem; o tutor fica na sombra." class="" loading="lazy" decoding="async" width="2000" height="1333"></div>
-      <figcaption><strong>Photopets</strong> Retrato noturno em preto e branco. O pet vem para a frente como personagem; o tutor fica na sombra.</figcaption></figure><figure class="foto foto--alto" data-revela>
-      <div class="foto__img"><img src="media/foto-rembrandt.webp" alt="Rembrandt: Exercício de aula: uma fonte só, lateral, fundo preto. O lenço de bolinhas vira o ponto mais claro." class="" loading="lazy" decoding="async" width="1400" height="2050"></div>
-      <figcaption><strong>Rembrandt</strong> Exercício de aula: uma fonte só, lateral, fundo preto. O lenço de bolinhas vira o ponto mais claro.</figcaption></figure><figure class="foto foto--largo" data-revela>
-      <div class="foto__img"><img src="media/foto-ebla.webp" alt="Ebla: Produto de skincare com pedra, madeira e folhagem. A própria marca viu e respondeu o story." class="" loading="lazy" decoding="async" width="2000" height="1417"></div>
-      <figcaption><strong>Ebla</strong> Produto de skincare com pedra, madeira e folhagem. A própria marca viu e respondeu o story.</figcaption></figure></div>
-</section>
-<section class="sobre" id="sobre" aria-label="Sobre">
-  <figure class="sobre__foto"><img src="media/harley.webp" alt="Harley Luiz, retrato" class="" loading="lazy" decoding="async" width="1300" height="1693"></figure>
-  <div class="sobre__texto">
-    <p class="kicker">Sobre</p>
-    <h2 class="sobre__titulo" data-revela data-mascara>Oi, eu sou o Harley.</h2>
-    <p class="sobre__p" data-revela>Estudo Publicidade e Propaganda na UVV, em Vitória, como bolsista ProUni, e moro em Cariacica (ES). Venho da fotografia, do vídeo, da música e da mania de transformar qualquer trabalho de faculdade em projeto de verdade.</p><p class="sobre__p" data-revela>O The Delulu Labs nasceu como esse laboratório: um lugar para mostrar o processo, os testes e os bastidores, além das peças finais.</p>
-    <div class="sobre__colunas">
-      <div><h4>O que eu faço</h4><ul class="lista"><li data-revela>Direção de arte</li><li data-revela>Campanha e conceito</li><li data-revela>Identidade visual e brand book</li><li data-revela>Fotografia publicitária</li><li data-revela>Estratégia e conteúdo para redes</li><li data-revela>Apresentações e sites interativos</li></ul></div>
-      <div><h4>Reconhecimento</h4><ul class="lista lista--ano"><li data-revela><span>2026</span>1º lugar · Desafio do Universo OOH, Circuito Acadêmico Maely</li><li data-revela><span>2026</span>Identidade oficial · projeto Rádio Cidade 97.7 FM, UVV</li><li data-revela><span>2027</span>OOH Summit Brasil, São Paulo · viagem do prêmio Maely</li></ul></div>
-    </div>
-  </div>
-</section>
-<section class="fecho" id="contato" aria-label="Contato">
-  <h2 class="fecho__titulo" data-revela data-mascara>Tem uma ideia meio delulu?</h2>
-  <p class="fecho__apoio" data-revela>Campanha, marca, ensaio ou aquele trabalho que precisa sair do óbvio. Me chama.</p>
-  <div class="fecho__acoes" data-revela>
-    <a class="botao" href="mailto:PREENCHER@email.com">Escrever para o Labs <span aria-hidden="true">→</span></a>
-    <a class="link" href="https://instagram.com/PREENCHER" target="_blank" rel="noopener">Instagram</a><a class="link" href="https://tiktok.com/@PREENCHER" target="_blank" rel="noopener">TikTok</a>
-  </div>
-</section>
-<footer class="rodape">
-  <p class="rodape__marca" aria-label="The Delulu Labs"><span class="rodape__linha">DELULU LABS</span></p>
-  <div class="rodape__pe"><span>© 2026 Harley Luiz · The Delulu Labs · Feito à mão, em código, no Espírito Santo</span><a href="#topo" class="link">Voltar ao topo ↑</a></div>
-</footer>
+    <p class="entrada__rolar" aria-hidden="true">role ✦</p>
+  </section>
+
+  <section class="oi" id="oi" aria-label="Apresentação"></section>
+  <div class="letreiro" aria-hidden="true"><div class="letreiro__trilho"></div></div>
+  <section class="cartela" id="cartela" aria-label="Trabalhos"></section>
+  <section class="cases" id="cases" aria-label="Cases"></section>
+  <section class="ia" id="ia" aria-label="Inteligência artificial"></section>
+  <section class="lab" id="lab" aria-label="Laboratório"></section>
+  <section class="contato" id="contato" aria-label="Contato"></section>
 </main>
+<footer class="rodape" id="rodape"></footer>
+
+<div class="sala" id="sala" role="dialog" aria-modal="true" aria-label="Trabalhos" hidden>
+  <div class="sala__fundo"></div>
+  <div class="sala__topo"><p class="sala__nome"></p><button class="sala__fechar" type="button" aria-label="Fechar">✕</button></div>
+  <div class="sala__corpo"></div>
+</div>
+<div class="aviso" role="status" aria-live="polite"></div>
+
 <script type="module" src="app.js"></script>
 </body>
 </html>
