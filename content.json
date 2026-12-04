@@ -1,134 +1,248 @@
 {
   "meta": {
-    "titulo": "The Delulu Labs · Harley Luiz",
-    "descricao": "Laboratório criativo de Harley Luiz: campanha, identidade visual, fotografia, sites com movimento e IA. Vitória (ES)."
+    "titulo": "the delulu labs · Harley Luiz — storymaker, fotografia, logo e redes sociais",
+    "descricao": "Storymaker de eventos, fotografia, identidade visual e redes sociais. Fotos e vídeos ilimitados do seu evento, prontos pra postar."
   },
   "contato": {
+    "whatsapp": "[preencher: DDD + número, só números. ex.: 27999999999]",
     "email": "[preencher: seu e-mail]",
-    "whatsapp": "",
-    "instagram": "",
-    "tiktok": "",
-    "disponibilidade": "Aberto a freelas e estágio em 2027"
+    "instagram": "[preencher: link do instagram]",
+    "tiktok": "[preencher: link do tiktok]",
+    "msg_padrao": "Oi Harley! Vim pelo site e queria um orçamento :)"
   },
   "hero": {
-    "linha": "laboratório criativo de Harley Luiz",
-    "apoio": "Campanha, identidade, fotografia e sites que se mexem. Ideia meio delirante, entrega pé no chão.",
-    "botao1": "Ver trabalhos",
-    "botao2": "Me chama"
+    "canto1": "the delulu labs — portfólio",
+    "canto2": "harley luiz",
+    "oi": "oi, tudo bem? eu sou o harley.",
+    "sub": "storymaker, fotógrafo e designer. eu registro o seu evento e cuido da sua marca.",
+    "cta1": "quero um orçamento",
+    "cta2": "ver trabalhos"
   },
-  "sobre": {
-    "oi": "oi, eu sou o",
-    "nome": "Harley",
-    "papeis": ["diretor de arte", "fotógrafo", "publicitário em formação", "criador de sites com motion", "parceiro de IA"],
-    "bio": [
-      "Estudo Publicidade e Propaganda na UVV, em Vitória, como bolsista ProUni. Venho da fotografia, do vídeo e da música, e tenho mania de transformar trabalho de faculdade em projeto de verdade.",
-      "O Delulu Labs é o laboratório onde eu testo ideias, erro rápido e assino o que dá certo. Tudo aqui foi feito pensando em quem vai receber do outro lado."
-    ],
-    "foto": "media/harley.webp",
-    "video": "",
-    "selos": ["Publicidade e Propaganda · UVV", "Direção de arte", "Fotografia", "Vídeo", "Design", "IA no processo"]
+  "manifesto": {
+    "antes": "seu evento e sua marca com cara de",
+    "marca": "postável.",
+    "texto": "você aproveita a festa ou toca o seu negócio. eu fico com a câmera, a ideia e o capricho. no final chega tudo pronto: bonito, organizado e do jeito que você imaginou (ou um pouquinho mais delulu)."
   },
-  "cartela": {
-    "titulo": "Escolhe uma carta",
-    "apoio": "Cada porta abre um jeito diferente de ver o trabalho.",
-    "portas": [
-      { "id": "fotos", "nome": "Fotos & ensaios", "descricao": "Luz, retrato e produto", "cor": "#FF8AD4", "sprite": "fada-rosa" },
-      { "id": "identidades", "nome": "Logos & identidade", "descricao": "Marcas com brand book", "cor": "#FFE76A", "sprite": "sol-amarelo" },
-      { "id": "campanhas", "nome": "Campanhas", "descricao": "Conceito, OOH e social", "cor": "#9EE6FF", "sprite": "sol-rosa" },
-      { "id": "sites", "nome": "Sites vivos", "descricao": "Abre e navega aqui dentro", "cor": "#2BF02B", "sprite": "fada-unicornio" }
-    ]
-  },
-  "fotos": [
-    { "src": "media/foto-rembrandt.webp", "titulo": "Rembrandt", "legenda": "Exercício de aula: uma luz lateral, fundo preto." },
-    { "src": "media/foto-photopets.webp", "titulo": "Photopets", "legenda": "Retrato noturno em P&B, o pet como personagem." },
-    { "src": "media/foto-ebla.webp", "titulo": "Ebla", "legenda": "Produto de skincare. A marca viu e respondeu o story." },
-    { "src": "media/harley.webp", "titulo": "Autorretrato", "legenda": "Ensaio no veludo vermelho." },
-    { "src": "", "titulo": "[preencher: nome do ensaio]", "legenda": "[preencher: uma linha sobre a foto]" },
-    { "src": "", "titulo": "[preencher: nome do ensaio]", "legenda": "[preencher: uma linha sobre a foto]" }
-  ],
-  "identidades": [
-    { "src": "media/brasa.webp", "nome": "Brasa & Beef", "tipo": "Casa de carnes · 2026", "texto": "Selo de açougue tradicional, couro, cobre e madeira." },
-    { "src": "media/orion.webp", "nome": "Orion", "tipo": "Centro de imagem odontológica · 2026", "texto": "Efeito de raio-x do dente recriado à mão no Photoshop." },
-    { "src": "media/levve.webp", "nome": "Levve", "tipo": "Limpeza e cuidados · 2026", "texto": "Os dois v viram uma onda: Você vive. A Levve cuida!" },
-    { "src": "media/radio-1.webp", "nome": "Rádio Cidade 97.7", "tipo": "Identidade · projeto UVV · 2026", "texto": "Escolhida como a identidade oficial do projeto." },
-    { "src": "", "nome": "[preencher: marca]", "tipo": "[preencher: segmento · ano]", "texto": "[preencher: a ideia em uma linha]" }
-  ],
-  "campanhas": [
-    { "src": "media/lecard-menina.webp", "nome": "Toda hora tem LeCard", "tipo": "OOH · Maely 2026", "texto": "1º lugar no Desafio do Universo OOH." },
-    { "src": "media/radio-2.webp", "nome": "Toca aqui, toca na Cidade", "tipo": "Rádio Cidade 97.7 · 2026", "texto": "Sistema visual, brand persona e editorias." },
-    { "src": "media/coisas-naturais.webp", "nome": "Coisas Naturais", "tipo": "Cais das Artes · 2026", "texto": "Key visual brutalista para o evento." },
-    { "src": "media/grindr-capa.webp", "nome": "Planeta Grindr", "tipo": "Análise de redes · 2026", "texto": "A marca que responde como gente." }
-  ],
-  "sites": [
-    { "nome": "Planeta Grindr", "url": "https://skaladanilo-gif.github.io/apresentacao/", "descricao": "Análise de redes do Grindr em formato de site.", "credito": "Grupo UVV · site publicado por Danilo Santos" },
-    { "nome": "delulu · cartas na mesa", "url": "https://luhar2205.github.io/dwwddw/", "descricao": "Portfólio editorial em revista 3D: abre a caixa e folheia.", "credito": "Harley Luiz" },
-    { "nome": "[preencher: Rádio Cidade]", "url": "", "descricao": "[preencher: cola aqui o link do site da Rádio Cidade]", "credito": "" }
-  ],
-  "cases": [
+  "letreiro": ["storymaker de eventos", "casamento", "aniversário", "fotografia", "logo", "brand book", "post e carrossel", "calendário de conteúdo"],
+  "servicos_titulo": "do que você tá precisando?",
+  "servicos_sub": "escolhe aí que eu te mostro tudo de uma vez.",
+  "servicos": [
     {
-      "id": "lecard", "nome": "LeCard", "titulo": "Toda hora tem LeCard.", "tipo": "Campanha OOH", "ano": "2026",
-      "capa": "media/lecard-civil.webp",
-      "brief": "Fazer um cartão multibenefício ser lembrado na rua, em poucos segundos de leitura.",
-      "ideia": "A rotina muda e a escolha muda junto: cada hora do dia vira uma pergunta, e a resposta é sempre LeCard.",
-      "papel": "Direção de arte e produção das peças, em dupla com Danilo Costa dos Santos.",
-      "resultado": "1º lugar no Desafio do Universo OOH (Circuito Acadêmico Maely 2026) e viagem ao OOH Summit Brasil 2027.",
-      "link": "", "linkTexto": "Ver peças"
-    },
-    {
-      "id": "radio", "nome": "Rádio Cidade 97.7", "titulo": "Toca aqui, toca na Cidade.", "tipo": "Identidade visual", "ano": "2026",
-      "capa": "media/radio-5.webp",
-      "brief": "Renovar a cara de uma rádio local para falar com quem cresceu no feed.",
-      "ideia": "Ondas sonoras viram forma, cor e ritmo. A Cida, brand persona inspirada na DJ Malu, apresenta a rádio.",
-      "papel": "Identidade e sistema visual com o grupo: Gyovanna Blunck, Elisa Padovani, Danilo Santos e Camilly Brás.",
-      "resultado": "Escolhida como a identidade oficial que os outros grupos seguem. O dono da rádio já pensa em aplicar.",
-      "link": "", "linkTexto": "Ver o site"
-    },
-    {
-      "id": "grindr", "nome": "Planeta Grindr", "titulo": "A marca que responde como gente.", "tipo": "Análise de redes", "ano": "2026",
-      "capa": "media/grindr-numeros.webp",
-      "brief": "Entender por que o perfil do Grindr funciona quando o app quase não aparece.",
-      "ideia": "Apresentar a análise como se fosse o próprio app: notificação, conversa e números de auditório.",
-      "papel": "Análise e apresentação em grupo (Gyovanna Blunck, Elisa Padovani, Danilo Santos e Camilly Brás).",
-      "resultado": "Leitura em 3 achados: comunidade no centro, meme como posicionamento e quadro fixo como hábito.",
-      "link": "https://skaladanilo-gif.github.io/apresentacao/", "linkTexto": "Ver site vivo"
-    },
-    {
-      "id": "novo", "nome": "[preencher: projeto]", "titulo": "[preencher: frase do case]", "tipo": "[preencher: tipo]", "ano": "2027",
+      "id": "storymaker",
+      "nome": "storymaker de eventos",
+      "frase": "seu evento contado em story, em tempo real.",
+      "cor": "#00FF01",
       "capa": "",
-      "brief": "[preencher: qual era o problema]",
-      "ideia": "[preencher: a sacada]",
-      "papel": "[preencher: o que você fez]",
-      "resultado": "[preencher: o que aconteceu]",
-      "link": "", "linkTexto": "Ver projeto"
+      "para": ["casamento", "aniversário de 60", "festa infantil", "15 anos", "evento de empresa"],
+      "recebe": ["fotos e vídeos ilimitados do evento", "conteúdo vertical, pronto pra story e reels", "eu levo todo o equipamento", "entrega em [preencher: prazo]"],
+      "galeria": [
+        { "src": "", "legenda": "[casamento]" },
+        { "src": "", "legenda": "[aniversário de 60 anos]" },
+        { "src": "", "legenda": "[festa infantil]" },
+        { "src": "", "legenda": "[bastidor do evento]" }
+      ],
+      "msg": "Oi Harley! Quero um orçamento de storymaker pro meu evento. Data: / Local: / Tipo de evento:"
+    },
+    {
+      "id": "fotografia",
+      "nome": "fotografia",
+      "frase": "ensaio, produto e foto publicitária com direção de verdade.",
+      "cor": "#C8B8FF",
+      "capa": "media/foto-rembrandt.webp",
+      "para": ["ensaio pessoal", "foto de produto", "foto pra campanha", "retrato pra perfil profissional"],
+      "recebe": ["direção de pose e de cena", "fotos tratadas em alta", "versões pra feed e story", "[preencher: quantidade de fotos]"],
+      "galeria": [
+        { "src": "media/foto-rembrandt.webp", "legenda": "retrato · Rembrandt Aulas" },
+        { "src": "media/foto-photopets.webp", "legenda": "ensaio · Photopets" },
+        { "src": "media/foto-ebla.webp", "legenda": "produto · Ebla" },
+        { "src": "", "legenda": "[novo ensaio]" }
+      ],
+      "msg": "Oi Harley! Quero um orçamento de fotografia. É pra:"
+    },
+    {
+      "id": "identidade",
+      "nome": "logo e identidade visual",
+      "frase": "marca com cara de marca, e não de modelo pronto.",
+      "cor": "#FF9ED8",
+      "capa": "media/brasa.webp",
+      "para": ["negócio começando", "empresa querendo se renovar", "profissional autônomo"],
+      "recebe": ["logo e variações", "cores e fontes da marca", "brand book (o manual da marca)", "aplicações: cartão, redes, fachada…"],
+      "galeria": [
+        { "src": "media/brasa.webp", "legenda": "Brasa & Beef" },
+        { "src": "media/orion.webp", "legenda": "Orion" },
+        { "src": "media/levve.webp", "legenda": "Levve" },
+        { "src": "", "legenda": "[brand book]" }
+      ],
+      "msg": "Oi Harley! Quero um orçamento de logo / identidade visual pro meu negócio:"
+    },
+    {
+      "id": "redes",
+      "nome": "redes sociais",
+      "frase": "post, carrossel e calendário pra sua marca parar de sumir do feed.",
+      "cor": "#FFE45C",
+      "capa": "",
+      "para": ["loja", "clínica", "restaurante", "empresa sem tempo pra postar"],
+      "recebe": ["planejamento de conteúdo", "calendário de posts", "posts e carrosséis desenhados", "[preencher: legenda? stories? quantos posts por mês?]"],
+      "galeria": [
+        { "src": "", "legenda": "[post]" },
+        { "src": "", "legenda": "[carrossel]" },
+        { "src": "", "legenda": "[calendário de conteúdo]" },
+        { "src": "", "legenda": "[feed organizado]" }
+      ],
+      "msg": "Oi Harley! Quero um orçamento de redes sociais pra minha empresa:"
     }
   ],
-  "ia": {
-    "titulo": "Feito com IA. Dirigido por gente.",
-    "apoio": "Uso inteligência artificial como estagiário muito rápido: ele gera, eu escolho, corrijo e assino. A direção é sempre humana.",
-    "passos": [
-      { "t": "Ideia e referência", "d": "Começa no caderno e no repertório. A IA entra para expandir rotas, não para decidir." },
-      { "t": "Geração e teste", "d": "Moodboards, mockups, variações e protótipos em código em horas, não em semanas." },
-      { "t": "Direção de arte", "d": "Escolho, corto, corrijo mãos, logos e textos. Nada sai sem revisão." },
-      { "t": "Acabamento", "d": "Grid, tipografia, sangria e arquivo fechado, como peça de verdade." }
+  "story": {
+    "etiqueta": "storymaker",
+    "titulo": "você curte a festa. eu fico com o celular na mão.",
+    "texto": "eu vou no seu evento, registro tudo do jeitinho que acontece e te entrego um pack de fotos e vídeos ilimitados, prontos pra postar e mandar no grupo da família.",
+    "eventos_titulo": "já fiz",
+    "eventos": ["casamento", "aniversário de 60 anos", "festa infantil"],
+    "pack": [
+      { "n": "∞", "t": "fotos" },
+      { "n": "∞", "t": "vídeos" },
+      { "n": "9:16", "t": "pronto pro story" },
+      { "n": "[?]", "t": "[preencher: prazo de entrega]" }
     ],
-    "antes": "",
-    "depois": "",
-    "legendaAntes": "[preencher: o que a IA gerou]",
-    "legendaDepois": "[preencher: como ficou depois da direção]",
-    "exemplos": [
-      "Cartas do portfólio compostas com IA a partir dos personagens desenhados pelo Keven Macedo",
-      "Sites interativos como este, escritos em código com auxílio de IA",
-      "[preencher: outro exemplo]"
+    "kit_titulo": "o que vai na mochila",
+    "kit": [
+      { "item": "iPhone 17", "pra": "grava e fotografa tudo" },
+      { "item": "bastão de LED", "pra": "luz bonita até na pista" },
+      { "item": "microfone", "pra": "áudio limpo nos votos e discursos" },
+      { "item": "tripé", "pra": "imagem firme, sem tremedeira" },
+      { "item": "ring light", "pra": "rosto iluminado nos retratos" }
+    ],
+    "reels_titulo": "arrasta pro lado",
+    "reels": [
+      { "video": "", "capa": "", "legenda": "[casamento]" },
+      { "video": "", "capa": "", "legenda": "[aniversário de 60]" },
+      { "video": "", "capa": "", "legenda": "[festa infantil]" },
+      { "video": "", "capa": "", "legenda": "[entrada dos noivos]" },
+      { "video": "", "capa": "", "legenda": "[bolo e parabéns]" },
+      { "video": "", "capa": "", "legenda": "[pista]" },
+      { "video": "", "capa": "", "legenda": "[bastidores]" }
     ]
   },
-  "lab": {
-    "titulo": "Laboratório",
-    "apoio": "Brinca com os bichinhos do logo: arrasta, joga e faz um pedido."
+  "trabalhos": {
+    "titulo": "coisas que eu já fiz",
+    "sub": "clica pra ver grande.",
+    "filtros": [
+      { "id": "tudo", "nome": "tudo" },
+      { "id": "storymaker", "nome": "eventos" },
+      { "id": "fotografia", "nome": "fotografia" },
+      { "id": "identidade", "nome": "logo e identidade" },
+      { "id": "redes", "nome": "redes sociais" }
+    ],
+    "itens": [
+      { "src": "media/foto-rembrandt.webp", "titulo": "Rembrandt Aulas", "tipo": "fotografia", "formato": "alto" },
+      { "src": "media/brasa.webp", "titulo": "Brasa & Beef", "tipo": "identidade", "formato": "largo" },
+      { "src": "", "titulo": "[casamento]", "tipo": "storymaker", "formato": "alto" },
+      { "src": "media/foto-ebla.webp", "titulo": "Ebla", "tipo": "fotografia", "formato": "quadrado" },
+      { "src": "media/orion.webp", "titulo": "Orion", "tipo": "identidade", "formato": "quadrado" },
+      { "src": "", "titulo": "[post pra rede social]", "tipo": "redes", "formato": "alto" },
+      { "src": "media/foto-photopets.webp", "titulo": "Photopets", "tipo": "fotografia", "formato": "largo" },
+      { "src": "media/levve.webp", "titulo": "Levve", "tipo": "identidade", "formato": "quadrado" },
+      { "src": "", "titulo": "[aniversário de 60]", "tipo": "storymaker", "formato": "quadrado" },
+      { "src": "", "titulo": "[carrossel]", "tipo": "redes", "formato": "largo" },
+      { "src": "", "titulo": "[festa infantil]", "tipo": "storymaker", "formato": "largo" },
+      { "src": "media/coisas-naturais.webp", "titulo": "Coisas Naturais", "tipo": "identidade", "formato": "alto" }
+    ]
   },
+  "processo": {
+    "titulo": "como funciona",
+    "passos": [
+      { "titulo": "me chama no whats", "texto": "me conta o que você precisa, a data e onde vai ser. pode mandar áudio, eu entendo tudo." },
+      { "titulo": "a gente alinha", "texto": "eu te mando a proposta com o valor e tudo que tá incluso, bem explicadinho." },
+      { "titulo": "eu faço acontecer", "texto": "no dia você só aproveita. câmera, luz, ideia e correria ficam comigo." },
+      { "titulo": "chega pronto", "texto": "você recebe tudo organizado, em alta, pronto pra postar." }
+    ]
+  },
+  "sobre": {
+    "titulo": "prazer, harley",
+    "foto": "media/harley.webp",
+    "legenda": "fig. 01 — harley luiz, responsável pelo laboratório",
+    "texto": "estudo publicidade e propaganda na UVV, fotografo, filmo e desenho marca. o delulu labs é onde eu junto tudo isso. delulu porque eu acredito que ideia meio doida dá certo quando tem alguém cuidando direitinho dela.",
+    "fatos": [
+      "publicidade e propaganda · UVV",
+      "1º lugar no Concurso Criativo Maely 2026 (com Danilo Costa)",
+      "foto, vídeo, design e música no repertório",
+      "[preencher: outra conquista ou número]"
+    ]
+  },
+  "depoimentos": {
+    "titulo": "o que o povo fala",
+    "sub": "depoimento de verdade, de quem já contratou.",
+    "itens": [
+      { "nome": "[nome do cliente]", "arroba": "[@perfil]", "texto": "[cola aqui o depoimento real de um cliente]", "foto": "" },
+      { "nome": "[nome do cliente]", "arroba": "[@perfil]", "texto": "[cola aqui o depoimento real de um cliente]", "foto": "" },
+      { "nome": "[nome do cliente]", "arroba": "[@perfil]", "texto": "[cola aqui o depoimento real de um cliente]", "foto": "" },
+      { "nome": "[nome do cliente]", "arroba": "[@perfil]", "texto": "[cola aqui o depoimento real de um cliente]", "foto": "" }
+    ]
+  },
+  "faculdade": {
+    "titulo": "da faculdade",
+    "texto": "projetos de publicidade que eu fiz na UVV, quase sempre em grupo. tudo foi feito a várias mãos, então os créditos tão aí em cada um.",
+    "cases": [
+      {
+        "titulo": "LeCard · Toda hora tem LeCard",
+        "tag": "campanha OOH · Concurso Criativo Maely 2026",
+        "texto": "campanha de mídia exterior pro cartão de benefícios LeCard, mostrando que tem uma hora certa pra cada benefício.",
+        "resultado": "1º lugar no concurso e viagem pro OOH Summit 2027, em São Paulo",
+        "equipe": "Harley Luiz e Danilo Costa dos Santos",
+        "capa": "media/lecard-premio.webp",
+        "imagens": ["media/lecard-civil.webp", "media/lecard-menina.webp"]
+      },
+      {
+        "titulo": "Rádio Cidade 97.7",
+        "tag": "identidade visual e campanha · projeto da faculdade",
+        "texto": "identidade, personagem (a Cida, DJ Malu) e peças pra Rádio Cidade.",
+        "resultado": "identidade vencedora da turma",
+        "equipe": "[preencher: equipe]",
+        "capa": "media/radio-1.webp",
+        "imagens": ["media/radio-2.webp", "media/radio-4.webp", "media/radio-5.webp"]
+      },
+      {
+        "titulo": "Grindr · Fala a nossa língua",
+        "tag": "campanha · projeto da faculdade",
+        "texto": "[preencher: o que foi a campanha em uma frase]",
+        "resultado": "[preencher: resultado]",
+        "equipe": "[preencher: equipe] · site da apresentação feito pelo Danilo Costa",
+        "capa": "media/grindr-capa.webp",
+        "imagens": ["media/grindr-numeros.webp", "media/grindr-quadros.webp"]
+      },
+      {
+        "titulo": "delulu · cartas na mesa",
+        "tag": "projeto editorial · Processos Digitais",
+        "texto": "revista-portfólio em formato de tarô, com personagens e conceito do Keven Macedo e cartas compostas com ajuda de IA.",
+        "resultado": "revista impressa + versão 3D navegável",
+        "equipe": "Harley Luiz · ilustrações de Keven Macedo",
+        "capa": "",
+        "imagens": []
+      }
+    ],
+    "sites_titulo": "sites dos projetos",
+    "sites": [
+      { "nome": "revista delulu", "url": "https://luhar2205.github.io/dwwddw/", "credito": "site e revista feitos por mim" },
+      { "nome": "Grindr", "url": "https://skaladanilo-gif.github.io/apresentacao/", "credito": "site feito pelo Danilo Costa pra apresentação do grupo" },
+      { "nome": "Rádio Cidade", "url": "", "credito": "site feito em dupla com o Danilo Costa" }
+    ]
+  },
+  "faq_titulo": "perguntas que todo mundo faz",
+  "faq": [
+    { "p": "quanto custa?", "r": "depende do evento ou do projeto. [preencher: valores a partir de R$…]. me chama no whats que eu te mando a proposta certinha." },
+    { "p": "é ilimitado mesmo?", "r": "sim! no storymaker o pack é de fotos e vídeos ilimitados. [preencher: quantas horas você fica no evento]" },
+    { "p": "em quanto tempo eu recebo?", "r": "[preencher: prazo de entrega de cada serviço]" },
+    { "p": "você atende onde?", "r": "[preencher: cidades e região que você atende]. se for mais longe, a gente combina o deslocamento." },
+    { "p": "eu não sei direito o que eu quero. e agora?", "r": "relaxa, é normal. me conta a ideia, mesmo bagunçada, que eu te ajudo a organizar." }
+  ],
   "fecho": {
-    "titulo": "Bora ser delulu junto?",
-    "apoio": "Campanha, marca, ensaio ou aquele site que ninguém teve coragem de fazer.",
-    "botao": "Copiar meu e-mail"
+    "titulo": "bora?",
+    "texto": "me chama, me conta a ideia e a gente faz acontecer.",
+    "cta": "chamar no whats",
+    "email_rotulo": "ou copia meu e-mail"
   },
-  "rodape": "© 2027 Harley Luiz · The Delulu Labs · Feito em código, com fadas e um pouco de IA"
+  "rodape": {
+    "lab": "pode arrastar e arremessar as fadas",
+    "texto": "the delulu labs · harley luiz · 2026"
+  }
 }

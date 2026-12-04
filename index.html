@@ -1,61 +1,99 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Delulu Labs · Harley Luiz</title>
-<meta name="description" content="Laboratório criativo de Harley Luiz: campanha, identidade visual, fotografia, sites com movimento e IA.">
-<meta property="og:title" content="The Delulu Labs · Harley Luiz">
-<meta property="og:image" content="media/logo/logo.webp">
-<meta name="theme-color" content="#CBBDFF">
-<link rel="icon" href="media/logo/estrela-1.webp">
-<link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/logo/logo-base.webp" as="image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>the delulu labs · Harley Luiz</title>
+<meta name="description" content="Storymaker de eventos, fotografia, identidade visual e redes sociais.">
+<meta property="og:title" content="the delulu labs · Harley Luiz">
+<meta property="og:description" content="Storymaker de eventos, fotografia, logo e redes sociais.">
+<meta property="og:image" content="media/og.jpg">
+<meta name="theme-color" content="#F3F2EE">
+<link rel="icon" href="media/logo/fada-rosa.webp">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/logo/delulu.webp" as="image">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="vendor/lenis.css">
 <link rel="stylesheet" href="estilo.css">
 </head>
-<body>
-<a class="pular" href="#cartela">Pular para os trabalhos</a>
-<canvas class="poeira" aria-hidden="true"></canvas>
+<body class="intro">
+<a class="pular-link" href="#servicos">pular pro conteúdo</a>
+<canvas class="faiscas" aria-hidden="true"></canvas>
 
-<header class="nav" id="nav">
-  <a class="nav__logo" href="#entrada" aria-label="The Delulu Labs, início"><img src="media/logo/logo.webp" alt="" width="1640" height="856"></a>
-  <nav aria-label="Seções">
-    <a href="#oi">Oi</a><a href="#cartela">Trabalhos</a><a href="#cases">Cases</a><a href="#ia">IA</a><a href="#lab">Lab</a><a href="#contato" class="nav__cta">Me chama</a>
+<header class="nav" id="topo">
+  <a class="nav__logo" href="#topo" aria-label="the delulu labs, voltar ao início"><img src="media/logo/logo-completo.webp" alt="" width="1200" height="553"></a>
+  <nav class="nav__links" aria-label="Seções">
+    <a href="#servicos">serviços</a><a href="#storymaker">storymaker</a><a href="#trabalhos">trabalhos</a><a href="#como">como funciona</a><a href="#faculdade">faculdade</a>
   </nav>
+  <a class="btn btn--whats nav__cta" data-whats href="#contato"><i></i>chamar no whats</a>
+  <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu-cel">menu</button>
 </header>
+<div class="menu-cel" id="menu-cel" hidden>
+  <a href="#servicos">serviços</a><a href="#storymaker">storymaker</a><a href="#trabalhos">trabalhos</a><a href="#como">como funciona</a><a href="#faculdade">faculdade</a><a href="#contato">contato</a>
+</div>
 
-<main id="conteudo">
-  <section class="entrada" id="entrada" aria-label="The Delulu Labs">
-    <div class="entrada__ceu" aria-hidden="true"></div>
-    <h1 class="entrada__logo" id="logo"><span class="sr">The Delulu Labs</span></h1>
-    <div class="entrada__texto">
-      <p class="entrada__linha" data-k="hero.linha"></p>
-      <p class="entrada__apoio" data-k="hero.apoio"></p>
-      <div class="entrada__botoes">
-        <a class="botao botao--preto" href="#cartela" data-k="hero.botao1"></a>
-        <a class="botao botao--branco" href="#contato" data-k="hero.botao2"></a>
+<main>
+  <section class="hero" id="inicio" aria-label="the delulu labs">
+    <div class="hero__grade" aria-hidden="true"><i class="h"></i><i class="v"></i></div>
+    <span class="canto canto--1 etq" data-k="hero.canto1"></span>
+    <span class="canto canto--2 etq" data-k="hero.canto2"></span>
+    <span class="canto canto--3 etq contador" aria-hidden="true">carregando delírio <b>000</b>%</span>
+    <div class="palco" id="palco" role="img" aria-label="Logo the delulu labs: a palavra delulu em verde, com fadas, estrelas, sóis e um morceguinho"></div>
+    <div class="hero__base">
+      <div>
+        <p class="hero__oi" data-k="hero.oi"></p>
+        <p class="hero__sub" data-k="hero.sub"></p>
+      </div>
+      <div class="hero__btns">
+        <a class="btn btn--whats" data-whats href="#contato"><i></i><span data-k="hero.cta1"></span></a>
+        <a class="btn btn--linha" href="#trabalhos"><span data-k="hero.cta2"></span> ↓</a>
       </div>
     </div>
-    <p class="entrada__rolar" aria-hidden="true">role ✦</p>
+    <button class="pular-intro etq" type="button">pular ›</button>
   </section>
 
-  <section class="oi" id="oi" aria-label="Apresentação"></section>
-  <div class="letreiro" aria-hidden="true"><div class="letreiro__trilho"></div></div>
-  <section class="cartela" id="cartela" aria-label="Trabalhos"></section>
-  <section class="cases" id="cases" aria-label="Cases"></section>
-  <section class="ia" id="ia" aria-label="Inteligência artificial"></section>
-  <section class="lab" id="lab" aria-label="Laboratório"></section>
-  <section class="contato" id="contato" aria-label="Contato"></section>
-</main>
-<footer class="rodape" id="rodape"></footer>
+  <section class="manifesto" aria-label="Manifesto">
+    <h1 class="manifesto__t"><span data-k="manifesto.antes"></span> <mark class="marca"><span data-k="manifesto.marca"></span></mark></h1>
+    <p class="manifesto__p" data-k="manifesto.texto"></p>
+  </section>
 
-<div class="sala" id="sala" role="dialog" aria-modal="true" aria-label="Trabalhos" hidden>
-  <div class="sala__fundo"></div>
-  <div class="sala__topo"><p class="sala__nome"></p><button class="sala__fechar" type="button" aria-label="Fechar">✕</button></div>
-  <div class="sala__corpo"></div>
+  <div class="letreiro" aria-hidden="true"><div class="letreiro__trilho"></div></div>
+
+  <section class="servicos" id="servicos">
+    <header class="cab"><span class="etq">01 — serviços</span><h2 data-k="servicos_titulo"></h2><p data-k="servicos_sub"></p></header>
+    <div class="sanfona"></div>
+  </section>
+
+  <section class="story escuro" id="storymaker"></section>
+
+  <section class="trabalhos" id="trabalhos"></section>
+
+  <section class="como" id="como"></section>
+
+  <section class="sobre" id="sobre"></section>
+
+  <section class="depo" id="depoimentos"></section>
+
+  <section class="facul" id="faculdade"></section>
+
+  <section class="faq" id="faq"></section>
+
+  <section class="fecho" id="contato"></section>
+</main>
+
+<footer class="rodape">
+  <div class="caixa"><canvas aria-label="Brincadeira: fadas do logo caindo numa caixa, dá pra arrastar e arremessar"></canvas><span class="etq caixa__dica" data-k="rodape.lab"></span></div>
+  <div class="rodape__linha"><span data-k="rodape.texto"></span><button class="rodape__morcego" type="button" aria-label="morceguinho"><img src="media/logo/morcego.webp" alt="" width="250" height="160"></button><a href="#topo">voltar pro topo ↑</a></div>
+</footer>
+
+<a class="flutua btn btn--whats" data-whats href="#contato" aria-label="Pedir orçamento pelo WhatsApp"><i></i>orçamento</a>
+
+<div class="sala" id="sala" role="dialog" aria-modal="true" aria-labelledby="sala-t" hidden><div class="sala__dentro"></div></div>
+<div class="luz" id="luz" role="dialog" aria-modal="true" aria-label="Imagem ampliada" hidden>
+  <button class="luz__x" type="button" aria-label="Fechar">✕</button>
+  <button class="luz__ant" type="button" aria-label="Anterior">←</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="luz__prox" type="button" aria-label="Próxima">→</button>
 </div>
 <div class="aviso" role="status" aria-live="polite"></div>
 
