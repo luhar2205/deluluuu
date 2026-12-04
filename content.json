@@ -1,15 +1,17 @@
 {
   "meta": {
     "titulo": "the delulu labs · Harley Luiz — filmmaker, fotografia, social media e design",
-    "descricao": "Fotos e vídeos do seu evento, social media, logo, convites e design. Do jeito que você imaginou, ou um pouquinho mais delulu."
+    "descricao": "Foto e vídeo de evento, social media, logo, convites, flyers e fotografia publicitária. Harley Luiz · the delulu labs."
   },
   "contato": {
     "whatsapp": "[preencher: DDD + número, só números. ex.: 27999999999]",
     "email": "[preencher: seu e-mail]",
-    "instagram": "[preencher: link do instagram]",
+    "instagram": "[preencher: link do insta profissional (delulu labs)]",
     "tiktok": "[preencher: link do tiktok]",
     "linkedin": "[preencher: link do linkedin]",
-    "msg_padrao": "Oi Harley! Vim pelo site e queria um orçamento :)"
+    "msg_padrao": "Oi Harley! Vim pelo site e queria um orçamento :)",
+    "instagram_pessoal": "[preencher: link do insta pessoal]",
+    "crm_webhook": ""
   },
   "portao": {
     "titulo": "the delulu labs",
@@ -26,246 +28,687 @@
     "oi": "oi.",
     "nome": "eu sou o harley.",
     "foto": "media/harley.webp",
-    "verbos": ["eu filmo.", "eu fotografo.", "eu crio marca.", "eu cuido do seu insta."],
-    "fecho_antes": "e deixo tudo com cara de",
+    "verbos": [
+      "filmmaker.",
+      "fotógrafo.",
+      "social media.",
+      "designer.",
+      "publicitário."
+    ],
+    "fecho_antes": "e eu deixo tudo com cara de",
     "fecho_marca": "postável.",
-    "numeros": [
-      { "n": "4h", "t": "é quanto eu costumo ficar no seu evento" },
-      { "n": "3 em 1", "t": "fotos + vídeo emocional + vídeo de momentos" },
-      { "n": "1º", "t": "lugar no Desafio do Universo OOH · Maely 2026" }
-    ]
+    "legenda": "the delulu labs · cariacica, ES"
   },
-  "letreiro": ["casamento", "aniversário infantil", "festa de 60", "15 anos", "evento de igreja", "social media", "logo", "convite", "flyer", "fotografia"],
+  "letreiro": [
+    "casamento",
+    "aniversário infantil",
+    "festa de 60",
+    "15 anos",
+    "evento de igreja",
+    "social media",
+    "logo",
+    "convite",
+    "flyer",
+    "fotografia"
+  ],
   "servicos_titulo": "do que você tá precisando?",
   "servicos_sub": "escolhe aí que eu te mostro tudo de uma vez.",
   "servicos": [
     {
       "id": "eventos",
       "nome": "foto e vídeo de evento",
-      "frase": "eu filmo e fotografo seu evento e te entrego o dia inteiro pronto pra guardar e postar.",
+      "frase": "eu filmo e fotografo seu evento inteirinho. você só curte.",
       "cor": "#00FF01",
       "capa": "",
-      "para": ["casamento", "aniversário infantil", "15 anos", "festa de 50 e 60 anos", "evento de igreja", "curso e workshop"],
-      "recebe": ["fotos do evento", "vídeo emocional (o que faz chorar)", "vídeo de momentos (o que faz rir)", "normalmente 4 horas de cobertura, você escolhe", "ideia e roteiro inclusos"],
-      "galeria": [
-        { "src": "", "legenda": "[casamento]" },
-        { "src": "", "legenda": "[aniversário infantil]" },
-        { "src": "", "legenda": "[festa de 60 anos]" },
-        { "src": "", "legenda": "[evento de jovens da igreja]" }
+      "para": [
+        "casamento",
+        "aniversário infantil",
+        "15 anos",
+        "festa de 50 e 60 anos",
+        "evento de igreja",
+        "curso e workshop"
       ],
-      "msg": "Oi Harley! Quero um orçamento de foto e vídeo pro meu evento. Tipo de evento: / Data: / Local:"
+      "recebe": [
+        "fotos do evento inteiro",
+        "vídeo emocional, aquele que faz a tia chorar",
+        "vídeo de momentos, aquele que faz todo mundo rir",
+        "em média 4 horas de cobertura (você escolhe)",
+        "ideia e roteiro do vídeo inclusos"
+      ],
+      "galeria": [
+        {
+          "src": "",
+          "legenda": "[casamento]"
+        },
+        {
+          "src": "",
+          "legenda": "[aniversário infantil]"
+        },
+        {
+          "src": "",
+          "legenda": "[festa de 60 anos]"
+        },
+        {
+          "src": "",
+          "legenda": "[evento de jovens da igreja]"
+        }
+      ],
+      "msg": "Oi Harley! Quero um orçamento de foto e vídeo pro meu evento. Tipo de evento: / Data: / Local:",
+      "video": ""
     },
     {
       "id": "social",
       "nome": "social media",
-      "frase": "eu arrumo seu perfil, planejo e posto. sua empresa para de sumir do feed.",
+      "frase": "seu insta arrumado, planejado e postando. sem você ter que pensar nisso.",
       "cor": "#C8B8FF",
       "capa": "",
-      "para": ["construtora", "loja", "clínica", "restaurante", "empresa sem tempo pra postar"],
-      "recebe": ["análise de como seu perfil tá hoje", "bio e foto de perfil realinhadas", "planejamento de conteúdo", "calendário de posts", "todos os posts feitos", "contrato certinho"],
-      "galeria": [
-        { "src": "", "legenda": "[perfil da construtora: antes e depois]" },
-        { "src": "", "legenda": "[calendário de posts]" },
-        { "src": "", "legenda": "[post]" },
-        { "src": "", "legenda": "[carrossel]" }
+      "para": [
+        "construtora",
+        "loja",
+        "clínica",
+        "restaurante",
+        "empresa sem tempo pra postar"
       ],
-      "msg": "Oi Harley! Quero um orçamento de social media pra minha empresa:"
+      "recebe": [
+        "análise de como seu perfil tá hoje",
+        "bio e foto de perfil realinhadas",
+        "planejamento de conteúdo",
+        "calendário de posts",
+        "todos os posts feitos",
+        "contrato certinho"
+      ],
+      "galeria": [
+        {
+          "src": "",
+          "legenda": "[perfil da construtora: antes e depois]"
+        },
+        {
+          "src": "",
+          "legenda": "[calendário de posts]"
+        },
+        {
+          "src": "",
+          "legenda": "[post]"
+        },
+        {
+          "src": "",
+          "legenda": "[carrossel]"
+        }
+      ],
+      "msg": "Oi Harley! Quero um orçamento de social media pra minha empresa:",
+      "video": ""
     },
     {
       "id": "marca",
       "nome": "logo e identidade",
-      "frase": "marca com cara de marca, e não de modelo pronto.",
+      "frase": "logo com cara de marca de verdade, e não de modelo pronto da internet.",
       "cor": "#FFE45C",
       "capa": "media/brasa.webp",
-      "para": ["negócio começando", "empresa querendo se renovar", "grupo com várias empresas", "profissional autônomo"],
-      "recebe": ["logo e variações", "cores e fontes da marca", "brand book (o manual da marca)", "aplicações: cartão, redes, fachada…"],
-      "galeria": [
-        { "src": "media/brasa.webp", "legenda": "Brasa & Beef" },
-        { "src": "media/orion.webp", "legenda": "Orion" },
-        { "src": "media/levve.webp", "legenda": "Levve" },
-        { "src": "", "legenda": "[logo pra minha mãe]" }
+      "para": [
+        "negócio começando",
+        "empresa querendo se renovar",
+        "grupo com várias empresas",
+        "profissional autônomo"
       ],
-      "msg": "Oi Harley! Quero um orçamento de logo / identidade visual pro meu negócio:"
+      "recebe": [
+        "logo e variações",
+        "cores e fontes da marca",
+        "brand book (o manual da marca)",
+        "aplicações: cartão, redes, fachada…"
+      ],
+      "galeria": [
+        {
+          "src": "media/brasa.webp",
+          "legenda": "Brasa & Beef"
+        },
+        {
+          "src": "media/orion.webp",
+          "legenda": "Orion"
+        },
+        {
+          "src": "media/levve.webp",
+          "legenda": "Levve"
+        },
+        {
+          "src": "",
+          "legenda": "[logo pra minha mãe]"
+        }
+      ],
+      "msg": "Oi Harley! Quero um orçamento de logo / identidade visual pro meu negócio:",
+      "video": ""
     },
     {
       "id": "design",
       "nome": "convite, flyer e motion",
-      "frase": "convite digital, flyer, arte animada. tudo que precisa chegar bonito no grupo do zap.",
+      "frase": "convite que chega no grupo da família e todo mundo comenta.",
       "cor": "#FF9ED8",
       "capa": "",
-      "para": ["aniversário", "15 anos", "casamento", "evento de empresa", "igreja"],
-      "recebe": ["convite digital (até interativo!)", "flyer pra divulgar", "arte animada (motion)", "versões pra story, feed e impressão"],
-      "galeria": [
-        { "src": "", "legenda": "[convite digital de 15 anos]" },
-        { "src": "", "legenda": "[flyer]" },
-        { "src": "", "legenda": "[motion]" },
-        { "src": "", "legenda": "[convite]" }
+      "para": [
+        "aniversário",
+        "15 anos",
+        "casamento",
+        "evento de empresa",
+        "igreja"
       ],
-      "msg": "Oi Harley! Quero um convite / flyer / arte. É pra:"
+      "recebe": [
+        "convite digital (pode até ser interativo)",
+        "flyer pra divulgar",
+        "arte animada (motion)",
+        "versões pra story, feed e impressão"
+      ],
+      "galeria": [
+        {
+          "src": "",
+          "legenda": "[convite digital de 15 anos]"
+        },
+        {
+          "src": "",
+          "legenda": "[flyer]"
+        },
+        {
+          "src": "",
+          "legenda": "[motion]"
+        },
+        {
+          "src": "",
+          "legenda": "[convite]"
+        }
+      ],
+      "msg": "Oi Harley! Quero um convite / flyer / arte. É pra:",
+      "video": ""
     },
     {
       "id": "fotografia",
       "nome": "fotografia publicitária",
-      "frase": "ensaio, produto e foto de campanha, no celular ou na câmera, com direção de verdade.",
+      "frase": "ensaio, produto e campanha com direção de verdade. no celular ou com câmera alugada quando o projeto pede.",
       "cor": "#9EE6FF",
       "capa": "media/foto-rembrandt.webp",
-      "para": ["ensaio pessoal", "foto de produto", "foto pra campanha", "retrato pra perfil profissional"],
-      "recebe": ["direção de pose e de cena", "fotos tratadas em alta", "versões pra feed e story", "[preencher: quantidade de fotos]"],
-      "galeria": [
-        { "src": "media/foto-rembrandt.webp", "legenda": "retrato · Rembrandt Aulas" },
-        { "src": "media/foto-photopets.webp", "legenda": "ensaio · Photopets" },
-        { "src": "media/foto-ebla.webp", "legenda": "produto · Ebla" },
-        { "src": "", "legenda": "[novo ensaio]" }
+      "para": [
+        "ensaio pessoal",
+        "foto de produto",
+        "foto pra campanha",
+        "retrato pra perfil profissional"
       ],
-      "msg": "Oi Harley! Quero um orçamento de fotografia. É pra:"
+      "recebe": [
+        "direção de pose e de cena",
+        "fotos tratadas em alta",
+        "versões pra feed e story",
+        "câmera alugada quando o ensaio pede"
+      ],
+      "galeria": [
+        {
+          "src": "media/foto-rembrandt.webp",
+          "legenda": "retrato · Rembrandt Aulas"
+        },
+        {
+          "src": "media/foto-photopets.webp",
+          "legenda": "ensaio · Photopets"
+        },
+        {
+          "src": "media/foto-ebla.webp",
+          "legenda": "produto · Ebla"
+        },
+        {
+          "src": "",
+          "legenda": "[novo ensaio]"
+        }
+      ],
+      "msg": "Oi Harley! Quero um orçamento de fotografia. É pra:",
+      "video": ""
     }
   ],
   "eventos": {
     "etiqueta": "eventos",
     "titulo": "você curte a festa. eu fico com a câmera na mão.",
-    "texto": "eu vou no seu evento, registro tudo do jeitinho que acontece e te entrego as fotos, um vídeo emocional e um vídeo de momentos. da igreja até a pista, se precisar.",
+    "texto": "da igreja até a pista: eu registro tudo do jeitinho que acontece e te entrego as fotos, um vídeo emocional e um vídeo de momentos. pra guardar pra sempre e postar no mesmo dia.",
     "ja_fiz_titulo": "já fiz",
-    "ja_fiz": ["casamento (cerimônia e festa)", "casamento na igreja + festa", "um monte de aniversário infantil", "festa de 50 anos", "festa de 60 anos", "evento de jovens da igreja", "curso de balões", "15 anos · dezembro 2026"],
+    "ja_fiz": [
+      "casamento (cerimônia e festa)",
+      "casamento na igreja + festa",
+      "um monte de aniversário infantil",
+      "festa de 50 anos",
+      "festa de 60 anos",
+      "evento de jovens da igreja",
+      "curso de balões",
+      "15 anos · dezembro 2026"
+    ],
     "pack": [
-      { "n": "4h", "t": "de cobertura, normalmente. você escolhe" },
-      { "n": "fotos", "t": "do evento todo, tratadas" },
-      { "n": "♥", "t": "vídeo emocional" },
-      { "n": "✦", "t": "vídeo de momentos" }
+      {
+        "n": "~4h",
+        "t": "em média de cobertura"
+      },
+      {
+        "n": "fotos",
+        "t": "do evento inteiro"
+      },
+      {
+        "n": "♥",
+        "t": "vídeo emocional"
+      },
+      {
+        "n": "✦",
+        "t": "vídeo de momentos"
+      },
+      {
+        "n": "roteiro",
+        "t": "incluso"
+      }
     ],
     "kit_titulo": "o que vai na mochila",
     "kit": [
-      { "item": "iPhone 17", "pra": "grava e fotografa tudo" },
-      { "item": "câmera", "pra": "pros ensaios e fotos publicitárias" },
-      { "item": "bastão de LED", "pra": "luz bonita até na pista" },
-      { "item": "microfone", "pra": "áudio limpo nos votos e discursos" },
-      { "item": "tripé", "pra": "imagem firme, sem tremedeira" },
-      { "item": "ring light", "pra": "rosto iluminado nos retratos" }
+      {
+        "item": "iPhone 17",
+        "pra": "grava e fotografa tudo"
+      },
+      {
+        "item": "bastão de LED",
+        "pra": "luz bonita até na pista"
+      },
+      {
+        "item": "microfone",
+        "pra": "áudio limpo nos votos e discursos"
+      },
+      {
+        "item": "tripé",
+        "pra": "imagem firme, sem tremedeira"
+      },
+      {
+        "item": "ring light",
+        "pra": "rosto iluminado nos retratos"
+      }
     ],
     "reels_titulo": "arrasta pro lado",
     "reels": [
-      { "video": "", "capa": "", "legenda": "[casamento na igreja]" },
-      { "video": "", "capa": "", "legenda": "[vídeo emocional]" },
-      { "video": "", "capa": "", "legenda": "[aniversário infantil]" },
-      { "video": "", "capa": "", "legenda": "[festa de 60]" },
-      { "video": "", "capa": "", "legenda": "[vídeo de momentos]" },
-      { "video": "", "capa": "", "legenda": "[evento de jovens]" },
-      { "video": "", "capa": "", "legenda": "[curso de balões]" }
+      {
+        "video": "",
+        "capa": "",
+        "legenda": "[casamento na igreja]"
+      },
+      {
+        "video": "",
+        "capa": "",
+        "legenda": "[vídeo emocional]"
+      },
+      {
+        "video": "",
+        "capa": "",
+        "legenda": "[aniversário infantil]"
+      },
+      {
+        "video": "",
+        "capa": "",
+        "legenda": "[festa de 60]"
+      },
+      {
+        "video": "",
+        "capa": "",
+        "legenda": "[vídeo de momentos]"
+      },
+      {
+        "video": "",
+        "capa": "",
+        "legenda": "[evento de jovens]"
+      },
+      {
+        "video": "",
+        "capa": "",
+        "legenda": "[curso de balões]"
+      }
     ]
   },
   "pacotes": {
     "titulo": "pacotes",
-    "sub": "valores de partida. o orçamento certinho sai no whats, rapidinho.",
+    "sub": "o valor eu te passo no whats, rapidinho e sem enrolação. aqui você vê o que vem em cada um.",
     "itens": [
-      { "nome": "evento completo", "foto": "", "meta": "4 horas · fotos + vídeo emocional + vídeo de momentos", "inclui": ["ideia e roteiro", "equipamento de luz e som", "entrega pronta pra postar"], "preco": "[preencher: a partir de R$ …]", "selo": "o mais pedido", "msg": "Oi Harley! Quero o pacote evento completo. Data: / Local: / Tipo de evento:" },
-      { "nome": "social media mensal", "foto": "", "meta": "perfil arrumado · calendário · posts", "inclui": ["análise do perfil", "bio e foto de perfil", "posts e calendário do mês"], "preco": "[preencher: a partir de R$ … /mês]", "selo": "", "msg": "Oi Harley! Quero saber do pacote de social media mensal pra minha empresa:" },
-      { "nome": "marca do zero", "foto": "media/levve.webp", "meta": "logo · cores · fontes · brand book", "inclui": ["logo e variações", "manual da marca", "aplicações principais"], "preco": "[preencher: a partir de R$ …]", "selo": "", "msg": "Oi Harley! Quero o pacote marca do zero pro meu negócio:" },
-      { "nome": "convite ou flyer", "foto": "", "meta": "digital · animado ou estático", "inclui": ["arte pro zap e story", "versão pra imprimir", "[preencher: quantas alterações]"], "preco": "[preencher: a partir de R$ …]", "selo": "", "msg": "Oi Harley! Quero um convite / flyer. É pra:" }
+      {
+        "nome": "evento completo",
+        "foto": "",
+        "meta": "em média 4h · fotos + vídeo emocional + vídeo de momentos",
+        "inclui": [
+          "ideia e roteiro",
+          "equipamento de luz e som",
+          "entrega pronta pra postar"
+        ],
+        "selo": "o mais pedido",
+        "msg": "Oi Harley! Quero o pacote evento completo. Data: / Local: / Tipo de evento:",
+        "botao": "quero saber o valor"
+      },
+      {
+        "nome": "social media mensal",
+        "foto": "",
+        "meta": "perfil arrumado · calendário · posts",
+        "inclui": [
+          "análise do perfil",
+          "bio e foto de perfil",
+          "posts e calendário do mês"
+        ],
+        "selo": "",
+        "msg": "Oi Harley! Quero saber do pacote de social media mensal pra minha empresa:",
+        "botao": "quero saber o valor"
+      },
+      {
+        "nome": "marca do zero",
+        "foto": "media/levve.webp",
+        "meta": "logo · cores · fontes · brand book",
+        "inclui": [
+          "logo e variações",
+          "manual da marca",
+          "aplicações principais"
+        ],
+        "selo": "",
+        "msg": "Oi Harley! Quero o pacote marca do zero pro meu negócio:",
+        "botao": "quero saber o valor"
+      },
+      {
+        "nome": "convite ou flyer",
+        "foto": "",
+        "meta": "digital · animado ou estático",
+        "inclui": [
+          "arte pro zap e story",
+          "versão pra imprimir",
+          "[preencher: quantas alterações]"
+        ],
+        "selo": "",
+        "msg": "Oi Harley! Quero um convite / flyer. É pra:",
+        "botao": "quero saber o valor"
+      }
     ]
   },
   "trabalhos": {
     "titulo": "coisas que eu já fiz",
     "sub": "clica pra ver grande.",
     "filtros": [
-      { "id": "tudo", "nome": "tudo" },
-      { "id": "eventos", "nome": "eventos" },
-      { "id": "social", "nome": "social media" },
-      { "id": "marca", "nome": "logo e identidade" },
-      { "id": "design", "nome": "convite e flyer" },
-      { "id": "fotografia", "nome": "fotografia" }
+      {
+        "id": "tudo",
+        "nome": "tudo"
+      },
+      {
+        "id": "eventos",
+        "nome": "eventos"
+      },
+      {
+        "id": "social",
+        "nome": "social media"
+      },
+      {
+        "id": "marca",
+        "nome": "logo e identidade"
+      },
+      {
+        "id": "design",
+        "nome": "convite e flyer"
+      },
+      {
+        "id": "fotografia",
+        "nome": "fotografia"
+      }
     ],
     "itens": [
-      { "src": "media/foto-rembrandt.webp", "titulo": "Rembrandt Aulas", "tipo": "fotografia" },
-      { "src": "", "titulo": "[casamento: cerimônia]", "tipo": "eventos", "formato": "alto" },
-      { "src": "media/brasa.webp", "titulo": "Brasa & Beef", "tipo": "marca" },
-      { "src": "", "titulo": "[aniversário infantil]", "tipo": "eventos" },
-      { "src": "", "titulo": "[construtora: calendário de posts]", "tipo": "social", "formato": "alto" },
-      { "src": "media/foto-ebla.webp", "titulo": "Ebla", "tipo": "fotografia" },
-      { "src": "", "titulo": "[convite digital de 15 anos]", "tipo": "design", "formato": "alto" },
-      { "src": "media/orion.webp", "titulo": "Orion", "tipo": "marca" },
-      { "src": "", "titulo": "[casamento na igreja]", "tipo": "eventos" },
-      { "src": "media/foto-photopets.webp", "titulo": "Photopets", "tipo": "fotografia" },
-      { "src": "", "titulo": "[festa de 60 anos]", "tipo": "eventos", "formato": "alto" },
-      { "src": "media/levve.webp", "titulo": "Levve", "tipo": "marca" },
-      { "src": "", "titulo": "[flyer]", "tipo": "design" },
-      { "src": "", "titulo": "[construtora: posts]", "tipo": "social" },
-      { "src": "", "titulo": "[evento de jovens da igreja]", "tipo": "eventos" },
-      { "src": "", "titulo": "[logo pra minha mãe]", "tipo": "marca" },
-      { "src": "", "titulo": "[curso de balões]", "tipo": "eventos", "formato": "alto" },
-      { "src": "media/coisas-naturais.webp", "titulo": "Coisas Naturais", "tipo": "design" }
+      {
+        "src": "media/foto-rembrandt.webp",
+        "titulo": "Rembrandt Aulas",
+        "tipo": "fotografia"
+      },
+      {
+        "src": "",
+        "titulo": "[casamento: cerimônia]",
+        "tipo": "eventos",
+        "formato": "alto"
+      },
+      {
+        "src": "media/brasa.webp",
+        "titulo": "Brasa & Beef",
+        "tipo": "marca"
+      },
+      {
+        "src": "",
+        "titulo": "[aniversário infantil]",
+        "tipo": "eventos"
+      },
+      {
+        "src": "",
+        "titulo": "[construtora: calendário de posts]",
+        "tipo": "social",
+        "formato": "alto"
+      },
+      {
+        "src": "media/foto-ebla.webp",
+        "titulo": "Ebla",
+        "tipo": "fotografia"
+      },
+      {
+        "src": "",
+        "titulo": "[convite digital de 15 anos]",
+        "tipo": "design",
+        "formato": "alto"
+      },
+      {
+        "src": "media/orion.webp",
+        "titulo": "Orion",
+        "tipo": "marca"
+      },
+      {
+        "src": "",
+        "titulo": "[casamento na igreja]",
+        "tipo": "eventos"
+      },
+      {
+        "src": "media/foto-photopets.webp",
+        "titulo": "Photopets",
+        "tipo": "fotografia"
+      },
+      {
+        "src": "",
+        "titulo": "[festa de 60 anos]",
+        "tipo": "eventos",
+        "formato": "alto"
+      },
+      {
+        "src": "media/levve.webp",
+        "titulo": "Levve",
+        "tipo": "marca"
+      },
+      {
+        "src": "",
+        "titulo": "[flyer]",
+        "tipo": "design"
+      },
+      {
+        "src": "",
+        "titulo": "[construtora: posts]",
+        "tipo": "social"
+      },
+      {
+        "src": "",
+        "titulo": "[evento de jovens da igreja]",
+        "tipo": "eventos"
+      },
+      {
+        "src": "",
+        "titulo": "[logo pra minha mãe]",
+        "tipo": "marca"
+      },
+      {
+        "src": "",
+        "titulo": "[curso de balões]",
+        "tipo": "eventos",
+        "formato": "alto"
+      },
+      {
+        "src": "media/coisas-naturais.webp",
+        "titulo": "Coisas Naturais",
+        "tipo": "design"
+      }
     ]
   },
   "processo": {
     "titulo": "como funciona",
     "passos": [
-      { "titulo": "me chama no whats", "texto": "me conta o que você precisa, a data e onde vai ser. pode mandar áudio, eu entendo tudo." },
-      { "titulo": "a gente alinha", "texto": "eu te mando a proposta com o valor e tudo que tá incluso, bem explicadinho. e o contrato." },
-      { "titulo": "eu faço acontecer", "texto": "no dia você só aproveita. câmera, luz, ideia e correria ficam comigo." },
-      { "titulo": "chega pronto", "texto": "fotos, vídeo emocional e vídeo de momentos, organizados e prontos pra postar." }
+      {
+        "titulo": "me chama no whats",
+        "texto": "me conta o que você precisa, a data e onde vai ser. pode mandar áudio, eu entendo tudo."
+      },
+      {
+        "titulo": "a gente alinha",
+        "texto": "eu te mando a proposta com o valor e tudo que tá incluso, bem explicadinho. e o contrato."
+      },
+      {
+        "titulo": "eu faço acontecer",
+        "texto": "no dia você só aproveita. câmera, luz, ideia e correria ficam comigo."
+      },
+      {
+        "titulo": "chega pronto",
+        "texto": "fotos, vídeo emocional e vídeo de momentos, organizados e prontos pra postar."
+      }
     ]
   },
   "trofeus": {
     "titulo": "sala de troféus",
     "sub": "clica nos troféus. pode clicar, é pra explodir mesmo.",
     "itens": [
-      { "ano": "2026", "titulo": "1º lugar no Desafio do Universo OOH", "onde": "Circuito Acadêmico Maely", "texto": "campanha LeCard, feita com o Danilo Santos. o prêmio foi uma viagem pro OOH Summit 2027, em São Paulo.", "link": "https://uvv.br/noticias/2026/11/alunos-uvv-vencem-desafio-maely/", "cor": "#00FF01" },
-      { "ano": "2025", "titulo": "Ordo: plataforma contábil com IA", "onde": "destaque da Fucape Business School", "texto": "criei uma plataforma que ajuda quem não entende de contabilidade a fazer os lançamentos, integrando inteligência artificial.", "link": "https://fucape.br/da-teoria-a-pratica-conheca-a-ordo-inovacao-nascida-em-sala-de-aula/", "cor": "#C8B8FF" },
-      { "ano": "2026", "titulo": "identidade vencedora", "onde": "Rádio Cidade 97.7 · UVV", "texto": "a identidade visual que a gente criou pra Rádio Cidade foi a escolhida.", "link": "", "cor": "#FFE45C" },
-      { "ano": "2025–26", "titulo": "diretor de marketing", "onde": "Fucape Jr. Consultoria", "texto": "[preencher: o que você fez como diretor de marketing]", "link": "https://www.fucapejr.com.br/", "cor": "#FF9ED8" },
-      { "ano": "[ano]", "titulo": "[próximo troféu]", "onde": "[onde]", "texto": "[espaço guardado pro próximo]", "link": "", "cor": "#9EE6FF" }
+      {
+        "ano": "2026",
+        "titulo": "1º lugar no Desafio do Universo OOH",
+        "onde": "Circuito Acadêmico Maely",
+        "texto": "a campanha LeCard nasceu da vontade de fazer um relógio gigante, com o mote \"Toda hora tem LeCard\". feita com o Danilo Santos. o prêmio: viagem pro OOH Summit Brasil 2027, em São Paulo.",
+        "link": "https://uvv.br/noticias/2026/11/alunos-uvv-vencem-desafio-maely/",
+        "cor": "#00FF01",
+        "foto": "https://uvv.br/wp-content/uploads/2026/11/20261126-blog-uvv-1.jpg"
+      },
+      {
+        "ano": "2025",
+        "titulo": "Ordo: plataforma contábil com IA",
+        "onde": "destaque da Fucape Business School",
+        "texto": "criei uma plataforma que ajuda quem não entende de contabilidade a fazer os lançamentos, integrando inteligência artificial.",
+        "link": "https://fucape.br/da-teoria-a-pratica-conheca-a-ordo-inovacao-nascida-em-sala-de-aula/",
+        "cor": "#C8B8FF",
+        "foto": "https://fucape.br/wp-content/uploads/2025/08/image-8-1.png"
+      },
+      {
+        "ano": "2026",
+        "titulo": "identidade vencedora",
+        "onde": "Rádio Cidade 97.7 · UVV",
+        "texto": "a identidade visual que a gente criou pra Rádio Cidade foi a escolhida.",
+        "link": "",
+        "cor": "#FFE45C",
+        "foto": "media/radio-1.webp"
+      },
+      {
+        "ano": "2025–26",
+        "titulo": "diretor de marketing",
+        "onde": "Fucape Jr. Consultoria",
+        "texto": "[preencher: o que você fez como diretor de marketing]",
+        "link": "https://www.fucapejr.com.br/",
+        "cor": "#FF9ED8",
+        "foto": ""
+      },
+      {
+        "ano": "[ano]",
+        "titulo": "[próximo troféu]",
+        "onde": "[onde]",
+        "texto": "[espaço guardado pro próximo]",
+        "link": "",
+        "cor": "#9EE6FF",
+        "foto": ""
+      }
     ]
   },
   "sobre": {
-    "etiqueta": "conheça seu fotógrafo",
-    "nome": "Harley Luiz",
-    "papel": "filmmaker, fotógrafo e designer",
-    "foto": "media/harley.webp",
-    "selo": "delulu verificado",
-    "numeros": [
-      { "n": "[nº]", "t": "eventos" },
-      { "n": "[nº]", "t": "anos fotografando" },
-      { "n": "3", "t": "prêmios e destaques" }
+    "antes": "conheça seu futuro",
+    "papeis": [
+      "publicitário.",
+      "fotógrafo.",
+      "filmmaker.",
+      "social media.",
+      "designer."
     ],
+    "foto": "media/harley.webp",
+    "nome": "Harley Luiz",
+    "cargo": "fundador do the delulu labs",
+    "acesso": "acesso: todas as áreas ✦",
+    "texto": "sou criativo até demais, então pode chegar com qualquer ideia: roteiro, conceito, um convite doido. o delulu labs é onde eu junto tudo isso. delulu porque eu acredito que ideia meio doida dá certo quando tem alguém cuidando direitinho dela.",
     "linhas": [
       "estudo Publicidade e Propaganda na UVV",
       "trabalho com aprendizagem corporativa",
       "foto, vídeo, design, roteiro e música no repertório",
       "mora no Espírito Santo"
     ],
-    "texto": "sou criativo até demais, então pode chegar com qualquer ideia: roteiro, conceito, um convite doido. o delulu labs é onde eu junto tudo isso. delulu porque eu acredito que ideia meio doida dá certo quando tem alguém cuidando direitinho dela."
+    "dica": "pode puxar meu crachá ✦"
   },
   "depoimentos": {
     "titulo": "o que o povo fala",
     "sub": "depoimento de verdade, de quem já contratou.",
     "itens": [
-      { "nome": "[nome do cliente]", "arroba": "[@perfil]", "texto": "[cola aqui o depoimento real de um cliente]", "foto": "" },
-      { "nome": "[nome do cliente]", "arroba": "[@perfil]", "texto": "[cola aqui o depoimento real de um cliente]", "foto": "" },
-      { "nome": "[nome do cliente]", "arroba": "[@perfil]", "texto": "[cola aqui o depoimento real de um cliente]", "foto": "" },
-      { "nome": "[nome do cliente]", "arroba": "[@perfil]", "texto": "[cola aqui o depoimento real de um cliente]", "foto": "" }
+      {
+        "nome": "[nome do cliente]",
+        "arroba": "[@perfil]",
+        "texto": "[cola aqui o depoimento real de um cliente]",
+        "foto": ""
+      },
+      {
+        "nome": "[nome do cliente]",
+        "arroba": "[@perfil]",
+        "texto": "[cola aqui o depoimento real de um cliente]",
+        "foto": ""
+      },
+      {
+        "nome": "[nome do cliente]",
+        "arroba": "[@perfil]",
+        "texto": "[cola aqui o depoimento real de um cliente]",
+        "foto": ""
+      },
+      {
+        "nome": "[nome do cliente]",
+        "arroba": "[@perfil]",
+        "texto": "[cola aqui o depoimento real de um cliente]",
+        "foto": ""
+      }
     ]
   },
   "fora": {
     "titulo": "fora das câmeras",
     "texto": "o que eu faço quando não tô no seu evento.",
     "abas": [
-      { "id": "faculdade", "nome": "faculdade" },
-      { "id": "trabalho", "nome": "trabalho" },
-      { "id": "extras", "nome": "fucape e projetos" }
+      {
+        "id": "campanhas",
+        "nome": "campanhas"
+      },
+      {
+        "id": "trabalho",
+        "nome": "trabalho"
+      },
+      {
+        "id": "extras",
+        "nome": "fucape"
+      }
     ],
     "trabalho": {
       "titulo": "aprendizagem corporativa",
       "texto": "no dia a dia eu trabalho com aprendizagem corporativa: treinamentos, integrações e desenvolvimento de pessoas dentro de empresa. não tem nada a ver com câmera, mas me ensinou a organizar tudo, cumprir prazo e explicar as coisas de um jeito que todo mundo entende.",
-      "itens": ["[preencher: empresa]", "[preencher: desde quando]", "[preencher: o que você faz no dia a dia]"]
+      "itens": [
+        "[preencher: empresa]",
+        "[preencher: desde quando]",
+        "[preencher: o que você faz no dia a dia]"
+      ]
     },
     "extras": {
       "titulo": "Fucape",
       "itens": [
-        { "titulo": "Ordo", "texto": "plataforma contábil com IA que eu criei no curso de Contador Global da Fucape, pra quem não é da área conseguir fazer os lançamentos.", "link": "https://fucape.br/da-teoria-a-pratica-conheca-a-ordo-inovacao-nascida-em-sala-de-aula/" },
-        { "titulo": "Fucape Jr.", "texto": "diretor de marketing da empresa júnior de consultoria da Fucape.", "link": "https://www.fucapejr.com.br/" }
+        {
+          "titulo": "Ordo",
+          "texto": "plataforma contábil com IA que eu criei no curso de Contador Global da Fucape, pra quem não é da área conseguir fazer os lançamentos.",
+          "link": "https://fucape.br/da-teoria-a-pratica-conheca-a-ordo-inovacao-nascida-em-sala-de-aula/"
+        },
+        {
+          "titulo": "Fucape Jr.",
+          "texto": "diretor de marketing da empresa júnior de consultoria da Fucape.",
+          "link": "https://www.fucapejr.com.br/"
+        }
       ]
     }
   },
   "faculdade": {
-    "texto": "projetos de publicidade que eu fiz na UVV, quase sempre em grupo. os créditos tão em cada um.",
+    "texto": "campanhas que eu criei na faculdade, quase sempre em grupo. os créditos tão em cada uma.",
     "cases": [
       {
         "titulo": "LeCard · Toda hora tem LeCard",
@@ -274,7 +717,10 @@
         "resultado": "1º lugar no Desafio do Universo OOH e viagem pro OOH Summit 2027, em São Paulo",
         "equipe": "Harley Luiz e Danilo Santos",
         "capa": "media/lecard-premio.webp",
-        "imagens": ["media/lecard-civil.webp", "media/lecard-menina.webp"]
+        "imagens": [
+          "media/lecard-civil.webp",
+          "media/lecard-menina.webp"
+        ]
       },
       {
         "titulo": "Rádio Cidade 97.7",
@@ -283,16 +729,11 @@
         "resultado": "identidade vencedora",
         "equipe": "[preencher: equipe]",
         "capa": "media/radio-1.webp",
-        "imagens": ["media/radio-2.webp", "media/radio-4.webp", "media/radio-5.webp"]
-      },
-      {
-        "titulo": "Grindr · Fala a nossa língua",
-        "tag": "campanha",
-        "texto": "[preencher: o que foi a campanha em uma frase]",
-        "resultado": "[preencher: resultado]",
-        "equipe": "[preencher: equipe] · site da apresentação feito pelo Danilo Santos",
-        "capa": "media/grindr-capa.webp",
-        "imagens": ["media/grindr-numeros.webp", "media/grindr-quadros.webp"]
+        "imagens": [
+          "media/radio-2.webp",
+          "media/radio-4.webp",
+          "media/radio-5.webp"
+        ]
       },
       {
         "titulo": "delulu · cartas na mesa",
@@ -303,23 +744,38 @@
         "capa": "",
         "imagens": []
       }
-    ],
-    "sites_titulo": "sites dos projetos",
-    "sites": [
-      { "nome": "revista delulu", "url": "https://luhar2205.github.io/dwwddw/", "credito": "site e revista feitos por mim" },
-      { "nome": "Grindr", "url": "https://skaladanilo-gif.github.io/apresentacao/", "credito": "site feito pelo Danilo Santos pra apresentação do grupo" },
-      { "nome": "Rádio Cidade", "url": "", "credito": "site feito em dupla com o Danilo Santos" }
     ]
   },
   "faq_titulo": "perguntas que todo mundo faz",
   "faq": [
-    { "p": "quanto custa?", "r": "depende do evento ou do projeto. [preencher: valores a partir de R$…]. me chama no whats que eu te mando a proposta certinha." },
-    { "p": "quanto tempo você fica no evento?", "r": "normalmente 4 horas, mas quem escolhe é você. dá pra ficar mais ou menos." },
-    { "p": "o que vem no pacote de evento?", "r": "as fotos do evento, um vídeo emocional e um vídeo de momentos. ideia e roteiro já tão inclusos." },
-    { "p": "em quanto tempo eu recebo?", "r": "[preencher: prazo de entrega de cada serviço]" },
-    { "p": "você atende onde?", "r": "[preencher: cidades e região que você atende]. se for mais longe, a gente combina o deslocamento." },
-    { "p": "tem contrato?", "r": "tem sim. tudo combinado no papel, sem surpresa." },
-    { "p": "eu não sei direito o que eu quero. e agora?", "r": "relaxa, é normal. me conta a ideia, mesmo bagunçada, que eu te ajudo a organizar. criar é comigo mesmo." }
+    {
+      "p": "quanto custa?",
+      "r": "depende do evento ou do projeto. [preencher: valores a partir de R$…]. me chama no whats que eu te mando a proposta certinha."
+    },
+    {
+      "p": "quanto tempo você fica no evento?",
+      "r": "normalmente 4 horas, mas quem escolhe é você. dá pra ficar mais ou menos."
+    },
+    {
+      "p": "o que vem no pacote de evento?",
+      "r": "as fotos do evento, um vídeo emocional e um vídeo de momentos. ideia e roteiro já tão inclusos."
+    },
+    {
+      "p": "em quanto tempo eu recebo?",
+      "r": "[preencher: prazo de entrega de cada serviço]"
+    },
+    {
+      "p": "você atende onde?",
+      "r": "[preencher: cidades e região que você atende]. se for mais longe, a gente combina o deslocamento."
+    },
+    {
+      "p": "tem contrato?",
+      "r": "tem sim. tudo combinado no papel, sem surpresa."
+    },
+    {
+      "p": "eu não sei direito o que eu quero. e agora?",
+      "r": "relaxa, é normal. me conta a ideia, mesmo bagunçada, que eu te ajudo a organizar. criar é comigo mesmo."
+    }
   ],
   "fecho": {
     "titulo": "bora?",
@@ -328,35 +784,213 @@
     "email_rotulo": "ou copia meu e-mail"
   },
   "fada": {
-    "nome": "a fadinha",
-    "ola": "oi, eu sou a fadinha do delulu! qualquer coisa me chama aqui.",
-    "pergunta": "o que você quer negociar agora?",
+    "nome": "a fada madrinha",
+    "pergunta": "e aí, meu bem, o que você quer negociar agora?",
     "falas": {
-      "inicio": "oi, eu sou a fadinha do delulu! rola pra baixo que eu te mostro tudo.",
-      "keynote": "esse aqui é o Harley. ele que faz a mágica acontecer.",
-      "servicos": "aqui tá tudo que ele faz. clica no que você precisa!",
-      "eventos": "isso aqui é festa! ele fica umas 4 horas e te entrega fotos e dois vídeos.",
-      "pacotes": "esses são os pacotes. o preço certinho sai no whats.",
-      "trabalhos": "olha quanta coisa! filtra pelo que te interessa.",
-      "como": "é bem simples, ó. quatro passos e pronto.",
-      "trofeus": "a sala de troféus! clica neles que explode.",
-      "sobre": "prazer, esse é o Harley de verdade.",
-      "fora": "o Harley também estuda e trabalha. é muita coisa né?",
-      "faq": "ficou alguma dúvida? tá tudo aqui.",
-      "contato": "e aí, bora? me fala o que você quer que eu te levo pro whats."
+      "inicio": "oi, meu bem! eu sou a fada madrinha do delulu. rola a tela devagarinho que eu te mostro tudo.",
+      "keynote": "esse aqui é o Harley. bonito, né? é ele que faz a mágica.",
+      "servicos": "aqui ó! clica no que você precisa que abre tudinho.",
+      "eventos": "festa! arrasta os vídeos pro lado com o dedo.",
+      "fotos": "quanta foto, gente. passa o mouse que elas param pra você ver.",
+      "pacotes": "quer saber o valor? clica aqui que eu te ajudo a montar o orçamento.",
+      "trabalhos": "filtra aqui pelo que te interessa, amore.",
+      "como": "quatro passinhos e pronto. até eu entendi.",
+      "trofeus": "sala de troféus! clica num deles e vê o que acontece.",
+      "sobre": "puxa o crachá dele! pode puxar, ele não morde.",
+      "insta": "segue ele lá, vai. é de graça.",
+      "fora": "o Harley também estuda e trabalha. é muita coisa, né?",
+      "faq": "dúvida? tá tudo aqui. se não tiver, me chama.",
+      "contato": "é aqui, meu bem! um clique e você cai no whats dele."
+    },
+    "alvos": {
+      "servicos": ".cartao",
+      "eventos": "[data-reel=\"1\"]",
+      "fotos": ".parede",
+      "pacotes": ".pac .btn",
+      "trabalhos": ".filtros button:nth-child(2)",
+      "trofeus": ".trof",
+      "sobre": ".cracha",
+      "insta": ".ig .btn",
+      "faq": ".faq summary",
+      "contato": ".fecho .btn"
     },
     "opcoes": [
-      { "rotulo": "orçamento de evento", "acao": "whats:eventos" },
-      { "rotulo": "social media pra minha empresa", "acao": "whats:social" },
-      { "rotulo": "logo ou identidade", "acao": "whats:marca" },
-      { "rotulo": "convite ou flyer", "acao": "whats:design" },
-      { "rotulo": "ver os trabalhos", "acao": "ir:#trabalhos" },
-      { "rotulo": "ver os pacotes", "acao": "ir:#pacotes" }
-    ]
+      {
+        "rotulo": "me ajuda a montar um orçamento",
+        "acao": "orcamento"
+      },
+      {
+        "rotulo": "quero ver os trabalhos",
+        "acao": "ir:#trabalhos"
+      },
+      {
+        "rotulo": "quero ver os pacotes",
+        "acao": "ir:#pacotes"
+      },
+      {
+        "rotulo": "só quero falar com o Harley",
+        "acao": "whats"
+      }
+    ],
+    "audios": {}
   },
   "rodape": {
     "lab": "pode arrastar e arremessar as fadas",
     "texto": "the delulu labs · harley luiz · 2026",
     "creditos": "sons: Freesound (CC0)"
+  },
+  "musica": {
+    "titulo": "[preencher: nome da música]",
+    "artista": "[preencher: artista]",
+    "link": "[preencher: link do Spotify ou Apple Music]",
+    "rotulo": "tocando no labs"
+  },
+  "fotos": {
+    "titulo": "fotografia publicitária",
+    "sub": "um tantão de foto. passa o mouse que elas param.",
+    "itens": [
+      {
+        "src": "media/foto-rembrandt.webp",
+        "legenda": "Rembrandt Aulas"
+      },
+      {
+        "src": "media/foto-photopets.webp",
+        "legenda": "Photopets"
+      },
+      {
+        "src": "media/foto-ebla.webp",
+        "legenda": "Ebla"
+      },
+      {
+        "src": "",
+        "legenda": "[ensaio]"
+      },
+      {
+        "src": "",
+        "legenda": "[produto]"
+      },
+      {
+        "src": "",
+        "legenda": "[campanha]"
+      },
+      {
+        "src": "",
+        "legenda": "[retrato]"
+      },
+      {
+        "src": "",
+        "legenda": "[ensaio]"
+      },
+      {
+        "src": "",
+        "legenda": "[produto]"
+      }
+    ]
+  },
+  "insta": {
+    "titulo": "me segue lá",
+    "sub": "o profissional é onde sai os trabalhos. o pessoal é onde sai o caos.",
+    "perfis": [
+      {
+        "tipo": "profissional",
+        "arroba": "[@delululabs]",
+        "nome": "the delulu labs",
+        "bio": "filmmaker, foto, social media e design ✦",
+        "link_chave": "instagram",
+        "posts": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "tipo": "pessoal",
+        "arroba": "[@seuinsta]",
+        "nome": "Harley Luiz",
+        "bio": "[preencher: bio do pessoal]",
+        "link_chave": "instagram_pessoal",
+        "posts": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    ],
+    "salvar": "salvar meu contato no celular"
+  },
+  "orcamento": {
+    "titulo": "bora montar seu orçamento?",
+    "sub": "responde aqui rapidinho que eu já mando tudo arrumadinho pro Harley no whats.",
+    "perguntas": [
+      {
+        "id": "servico",
+        "p": "o que você precisa?",
+        "tipo": "opcoes",
+        "opcoes": [
+          "foto e vídeo de evento",
+          "social media",
+          "logo e identidade",
+          "convite, flyer ou motion",
+          "fotografia publicitária",
+          "ainda não sei, me ajuda"
+        ]
+      },
+      {
+        "id": "evento",
+        "p": "que tipo de evento ou projeto?",
+        "tipo": "opcoes",
+        "opcoes": [
+          "casamento",
+          "aniversário infantil",
+          "15 anos",
+          "aniversário de adulto",
+          "evento de igreja",
+          "empresa",
+          "outro"
+        ]
+      },
+      {
+        "id": "data",
+        "p": "pra quando?",
+        "tipo": "texto",
+        "dica": "ex.: 14/02/2027 ou \"ainda não sei\""
+      },
+      {
+        "id": "local",
+        "p": "onde vai ser?",
+        "tipo": "texto",
+        "dica": "cidade ou bairro"
+      },
+      {
+        "id": "horas",
+        "p": "quanto tempo você imagina? (se for evento)",
+        "tipo": "opcoes",
+        "opcoes": [
+          "umas 2 horas",
+          "umas 4 horas",
+          "a festa toda",
+          "não é evento"
+        ]
+      },
+      {
+        "id": "nome",
+        "p": "e qual é o seu nome?",
+        "tipo": "texto",
+        "dica": "só o primeiro nome tá ótimo"
+      },
+      {
+        "id": "obs",
+        "p": "quer contar mais alguma coisa?",
+        "tipo": "texto",
+        "dica": "opcional: tema, cores, número de convidados..."
+      }
+    ],
+    "fim": "prontinho! agora é só mandar no whats."
   }
 }

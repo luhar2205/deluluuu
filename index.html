@@ -31,18 +31,21 @@
   </div>
 </div>
 
-<header class="nav" id="topo">
-  <a class="nav__logo" href="#topo" aria-label="the delulu labs, voltar ao início"><img src="media/logo/logo-completo.webp" alt="" width="1200" height="566"></a>
-  <nav class="nav__links" aria-label="Seções">
-    <a href="#servicos">serviços</a><a href="#eventos">eventos</a><a href="#pacotes">pacotes</a><a href="#trabalhos">trabalhos</a><a href="#trofeus">troféus</a><a href="#fora">sobre</a>
-  </nav>
-  <button class="som" type="button" aria-pressed="false" aria-label="Ligar ou desligar o som"><span class="som__barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="som__txt">som</span></button>
-  <a class="btn btn--whats nav__cta" data-whats href="#contato"><i></i>chamar no whats</a>
-  <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu-cel">menu</button>
+<header class="ilha" id="topo">
+  <div class="ilha__pill">
+    <a class="ilha__logo" href="#topo" aria-label="the delulu labs, voltar ao início"><img src="media/logo/logo-completo.webp" alt="" width="1200" height="566"></a>
+    <span class="ilha__secao" aria-live="polite">início</span>
+    <button class="som" type="button" aria-pressed="false" aria-label="Ligar ou desligar o som"><span class="som__barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="som__txt">som</span></button>
+    <button class="ilha__abre" type="button" aria-expanded="false" aria-controls="ilha-painel"><span class="ilha__ham" aria-hidden="true"><i></i><i></i></span><span class="sr">menu</span></button>
+  </div>
+  <div class="ilha__painel" id="ilha-painel" data-lenis-prevent>
+    <nav class="ilha__links" aria-label="Seções">
+      <a href="#servicos"><b>serviços</b><span>o que eu faço</span></a><a href="#eventos"><b>eventos</b><span>foto e vídeo</span></a><a href="#pacotes"><b>pacotes</b><span>o que vem</span></a><a href="#trabalhos"><b>trabalhos</b><span>já fiz</span></a><a href="#trofeus"><b>troféus</b><span>prêmios</span></a><a href="#sobre"><b>sobre</b><span>o harley</span></a><a href="#insta"><b>instagram</b><span>me segue</span></a><a href="#faq"><b>dúvidas</b><span>perguntas</span></a>
+    </nav>
+    <div class="ilha__musica"></div>
+    <div class="ilha__pe"><button type="button" class="btn btn--linha" data-orcamento><span>montar orçamento</span></button><a class="btn btn--whats" data-whats href="#contato"><i></i>chamar no whats</a></div>
+  </div>
 </header>
-<div class="menu-cel" id="menu-cel" hidden data-lenis-prevent>
-  <a href="#servicos">serviços</a><a href="#eventos">eventos</a><a href="#pacotes">pacotes</a><a href="#trabalhos">trabalhos</a><a href="#trofeus">troféus</a><a href="#fora">sobre</a><a href="#contato">contato</a>
-</div>
 
 <main>
   <section class="hero" id="inicio" aria-label="the delulu labs" data-fala="inicio">
@@ -64,12 +67,14 @@
   </section>
 
   <section class="story escuro" id="eventos" data-fala="eventos"></section>
+  <section class="fotos escuro" id="fotos" data-fala="fotos"></section>
   <section class="pacotes" id="pacotes" data-fala="pacotes"></section>
   <section class="trabalhos" id="trabalhos" data-fala="trabalhos"></section>
   <section class="como" id="como" data-fala="como"></section>
   <section class="trofeus escuro" id="trofeus" data-fala="trofeus"></section>
   <section class="sobre" id="sobre" data-fala="sobre"></section>
   <section class="depo" id="depoimentos"></section>
+  <section class="ig" id="insta" data-fala="insta"></section>
   <section class="fora" id="fora" data-fala="fora"></section>
   <section class="faq" id="faq" data-fala="faq"></section>
   <section class="fecho" id="contato" data-fala="contato"></section>
@@ -80,14 +85,16 @@
   <div class="rodape__linha"><span data-k="rodape.texto"></span><span data-k="rodape.creditos"></span><button class="rodape__morcego" type="button" aria-label="morceguinho"><img src="media/logo/morcego.webp" alt="" width="250" height="160"></button><a href="#topo">voltar pro topo ↑</a></div>
 </footer>
 
-<div class="fada" aria-live="polite">
-  <div class="fada__balao" hidden>
-    <p class="fada__fala"></p>
-    <div class="fada__opcoes" hidden></div>
-    <div class="fada__pes"><button type="button" class="fada__perg">o que você quer negociar?</button><button type="button" class="fada__x" aria-label="Fechar balão">✕</button></div>
+<div class="madrinha" aria-live="polite">
+  <svg class="madrinha__varinha" viewBox="0 0 120 120" aria-hidden="true"><line x1="10" y1="110" x2="92" y2="28" stroke="#0F0F10" stroke-width="5" stroke-linecap="round"/><path d="M100 4 L106 22 L124 22 L110 33 L115 51 L100 40 L85 51 L90 33 L76 22 L94 22 Z" transform="translate(-6 -2) scale(.9)" fill="#FFE45C" stroke="#0F0F10" stroke-width="3" stroke-linejoin="round"/></svg>
+  <button type="button" class="madrinha__corpo" aria-label="Falar com a fada madrinha"><img src="media/logo/fada-rosa.webp" alt="" width="377" height="282"></button>
+  <div class="madrinha__balao" hidden>
+    <p class="madrinha__fala"></p>
+    <div class="madrinha__opcoes" hidden></div>
+    <div class="madrinha__pes"><button type="button" class="madrinha__perg">o que você quer negociar?</button><button type="button" class="madrinha__x" aria-label="Fechar balão">✕</button></div>
   </div>
-  <button type="button" class="fada__btn" aria-label="Falar com a fadinha guia"><img src="media/logo/fada-rosa.webp" alt="" width="377" height="282"></button>
 </div>
+<div class="holofote" aria-hidden="true"></div>
 
 <a class="flutua btn btn--whats" data-whats href="#contato" aria-label="Pedir orçamento pelo WhatsApp"><i></i>orçamento</a>
 
@@ -98,6 +105,7 @@
   <figure><img alt=""><figcaption></figcaption></figure>
   <button class="luz__prox" type="button" aria-label="Próxima">→</button>
 </div>
+<div class="orc" id="orc" role="dialog" aria-modal="true" aria-labelledby="orc-t" hidden data-lenis-prevent><div class="orc__caixa"></div></div>
 <div class="aviso" role="status" aria-live="polite"></div>
 
 <script type="module" src="app.js"></script>

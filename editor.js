@@ -6,7 +6,20 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const CAMPOS_IMAGEM = ['src', 'capa', 'foto', 'antes', 'depois', 'video'];
-const NOMES = { contato: 'Contato (whats, e-mail, redes)', portao: 'Tela de entrada', hero: 'Logo (cantos)', keynote: 'Apresentação', letreiro: 'Letreiro', servicos: 'Serviços', eventos: 'Eventos', pacotes: 'Pacotes', trabalhos: 'Trabalhos', processo: 'Como funciona', trofeus: 'Troféus', sobre: 'Sobre você', depoimentos: 'Depoimentos', fora: 'Fora das câmeras', faculdade: 'Faculdade', faq: 'Dúvidas', fecho: 'Contato (título)', fada: 'Fadinha guia', meta: 'Título da aba', rodape: 'Rodapé' };
+// ---------- publicar direto no GitHub (sem baixar JSON) ----------
+const TOKEN = 'delulu-gh-token', AUTO = 'delulu-gh-auto';
+const DONO = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : 'luhar2205';
+const REPO = location.hostname.endsWith('.github.io') ? (location.pathname.split('/')[1] || 'deluluuu') : 'deluluuu';
+const b64 = (txt) => btoa(unescape(encodeURIComponent(txt)));
+async function gh(caminho, metodo = 'GET', corpo) {
+  const tk = localStorage.getItem(TOKEN); if (!tk) throw new Error('sem token');
+  const r = await fetch(`https://api.github.com/repos/${DONO}/${REPO}/contents/${caminho}`, { method: metodo, headers: { Authorization: `Bearer ${tk}`, Accept: 'application/vnd.github+json' }, body: corpo ? JSON.stringify(corpo) : undefined, cache: 'no-store' });
+  if (!r.ok && !(metodo === 'GET' && r.status === 404)) throw new Error(`GitHub respondeu ${r.status}`);
+  return r.status === 404 ? null : r.json();
+}
+async function subirArquivo(caminho, base64, msg) { const atual = await gh(caminho + '?ref=main'); return gh(caminho, 'PUT', { message: msg, content: base64, branch: 'main', ...(atual?.sha ? { sha: atual.sha } : {}) }); }
+const arqBase64 = (blob) => new Promise((ok, erro) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1]); fr.onerror = erro; fr.readAsDataURL(blob); });
+const NOMES = { musica: 'Música (Spotify ou Apple Music)', fotos: 'Fotografia publicitária', insta: 'Instagram', orcamento: 'Perguntas do orçamento', contato: 'Contato (whats, e-mail, redes)', portao: 'Tela de entrada', hero: 'Logo (cantos)', keynote: 'Apresentação', letreiro: 'Letreiro', servicos: 'Serviços', eventos: 'Eventos', pacotes: 'Pacotes', trabalhos: 'Trabalhos', processo: 'Como funciona', trofeus: 'Troféus', sobre: 'Sobre você', depoimentos: 'Depoimentos', fora: 'Fora das câmeras', faculdade: 'Faculdade', faq: 'Dúvidas', fecho: 'Contato (título)', fada: 'Fadinha guia', meta: 'Título da aba', rodape: 'Rodapé' };
 
 export function ligar(api) {
   const { editor } = api;
@@ -14,7 +27,8 @@ export function ligar(api) {
   document.body.classList.add('editando');
   let renderT;
   const salvar = (rerender = true) => {
-    api.salvarRascunho(); status('rascunho salvo neste navegador');
+    api.salvarRascunho(); status(localStorage.getItem(AUTO) === '1' ? 'publicando em instantes…' : 'salvo aqui. clica em Publicar no site');
+    if (localStorage.getItem(AUTO) === '1' && localStorage.getItem(TOKEN)) { clearTimeout(pubT); pubT = setTimeout(publicar, 4000); }
     if (rerender) { clearTimeout(renderT); renderT = setTimeout(() => api.render(), 350); }
   };
 
@@ -23,23 +37,48 @@ export function ligar(api) {
   barra.className = 'ed-barra';
   barra.innerHTML = `<span class="ed-titulo">✎ modo edição</span><span class="ed-status">clique em qualquer texto pra editar</span>
     <button type="button" data-ed="dados">Listas e dados</button>
-    <button type="button" class="verde" data-ed="baixar">Baixar content.json</button>
-    <button type="button" data-ed="copiar">Copiar JSON</button>
+    <button type="button" class="verde" data-ed="publicar">Publicar no site ✦</button>
+    <label title="Publica sozinho alguns segundos depois de cada mudança"><input type="checkbox" data-ed="auto"> publicar sozinho</label>
+    <button type="button" data-ed="token">Conectar GitHub</button>
+    <button type="button" data-ed="baixar">Baixar backup</button>
     <label>Importar<input type="file" accept="application/json,.json" hidden data-ed="importar"></label>
     <button type="button" data-ed="descartar">Descartar rascunho</button>
     <button type="button" data-ed="sair">Sair</button>`;
   document.body.append(barra);
   const status = (m) => ($('.ed-status', barra).textContent = m);
+  const autoBox = $('[data-ed="auto"]', barra); autoBox.checked = localStorage.getItem(AUTO) === '1';
+  autoBox.addEventListener('change', () => { localStorage.setItem(AUTO, autoBox.checked ? '1' : '0'); if (autoBox.checked && !localStorage.getItem(TOKEN)) pedirToken(); });
+  let pubT = null, publicando = false;
+  async function publicar() {
+    if (!localStorage.getItem(TOKEN)) { pedirToken(); return; }
+    if (publicando) { clearTimeout(pubT); pubT = setTimeout(publicar, 1500); return; }
+    publicando = true; status('publicando…');
+    try { await subirArquivo('content.json', b64(JSON.stringify(api.C(), null, 2)), 'Atualiza conteúdo pelo modo edição'); localStorage.removeItem(api.RASCUNHO); status('publicado ✓ o site atualiza em ~1 minuto'); api.aviso('publicado no site ✦'); }
+    catch (e) { status('não publicou: ' + e.message); api.aviso('não deu pra publicar. confere o token do GitHub'); }
+    publicando = false;
+  }
+  function pedirToken() {
+    abrirPainel(`<h3>Conectar ao GitHub</h3>
+      <p>Uma vez só, neste navegador. Assim tudo que você muda vai direto pro site, sem baixar arquivo.</p>
+      <ol style="padding-left:18px;display:grid;gap:6px;font-size:14px"><li>Abre <b>github.com/settings/personal-access-tokens/new</b></li><li>Nome: <i>delulu site</i>. Em <b>Repository access</b> escolhe <b>Only select repositories → ${REPO}</b></li><li>Em <b>Permissions → Contents</b> marca <b>Read and write</b></li><li>Gera e cola o token aqui embaixo</li></ol>
+      <label>Token<input type="text" data-tk placeholder="github_pat_…" autocomplete="off"></label>
+      <button type="button" class="ed-add" data-salvar-tk>Salvar e testar</button>
+      <p style="font-size:13px;color:#6B6A66">O token fica guardado só neste navegador. Não usa em computador dos outros.</p>`);
+    const p = $('.ed-painel');
+    $('[data-salvar-tk]', p).addEventListener('click', async () => { const v = $('[data-tk]', p).value.trim(); if (!v) return; localStorage.setItem(TOKEN, v); try { await gh('content.json?ref=main'); api.aviso('GitHub conectado ✦'); status('conectado ao GitHub'); fecharPainel(); } catch (e) { localStorage.removeItem(TOKEN); api.aviso('token não funcionou: ' + e.message); } });
+  }
 
   barra.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-ed]'); if (!b) return;
     const acao = b.dataset.ed;
     if (acao === 'dados') abrirPainel();
+    if (acao === 'publicar') publicar();
+    if (acao === 'token') pedirToken();
     if (acao === 'baixar') {
       const blob = new Blob([JSON.stringify(api.C(), null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'content.json'; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-      api.aviso('Agora sobe esse content.json no GitHub no lugar do antigo');
+      api.aviso('backup baixado');
     }
     if (acao === 'copiar') { try { await navigator.clipboard.writeText(JSON.stringify(api.C(), null, 2)); api.aviso('JSON copiado'); } catch { api.aviso('Não deu pra copiar'); } }
     if (acao === 'descartar') {
@@ -79,12 +118,24 @@ export function ligar(api) {
     abrirPainel(`<h3>Trocar imagem</h3>
       <p>Melhor jeito: sobe a foto na pasta <b>media/</b> do GitHub e escreve o caminho aqui (ex.: <code>media/ensaio-01.webp</code>). Também dá pra escolher um arquivo do computador: ele fica embutido no content.json (deixa o arquivo pesado, use pouco).</p>
       <label>Caminho ou link<input type="text" data-cam value="${esc(api.pegar(caminho)?.startsWith?.('data:') ? '(imagem embutida)' : api.pegar(caminho) || '')}"></label>
-      <label>Ou escolher do computador<input type="file" accept="image/*" data-arq></label>
+      <label>Ou escolher do computador (foto ou vídeo)<input type="file" accept="image/*,video/mp4,video/webm,video/quicktime" data-arq></label>
       <button type="button" data-tirar class="ed-add">Deixar vazio (vira espaço reservado)</button>`);
     const p = $('.ed-painel');
     $('[data-cam]', p).addEventListener('change', (e) => { api.por(caminho, e.target.value.trim()); salvar(); });
     $('[data-tirar]', p).addEventListener('click', () => { api.por(caminho, ''); salvar(); fecharPainel(); });
-    $('[data-arq]', p).addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return; api.por(caminho, await comprimir(f)); salvar(); fecharPainel(); api.aviso('Imagem trocada'); });
+    $('[data-arq]', p).addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return; await usarArquivo(caminho, f); fecharPainel(); });
+  }
+  async function usarArquivo(caminho, f) {
+    const video = f.type.startsWith('video/');
+    if (!localStorage.getItem(TOKEN)) { if (video) { api.aviso('pra vídeo, conecta o GitHub primeiro'); pedirToken(); return; } api.por(caminho, await comprimir(f)); salvar(); api.aviso('imagem trocada'); return; }
+    if (video && f.size > 40e6) { api.aviso('vídeo grande demais (máx. 40 MB). comprime antes'); return; }
+    status('enviando arquivo…'); api.aviso(video ? 'enviando vídeo… pode demorar um pouquinho' : 'enviando foto…');
+    try {
+      const blob = video ? f : await (await fetch(await comprimir(f))).blob();
+      const nome = `media/enviados/${Date.now().toString(36)}-${f.name.toLowerCase().replace(/\.[a-z0-9]+$/, '').replace(/[^a-z0-9]+/g, '-').slice(0, 40)}.${video ? f.name.split('.').pop().toLowerCase() : 'webp'}`;
+      await subirArquivo(nome, await arqBase64(blob), 'Envia arquivo pelo modo edição');
+      api.previa(nome, URL.createObjectURL(blob)); api.por(caminho, nome); salvar(); api.aviso('arquivo no site ✦');
+    } catch (e) { api.aviso('não deu pra enviar: ' + e.message); status('erro ao enviar'); }
   }
   async function comprimir(f) {
     const bmp = await createImageBitmap(f); const s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
@@ -119,7 +170,7 @@ export function ligar(api) {
     const desenhar = () => { $('[data-form]', p).innerHTML = campo(chave, api.pegar(chave)); };
     desenhar();
     p.addEventListener('input', (e) => { const i = e.target.closest('[data-cam]'); if (!i || i.type === 'file') return; api.por(i.dataset.cam, i.value); salvar(); });
-    p.addEventListener('change', async (e) => { const i = e.target.closest('[data-arquivo]'); if (!i) return; const f = i.files[0]; if (!f) return; api.por(i.dataset.arquivo, await comprimir(f)); salvar(); desenhar(); });
+    p.addEventListener('change', async (e) => { const i = e.target.closest('[data-arquivo]'); if (!i) return; const f = i.files[0]; if (!f) return; await usarArquivo(i.dataset.arquivo, f); desenhar(); });
     p.addEventListener('click', (e) => {
       const b = e.target.closest('[data-op]'); if (!b) return;
       const lista = api.pegar(b.dataset.lista); const i = +b.dataset.i;
@@ -155,9 +206,9 @@ export function ligar(api) {
     const longo = typeof v === 'string' && v.length > 70;
     return `<label>${esc(nome)}${ehImg && v?.startsWith?.('data:') ? ' (imagem embutida)' : ''}
       ${longo ? `<textarea data-cam="${cam}" rows="3" style="font:400 15px/1.4 var(--txt);padding:10px 12px;border:2px solid #111;border-radius:12px">${esc(valor)}</textarea>` : `<input type="text" data-cam="${cam}" value="${esc(valor)}">`}
-      ${ehImg && nome !== 'video' ? `<input type="file" accept="image/*" data-arquivo="${cam}">` : ''}</label>`;
+      ${ehImg ? `<input type="file" accept="${nome === 'video' ? 'video/*' : 'image/*,video/*'}" data-arquivo="${cam}">` : ''}</label>`;
   }
 
-  status(document.documentElement.classList.contains('tem-rascunho') ? 'rascunho local carregado' : 'clique em qualquer texto pra editar');
+  status(localStorage.getItem(TOKEN) ? 'conectado ao GitHub. edita e publica' : 'clique em qualquer texto pra editar');
   api.aviso('Modo edição ligado ✎');
 }

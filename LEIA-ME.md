@@ -1,26 +1,41 @@
-# the delulu labs — site (v4)
+# the delulu labs — site (v5)
 
-Site estático (HTML, CSS e JS puro). Publicado pelo GitHub Pages: https://luhar2205.github.io/deluluuu/
+Site estático (HTML, CSS e JS puro), publicado pelo GitHub Pages: https://luhar2205.github.io/deluluuu/
 
-## Editar sem mexer em código
-1. Abre `https://luhar2205.github.io/deluluuu/#editar` (ou aperta Ctrl+Shift+E, ou clica 3 vezes no morceguinho do rodapé).
-2. Clica em qualquer texto e escreve por cima. Clica numa imagem ou num espaço tracejado pra trocar.
-3. Em **Listas e dados** você adiciona/tira serviços, fotos, trabalhos, vídeos dos reels, cases, sites, perguntas e preenche **whatsapp, e-mail, instagram e tiktok**.
-4. Tudo fica salvo como rascunho só no seu navegador. Pra publicar: **Baixar content.json** → no GitHub, *Add file → Upload files* → solta o arquivo (substitui o antigo) → *Commit*.
+## Editar e publicar na hora (sem baixar arquivo)
+1. Abre `https://luhar2205.github.io/deluluuu/#editar` (ou Ctrl+Shift+E, ou 3 cliques no morceguinho do rodapé).
+2. Clica em **Conectar GitHub** (uma vez só, neste navegador) e segue os 4 passos pra colar o token.
+3. Edita direto na página: clica nos textos, clica nas fotos/vídeos pra trocar. Em **Listas e dados** ficam whatsapp, redes, música, pacotes, troféus, fotos, falas da fada etc.
+4. Clica **Publicar no site ✦** — ou marca **publicar sozinho** e ele publica alguns segundos depois de cada mudança. O site atualiza pra todo mundo em ~1 minuto.
+5. Fotos e vídeos escolhidos do computador sobem sozinhos pra `media/enviados/` (vídeo até 40 MB; o ideal é bem menos).
 
-## Fotos e vídeos
-- Sobe os arquivos na pasta `media/` (webp ou jpg até ~1600 px; vídeos mp4 verticais leves, até ~8 MB).
-- No editor, escreve o caminho, ex.: `media/casamento-01.webp`. Nos reels, o campo `video` aceita `media/reel-casamento.mp4` e `capa` aceita uma imagem.
-- Tudo que começa com `[` aparece tracejado no site: é espaço reservado esperando conteúdo.
+## Música
+Em **Listas e dados → Música**, cola o link da música do Spotify (`open.spotify.com/track/…`) ou do Apple Music. Ela aparece no menu de vidro (botão ☰ lá em cima).
 
-## WhatsApp
-Preenche `contato.whatsapp` só com números (DDD + número). Todos os botões passam a abrir o WhatsApp com mensagem pronta (cada serviço tem a sua em `msg`).
+## Fada madrinha
+- Falas e pra onde ela aponta: **Listas e dados → Fadinha guia** (`falas` e `alvos`).
+- Voz: lista das falas em `media/voz/FALAS.md`. Gera no VoiceStudio/ElevenLabs, sobe os mp3 e preenche `audios`. Sem áudio, ela usa a voz do aparelho.
+- Atenção: os pesos padrão do VoiceStudio (OmniVoice) são de uso não comercial (CC-BY-NC). Pra usar no site de trabalho, escolhe no Model Manager um modelo com licença comercial, ou usa ElevenLabs.
+
+## Orçamento → WhatsApp (+ planilha/CRM opcional)
+O botão "quero saber o valor" abre um passo a passo que monta a mensagem e abre o WhatsApp.
+Pra cada pedido também cair numa planilha do Google:
+1. Cria uma planilha no Google Sheets → **Extensões → Apps Script** → cola:
+```js
+function doPost(e) {
+  const d = JSON.parse(e.postData.contents);
+  const aba = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  if (aba.getLastRow() === 0) aba.appendRow(['quando','nome','servico','evento','data','local','horas','detalhes','status']);
+  aba.appendRow([d.quando, d.nome, d.servico, d.evento, d.data, d.local, d.horas, d.obs, 'novo']);
+  return ContentService.createTextOutput('ok');
+}
+```
+2. **Implantar → Nova implantação → App da Web**, executar como você, acesso "Qualquer pessoa" → copia a URL.
+3. Cola a URL em **Listas e dados → Contato → crm_webhook**.
+
+## Sons
+Efeitos em `media/sons/` (Freesound, CC0, créditos em `media/sons/CREDITOS.md`). Trilha de fundo: `media/sons/trilha.mp3`.
 
 ## Logo
-As camadas vieram do PSD original (`media/logo/`), posição em `media/logo/mapa.json`.
-Fontes: Bricolage Grotesque, Geist e Geist Mono (OFL), servidas pelo próprio site.
-
-## Som e fadinha
-- Os efeitos sonoros estão em `media/sons/` (Freesound, licença CC0, créditos em `media/sons/CREDITOS.md`). A trilha de fundo é `media/sons/trilha.mp3`: troca pelo arquivo que quiser com o mesmo nome.
-- A voz da fadinha usa a voz em português do próprio aparelho (muda um pouco entre iPhone, Android e computador).
-- As falas da fadinha e as opções do menu "o que você quer negociar?" ficam em **Listas e dados → Fadinha guia**.
+Camadas do PSD original em `media/logo/` (contorno refeito igual ao PNG oficial), posições em `media/logo/mapa.json`.
+Fontes: Bricolage Grotesque e Geist Mono (OFL), servidas pelo próprio site.
