@@ -59,7 +59,9 @@ const faiscas = (() => {
 /* ================= SOM (efeitos CC0 do Freesound + voz da fadinha) ================= */
 const som = (() => {
   const NOMES = ['fada', 'brilho', 'conquista', 'magia', 'voo', 'vento', 'abre', 'pop', 'confete', 'passa', 'clique', 'tique', 'fala', 'boom', 'sobe', 'parabens'];
-  let ctx = null, mestre = null, buf = {}, ligado = false, ultimo = {}, trilha = null;
+  let ctx = null, mestre = null, buf = {}, ligado = false, ultimo = {}, trilha = null, falando = false;
+  const BASE = .045, BAIXO = .01; // trilha bem baixinha, a Lulu sempre por cima
+  let modo = (() => { try { return localStorage.getItem('delulu-musica') || 'trilha'; } catch { return 'trilha'; } })();
   async function carregar() {
     await Promise.all(NOMES.map(async (n) => { try { const r = await fetch(`media/sons/${n}.mp3`); buf[n] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch {} }));
   }
@@ -69,7 +71,7 @@ const som = (() => {
     if (v && !ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); mestre = ctx.createGain(); mestre.gain.value = .8; mestre.connect(ctx.destination); carregar(); }
     if (ctx) { ctx.resume?.(); mestre.gain.setTargetAtTime(v ? .8 : 0, ctx.currentTime, .05); }
     if (!trilha) { trilha = new Audio('media/sons/trilha.mp3'); trilha.loop = true; trilha.volume = 0; }
-    if (v) { trilha.play().catch(() => {}); fade(trilha, .09); } else { fade(trilha, 0, () => trilha.pause()); voz.calar(); }
+    if (v) aplicarModo(); else { fade(trilha, 0, () => trilha.pause()); ilha.yt('pauseVideo'); voz.calar(); }
   }
   function fade(a, alvo, fim) { clearInterval(a._f); a._f = setInterval(() => { const d = alvo - a.volume; if (Math.abs(d) < .01) { a.volume = alvo; clearInterval(a._f); fim?.(); return; } a.volume = clamp(a.volume + Math.sign(d) * .01, 0, 1); }, 40); }
   function tocar(n, { vol = .6, rate = 1, gap = 40, pan = 0 } = {}) {
@@ -79,9 +81,16 @@ const som = (() => {
     if (pan && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); no = p; }
     s.connect(g); no.connect(mestre); s.start();
   }
-  const abaixar = (v) => { if (trilha && ligado) fade(trilha, v); };
-  const pausarTrilha = () => { if (trilha) fade(trilha, 0, () => trilha.pause()); };
-  return { ligar, tocar, abaixar, pausarTrilha, get ligado() { return ligado; } };
+  function aplicarModo() {
+    if (!ligado || !trilha) return;
+    if (modo === 'trilha') { trilha.play().catch(() => {}); fade(trilha, falando ? BAIXO : BASE); ilha.yt('pauseVideo'); }
+    else { fade(trilha, 0, () => { if (modo !== 'trilha') trilha.pause(); }); if (modo === 'playlist') ilha.tocarPlaylist(); else ilha.yt('pauseVideo'); }
+  }
+  function setModo(m) { modo = m; try { localStorage.setItem('delulu-musica', m); } catch {} aplicarModo(); }
+  // abaixa a música enquanto a Lulu fala
+  const abaixar = (v) => { falando = v < .05; if (!ligado) return; if (modo === 'trilha' && trilha && !trilha.paused) fade(trilha, falando ? BAIXO : BASE); if (modo === 'playlist') ilha.yt('setVolume', [falando ? 12 : 45]); };
+  const pausarTrilha = () => setModo('playlist');
+  return { ligar, tocar, abaixar, pausarTrilha, setModo, get ligado() { return ligado; }, get modo() { return modo; } };
 })();
 const voz = (() => {
   let escolhida = null;
@@ -830,39 +839,51 @@ const ilha = (() => {
   document.addEventListener('pointerdown', (e) => { if (el.classList.contains('aberta') && !e.target.closest('.ilha')) abrir(false); });
   function secao(nome) { if (nome === atual) return; atual = nome; const s = $('.ilha__secao'); s.textContent = NOMES_SECAO[nome] || nome; s.classList.remove('troca'); void s.offsetWidth; s.classList.add('troca'); }
   function musica() {
-    const M = C.musica || {}; const box = $('.ilha__musica');
-    box.innerHTML = `<div class="musica"><div class="musica__capa"></div><div><small>${esc(M.rotulo || 'tocando')}</small><b>${esc(M.titulo)}</b><span>${esc(M.artista)}</span></div><button type="button" data-tocar aria-label="Tocar música">▶</button><div class="musica__embed"></div></div>`;
+    const M = C.musica || {}; const box = $('.ilha__musica'); const temSp = M.spotify && !vazio(M.spotify);
+    box.innerHTML = `<div class="musica${som.modo === 'playlist' && $('.musica__embed iframe') ? ' tocando' : ''}"><div class="musica__capa"></div><div><small>${esc(M.rotulo || 'tocando')}</small><b>${esc(M.titulo)}</b><span>${esc(M.artista)}${temSp ? ` · <a href="${esc(M.spotify)}" target="_blank" rel="noopener">abrir no Spotify ↗</a>` : ''}</span></div><button type="button" data-tocar aria-label="Tocar ou pausar a playlist">${som.modo === 'playlist' ? '❚❚' : '▶'}</button>
+      <div class="musica__modos"><button type="button" data-modo="playlist">playlist (mix)</button><button type="button" data-modo="trilha">trilha do site</button><button type="button" data-modo="nada">sem música</button></div><div class="musica__embed"></div></div>`;
+    marcarModo();
   }
+  const marcarModo = () => $$('[data-modo]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.modo === som.modo));
   function embed(url) {
     const sp = url.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist)\/([A-Za-z0-9]+)/); if (sp) return `https://open.spotify.com/embed/${sp[1]}/${sp[2]}?utm_source=generator&theme=0`;
     if (/music\.apple\.com/.test(url)) return url.replace('music.apple.com', 'embed.music.apple.com');
-    const ytl = url.match(/[?&]list=([A-Za-z0-9_-]+)/); if (/youtu/.test(url) && ytl) return `https://www.youtube-nocookie.com/embed/videoseries?list=${ytl[1]}&autoplay=1`;
-    const ytv = url.match(/(?:youtu\.be\/|v=|shorts\/)([A-Za-z0-9_-]{11})/); if (ytv) return `https://www.youtube-nocookie.com/embed/${ytv[1]}?autoplay=1`;
+    const ytl = url.match(/[?&]list=([A-Za-z0-9_-]+)/); if (/youtu/.test(url) && ytl) return `https://www.youtube-nocookie.com/embed/videoseries?list=${ytl[1]}&autoplay=1&enablejsapi=1&playsinline=1&origin=${encodeURIComponent(location.origin)}`;
+    const ytv = url.match(/(?:youtu\.be\/|v=|shorts\/)([A-Za-z0-9_-]{11})/); if (ytv) return `https://www.youtube-nocookie.com/embed/${ytv[1]}?autoplay=1&enablejsapi=1`;
     return null;
   }
+  // controla o player do YouTube por mensagem (modo mix = aleatório)
+  function yt(func, args = []) { const f = $('.musica__embed iframe'); if (f && /youtube/.test(f.src)) f.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*'); }
+  function tocarPlaylist() {
+    const M = C.musica || {}; const src = !vazio(M.link) && embed(M.link);
+    if (!src) { aviso('a playlist ainda não foi escolhida'); som.setModo('trilha'); return; }
+    const box = $('.musica__embed'); let f = $('iframe', box);
+    if (!f) {
+      box.innerHTML = `<iframe class="${/youtube/.test(src) ? 'yt' : ''}" src="${esc(src)}" allow="autoplay; encrypted-media; picture-in-picture" title="Playlist do Harley"></iframe>`; f = $('iframe', box);
+      f.addEventListener('load', () => { const ouvir = () => f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'delulu' }), '*'); ouvir();
+        [600, 1400, 2600].forEach((ms, i) => setTimeout(() => { ouvir(); yt('setShuffle', [true]); yt('setLoop', [true]); yt('setVolume', [45]); if (i === 0) yt('nextVideo'); yt('playVideo'); }, ms)); });
+    } else yt('playVideo');
+    $('.musica')?.classList.add('tocando'); const b = $('[data-tocar]'); if (b) b.textContent = '❚❚'; marcarModo();
+  }
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-tocar]'); if (!b) return; const M = C.musica || {}; const src = !vazio(M.link) && embed(M.link);
-    if (!src) { aviso('a música ainda não foi escolhida (edita em "Música")'); return; }
-    const box = $('.musica__embed'); if (!box.firstChild) box.innerHTML = `<iframe class="${/youtube/.test(src) ? 'yt' : ''}" src="${esc(src)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Música"></iframe>`;
-    $('.musica').classList.add('tocando'); som.pausarTrilha(); b.textContent = '♪';
+    const m = e.target.closest('[data-modo]'); if (m) { if (!som.ligado) som.ligar(true); som.setModo(m.dataset.modo); marcarModo(); if (m.dataset.modo !== 'playlist') { $('.musica')?.classList.remove('tocando'); const b = $('[data-tocar]'); if (b) b.textContent = '▶'; } return; }
+    const b = e.target.closest('[data-tocar]'); if (!b) return;
+    if (som.modo === 'playlist' && $('.musica__embed iframe')) { som.setModo('nada'); yt('pauseVideo'); b.textContent = '▶'; $('.musica').classList.remove('tocando'); marcarModo(); }
+    else { if (!som.ligado) som.ligar(true); som.setModo('playlist'); }
   });
   function perguntar() {
     if (perguntou || !som.ligado || editor.ativo) return; perguntou = true;
-    try { const ant = localStorage.getItem('delulu-musica'); if (ant) { aplicar(ant, false); return; } } catch {}
+    try { if (localStorage.getItem('delulu-musica-perguntou')) return; localStorage.setItem('delulu-musica-perguntou', '1'); } catch {}
     const M = C.musica || {}; const temPlaylist = !vazio(M.link);
     const box = document.createElement('div'); box.className = 'ilha__pergunta';
-    box.innerHTML = `<p><b>o que toca enquanto você passeia?</b></p><div>${temPlaylist ? `<button type="button" class="btn" data-mus="playlist"><i></i>${esc(M.titulo || 'playlist do Harley')}</button>` : ''}<button type="button" class="btn btn--linha" data-mus="trilha">trilha do site</button><button type="button" class="btn btn--linha" data-mus="nada">sem música</button></div><i class="ilha__tempo"></i>`;
+    box.innerHTML = `<p><b>o que toca enquanto você passeia?</b></p><div>${temPlaylist ? `<button type="button" class="btn" data-mus="playlist"><i></i>${esc(M.titulo || 'playlist do Harley')} (mix)</button>` : ''}<button type="button" class="btn btn--linha" data-mus="trilha">trilha do site</button><button type="button" class="btn btn--linha" data-mus="nada">sem música</button></div><i class="ilha__tempo"></i>`;
     el.append(box); som.tocar('fala', { vol: .4 });
-    const t = setTimeout(() => escolher('trilha', false), 9000);
-    box.addEventListener('click', (e) => { const b = e.target.closest('[data-mus]'); if (b) { clearTimeout(t); escolher(b.dataset.mus, true); } });
-    function escolher(op, salvar) { if (salvar) try { localStorage.setItem('delulu-musica', op); } catch {} box.classList.add('sai'); setTimeout(() => box.remove(), 500); aplicar(op, true); }
+    const t = setTimeout(() => escolher(som.modo), 9000);
+    box.addEventListener('click', (e) => { const b = e.target.closest('[data-mus]'); if (b) { clearTimeout(t); escolher(b.dataset.mus); } });
+    function escolher(op) { box.classList.add('sai'); setTimeout(() => box.remove(), 500); som.setModo(op); marcarModo(); if (op === 'playlist') aviso('tocando a playlist do Harley no modo mix ✦ (controle no menu ☰)'); }
   }
   let perguntou = false;
-  function aplicar(op, falou) {
-    if (op === 'nada') som.pausarTrilha();
-    if (op === 'playlist') { const src = !vazio(C.musica?.link) && embed(C.musica.link); if (!src) return; $('.musica__embed').innerHTML = `<iframe class="${/youtube/.test(src) ? 'yt' : ''}" src="${esc(src)}" allow="autoplay; encrypted-media; picture-in-picture" title="Música"></iframe>`; $('.musica').classList.add('tocando'); som.pausarTrilha(); if (falou) aviso('a playlist tá no menu de vidro ☰'); }
-  }
-  return { abrir: () => abrir(true), fechar: () => abrir(false), secao, musica, perguntar };
+  return { abrir: () => abrir(true), fechar: () => abrir(false), secao, musica, perguntar, yt, tocarPlaylist };
 })();
 
 /* ================= CRACHÁ PENDURADO (corda com física) ================= */

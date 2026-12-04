@@ -960,8 +960,9 @@
   "musica": {
     "titulo": "a playlist do Harley",
     "artista": "o que tá tocando no labs",
-    "link": "[preencher: link da playlist no YouTube, Spotify ou Apple Music]",
-    "rotulo": "tocando agora"
+    "link": "https://youtube.com/playlist?list=PLc_tXDf8ZzX0",
+    "rotulo": "tocando agora",
+    "spotify": "https://open.spotify.com/playlist/7FXq9eaM3nbkJx7coLxwfT"
   },
   "fotos": {
     "titulo": "fotografia publicitária",

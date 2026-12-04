@@ -801,3 +801,7 @@ body.guia .madrinha { opacity: 1; }
 .ed-fotos img, .ed-fotos video, .ed-fotos span { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: var(--papel2); display: grid; place-items: center; font-size: 11px; color: var(--cinza); }
 .ed-fotos small { font: 500 9px var(--mono); color: var(--cinza); line-height: 1.2; word-break: break-word; }
 .ilha__painel { position: absolute; left: 0; right: 0; top: 56px; }
+.musica__modos { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; }
+.musica__modos button { width: auto; height: auto; padding: 8px 12px; border-radius: 99px; background: rgba(255,255,255,.12); color: #fff; font: 600 13px var(--txt); }
+.musica__modos button[aria-pressed="true"] { background: var(--verde); color: var(--tinta); }
+.musica span a { color: var(--verde); }
