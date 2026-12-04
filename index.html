@@ -4,92 +4,95 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>the delulu labs · Harley Luiz</title>
-<meta name="description" content="Storymaker de eventos, fotografia, identidade visual e redes sociais.">
+<meta name="description" content="Fotos e vídeos do seu evento, social media, logo, convites e design.">
 <meta property="og:title" content="the delulu labs · Harley Luiz">
-<meta property="og:description" content="Storymaker de eventos, fotografia, logo e redes sociais.">
+<meta property="og:description" content="Fotos e vídeos do seu evento, social media, logo, convites e design.">
 <meta property="og:image" content="media/og.jpg">
 <meta name="theme-color" content="#F3F2EE">
 <link rel="icon" href="media/logo/fada-rosa.webp">
 <link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/logo/contorno.webp" as="image">
 <link rel="preload" href="media/logo/delulu.webp" as="image">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="vendor/lenis.css">
 <link rel="stylesheet" href="estilo.css">
 </head>
-<body class="intro">
+<body class="intro portao-aberto">
 <a class="pular-link" href="#servicos">pular pro conteúdo</a>
 <canvas class="faiscas" aria-hidden="true"></canvas>
 
+<div class="portao" role="dialog" aria-modal="true" aria-labelledby="portao-t">
+  <div class="portao__fada"><img src="media/logo/fada-rosa.webp" alt="" width="377" height="282"></div>
+  <p class="etq" id="portao-t" data-k="portao.titulo"></p>
+  <p class="portao__txt" data-k="portao.texto"></p>
+  <div class="portao__btns">
+    <button type="button" class="btn" data-entrar="1"><i></i><span data-k="portao.com"></span> ♪</button>
+    <button type="button" class="btn btn--linha" data-entrar="0"><span data-k="portao.sem"></span></button>
+  </div>
+</div>
+
 <header class="nav" id="topo">
-  <a class="nav__logo" href="#topo" aria-label="the delulu labs, voltar ao início"><img src="media/logo/logo-completo.webp" alt="" width="1200" height="553"></a>
+  <a class="nav__logo" href="#topo" aria-label="the delulu labs, voltar ao início"><img src="media/logo/logo-completo.webp" alt="" width="1200" height="566"></a>
   <nav class="nav__links" aria-label="Seções">
-    <a href="#servicos">serviços</a><a href="#storymaker">storymaker</a><a href="#trabalhos">trabalhos</a><a href="#como">como funciona</a><a href="#faculdade">faculdade</a>
+    <a href="#servicos">serviços</a><a href="#eventos">eventos</a><a href="#pacotes">pacotes</a><a href="#trabalhos">trabalhos</a><a href="#trofeus">troféus</a><a href="#fora">sobre</a>
   </nav>
+  <button class="som" type="button" aria-pressed="false" aria-label="Ligar ou desligar o som"><span class="som__barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="som__txt">som</span></button>
   <a class="btn btn--whats nav__cta" data-whats href="#contato"><i></i>chamar no whats</a>
   <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu-cel">menu</button>
 </header>
-<div class="menu-cel" id="menu-cel" hidden>
-  <a href="#servicos">serviços</a><a href="#storymaker">storymaker</a><a href="#trabalhos">trabalhos</a><a href="#como">como funciona</a><a href="#faculdade">faculdade</a><a href="#contato">contato</a>
+<div class="menu-cel" id="menu-cel" hidden data-lenis-prevent>
+  <a href="#servicos">serviços</a><a href="#eventos">eventos</a><a href="#pacotes">pacotes</a><a href="#trabalhos">trabalhos</a><a href="#trofeus">troféus</a><a href="#fora">sobre</a><a href="#contato">contato</a>
 </div>
 
 <main>
-  <section class="hero" id="inicio" aria-label="the delulu labs">
+  <section class="hero" id="inicio" aria-label="the delulu labs" data-fala="inicio">
     <div class="hero__grade" aria-hidden="true"><i class="h"></i><i class="v"></i></div>
     <span class="canto canto--1 etq" data-k="hero.canto1"></span>
     <span class="canto canto--2 etq" data-k="hero.canto2"></span>
     <span class="canto canto--3 etq contador" aria-hidden="true">carregando delírio <b>000</b>%</span>
-    <div class="palco" id="palco" role="img" aria-label="Logo the delulu labs: a palavra delulu em verde, com fadas, estrelas, sóis e um morceguinho"></div>
-    <div class="hero__base">
-      <div>
-        <p class="hero__oi" data-k="hero.oi"></p>
-        <p class="hero__sub" data-k="hero.sub"></p>
-      </div>
-      <div class="hero__btns">
-        <a class="btn btn--whats" data-whats href="#contato"><i></i><span data-k="hero.cta1"></span></a>
-        <a class="btn btn--linha" href="#trabalhos"><span data-k="hero.cta2"></span> ↓</a>
-      </div>
-    </div>
-    <button class="pular-intro etq" type="button">pular ›</button>
+    <div class="palco" id="palco" role="img" aria-label="Logo the delulu labs: a palavra delulu em verde com contorno preto e branco, fadas, estrelas, sóis e um morceguinho"></div>
+    <a class="hero__rola etq" href="#keynote"><span data-k="hero.rola"></span> <b aria-hidden="true">↓</b></a>
   </section>
 
-  <section class="manifesto" aria-label="Manifesto">
-    <h1 class="manifesto__t"><span data-k="manifesto.antes"></span> <mark class="marca"><span data-k="manifesto.marca"></span></mark></h1>
-    <p class="manifesto__p" data-k="manifesto.texto"></p>
-  </section>
+  <section class="keynote" id="keynote" data-fala="keynote"></section>
 
   <div class="letreiro" aria-hidden="true"><div class="letreiro__trilho"></div></div>
 
-  <section class="servicos" id="servicos">
-    <header class="cab"><span class="etq">01 — serviços</span><h2 data-k="servicos_titulo"></h2><p data-k="servicos_sub"></p></header>
+  <section class="servicos" id="servicos" data-fala="servicos">
+    <header class="cab" data-cab><span class="etq"><span>01 — serviços</span><span>clica pra abrir</span></span><h2 data-k="servicos_titulo"></h2><p data-k="servicos_sub"></p></header>
     <div class="sanfona"></div>
   </section>
 
-  <section class="story escuro" id="storymaker"></section>
-
-  <section class="trabalhos" id="trabalhos"></section>
-
-  <section class="como" id="como"></section>
-
-  <section class="sobre" id="sobre"></section>
-
+  <section class="story escuro" id="eventos" data-fala="eventos"></section>
+  <section class="pacotes" id="pacotes" data-fala="pacotes"></section>
+  <section class="trabalhos" id="trabalhos" data-fala="trabalhos"></section>
+  <section class="como" id="como" data-fala="como"></section>
+  <section class="trofeus escuro" id="trofeus" data-fala="trofeus"></section>
+  <section class="sobre" id="sobre" data-fala="sobre"></section>
   <section class="depo" id="depoimentos"></section>
-
-  <section class="facul" id="faculdade"></section>
-
-  <section class="faq" id="faq"></section>
-
-  <section class="fecho" id="contato"></section>
+  <section class="fora" id="fora" data-fala="fora"></section>
+  <section class="faq" id="faq" data-fala="faq"></section>
+  <section class="fecho" id="contato" data-fala="contato"></section>
 </main>
 
 <footer class="rodape">
   <div class="caixa"><canvas aria-label="Brincadeira: fadas do logo caindo numa caixa, dá pra arrastar e arremessar"></canvas><span class="etq caixa__dica" data-k="rodape.lab"></span></div>
-  <div class="rodape__linha"><span data-k="rodape.texto"></span><button class="rodape__morcego" type="button" aria-label="morceguinho"><img src="media/logo/morcego.webp" alt="" width="250" height="160"></button><a href="#topo">voltar pro topo ↑</a></div>
+  <div class="rodape__linha"><span data-k="rodape.texto"></span><span data-k="rodape.creditos"></span><button class="rodape__morcego" type="button" aria-label="morceguinho"><img src="media/logo/morcego.webp" alt="" width="250" height="160"></button><a href="#topo">voltar pro topo ↑</a></div>
 </footer>
+
+<div class="fada" aria-live="polite">
+  <div class="fada__balao" hidden>
+    <p class="fada__fala"></p>
+    <div class="fada__opcoes" hidden></div>
+    <div class="fada__pes"><button type="button" class="fada__perg">o que você quer negociar?</button><button type="button" class="fada__x" aria-label="Fechar balão">✕</button></div>
+  </div>
+  <button type="button" class="fada__btn" aria-label="Falar com a fadinha guia"><img src="media/logo/fada-rosa.webp" alt="" width="377" height="282"></button>
+</div>
 
 <a class="flutua btn btn--whats" data-whats href="#contato" aria-label="Pedir orçamento pelo WhatsApp"><i></i>orçamento</a>
 
-<div class="sala" id="sala" role="dialog" aria-modal="true" aria-labelledby="sala-t" hidden><div class="sala__dentro"></div></div>
-<div class="luz" id="luz" role="dialog" aria-modal="true" aria-label="Imagem ampliada" hidden>
+<div class="sala" id="sala" role="dialog" aria-modal="true" aria-labelledby="sala-t" hidden data-lenis-prevent><div class="sala__dentro"></div></div>
+<div class="luz" id="luz" role="dialog" aria-modal="true" aria-label="Imagem ampliada" hidden data-lenis-prevent>
   <button class="luz__x" type="button" aria-label="Fechar">✕</button>
   <button class="luz__ant" type="button" aria-label="Anterior">←</button>
   <figure><img alt=""><figcaption></figcaption></figure>

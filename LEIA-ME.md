@@ -1,4 +1,4 @@
-# the delulu labs — site (v3)
+# the delulu labs — site (v4)
 
 Site estático (HTML, CSS e JS puro). Publicado pelo GitHub Pages: https://luhar2205.github.io/deluluuu/
 
@@ -19,3 +19,8 @@ Preenche `contato.whatsapp` só com números (DDD + número). Todos os botões p
 ## Logo
 As camadas vieram do PSD original (`media/logo/`), posição em `media/logo/mapa.json`.
 Fontes: Bricolage Grotesque, Geist e Geist Mono (OFL), servidas pelo próprio site.
+
+## Som e fadinha
+- Os efeitos sonoros estão em `media/sons/` (Freesound, licença CC0, créditos em `media/sons/CREDITOS.md`). A trilha de fundo é `media/sons/trilha.mp3`: troca pelo arquivo que quiser com o mesmo nome.
+- A voz da fadinha usa a voz em português do próprio aparelho (muda um pouco entre iPhone, Android e computador).
+- As falas da fadinha e as opções do menu "o que você quer negociar?" ficam em **Listas e dados → Fadinha guia**.

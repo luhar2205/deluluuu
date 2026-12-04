@@ -6,7 +6,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const CAMPOS_IMAGEM = ['src', 'capa', 'foto', 'antes', 'depois', 'video'];
-const NOMES = { contato: 'Contato', hero: 'Entrada', sobre: 'Sobre você', cartela: 'Cartas', fotos: 'Fotos', identidades: 'Logos & identidade', campanhas: 'Campanhas', sites: 'Sites', cases: 'Cases', ia: 'IA', lab: 'Lab', fecho: 'Contato (título)', meta: 'Título da aba', rodape: 'Rodapé' };
+const NOMES = { contato: 'Contato (whats, e-mail, redes)', portao: 'Tela de entrada', hero: 'Logo (cantos)', keynote: 'Apresentação', letreiro: 'Letreiro', servicos: 'Serviços', eventos: 'Eventos', pacotes: 'Pacotes', trabalhos: 'Trabalhos', processo: 'Como funciona', trofeus: 'Troféus', sobre: 'Sobre você', depoimentos: 'Depoimentos', fora: 'Fora das câmeras', faculdade: 'Faculdade', faq: 'Dúvidas', fecho: 'Contato (título)', fada: 'Fadinha guia', meta: 'Título da aba', rodape: 'Rodapé' };
 
 export function ligar(api) {
   const { editor } = api;

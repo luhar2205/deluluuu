@@ -8,7 +8,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TOQUE = matchMedia('(hover: none)').matches;
-const RASCUNHO = 'delulu-rascunho-v3';
+const RASCUNHO = 'delulu-rascunho-v4';
 const CORES = ['#00FF01', '#C8B8FF', '#FF9ED8', '#FFE45C', '#9EE6FF'];
 
 let C = {}, MAPA = null, lenis = null;
@@ -39,77 +39,122 @@ const faiscas = (() => {
     ps = ps.filter((p) => agora - p.n < p.vida);
     for (const p of ps) {
       const k = (agora - p.n) / p.vida; p.vy += p.g; p.x += p.vx; p.y += p.vy; p.vx *= .97; p.vy *= .97; p.a += p.va;
+      if (p.tipo === 'conf') { p.vx *= .99; cx.globalAlpha = 1 - k * k * k; cx.fillStyle = p.c; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.scale(1, Math.cos(p.a * 3)); cx.fillRect(-p.r, -p.r * .55, p.r * 2, p.r * 1.1); cx.restore(); continue; }
+      if (p.tipo === 'fum') { const rr = p.r * (1 + k * 2.4); const g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rr); g.addColorStop(0, `rgba(235,233,228,${(.55 * (1 - k)).toFixed(3)})`); g.addColorStop(1, 'rgba(235,233,228,0)'); cx.globalAlpha = 1; cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, rr, 0, 7); cx.fill(); continue; }
       cx.globalAlpha = 1 - k * k; cx.fillStyle = p.c; estrela(p.x, p.y, p.r * (1 - k * .7), p.a);
     }
     if (ps.length) requestAnimationFrame(laco); else { rodando = false; cx.clearRect(0, 0, w, h); }
   }
-  function add(p) { if (RM) return; ps.push(p); if (ps.length > 260) ps.shift(); if (!rodando) { rodando = true; requestAnimationFrame(laco); } }
+  function add(p) { if (RM) return; ps.push(p); if (ps.length > 520) ps.shift(); if (!rodando) { rodando = true; requestAnimationFrame(laco); } }
   return {
     soltar(x, y, n = 14, f = 1) { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = (1.5 + Math.random() * 4) * f; add({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1, g: .08, r: 3 + Math.random() * 6, a: Math.random() * 3, va: (Math.random() - .5) * .2, c: CORES[(Math.random() * CORES.length) | 0], n: performance.now(), vida: 600 + Math.random() * 600 }); } },
+    confete(x, y, n = 80) { for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * 2.4, v = 6 + Math.random() * 11; add({ tipo: 'conf', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: .32, r: 4 + Math.random() * 4, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: CORES[(Math.random() * CORES.length) | 0], n: performance.now(), vida: 1600 + Math.random() * 1200 }); } },
+    fumaca(x, y, n = 12) { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = .6 + Math.random() * 1.8; add({ tipo: 'fum', x: x + Math.cos(a) * 20, y: y + Math.sin(a) * 10, vx: Math.cos(a) * v, vy: Math.sin(a) * v - .8, g: -.01, r: 26 + Math.random() * 30, a: 0, va: 0, c: '#fff', n: performance.now(), vida: 1400 + Math.random() * 900 }); } },
     rastro(x, y, c) { add({ x: x + (Math.random() - .5) * 10, y: y + (Math.random() - .5) * 10, vx: (Math.random() - .5) * .8, vy: Math.random() * .6, g: .02, r: 2 + Math.random() * 4.5, a: Math.random() * 3, va: .05, c: c || CORES[(Math.random() * CORES.length) | 0], n: performance.now(), vida: 500 + Math.random() * 500 }); },
   };
 })();
 
+/* ================= SOM (efeitos CC0 do Freesound + voz da fadinha) ================= */
+const som = (() => {
+  const NOMES = ['fada', 'brilho', 'conquista', 'magia', 'voo', 'vento', 'abre', 'pop', 'confete', 'passa', 'clique', 'tique', 'fala', 'boom', 'sobe', 'parabens'];
+  let ctx = null, mestre = null, buf = {}, ligado = false, ultimo = {}, trilha = null;
+  async function carregar() {
+    await Promise.all(NOMES.map(async (n) => { try { const r = await fetch(`media/sons/${n}.mp3`); buf[n] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch {} }));
+  }
+  function ligar(v) {
+    ligado = v; try { localStorage.setItem('delulu-som', v ? '1' : '0'); } catch {}
+    $('.som').setAttribute('aria-pressed', v); $('.som__txt').textContent = v ? 'som on' : 'som off';
+    if (v && !ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); mestre = ctx.createGain(); mestre.gain.value = .8; mestre.connect(ctx.destination); carregar(); }
+    if (ctx) { ctx.resume?.(); mestre.gain.setTargetAtTime(v ? .8 : 0, ctx.currentTime, .05); }
+    if (!trilha) { trilha = new Audio('media/sons/trilha.mp3'); trilha.loop = true; trilha.volume = 0; }
+    if (v) { trilha.play().catch(() => {}); fade(trilha, .09); } else { fade(trilha, 0, () => trilha.pause()); voz.calar(); }
+  }
+  function fade(a, alvo, fim) { clearInterval(a._f); a._f = setInterval(() => { const d = alvo - a.volume; if (Math.abs(d) < .01) { a.volume = alvo; clearInterval(a._f); fim?.(); return; } a.volume = clamp(a.volume + Math.sign(d) * .01, 0, 1); }, 40); }
+  function tocar(n, { vol = .6, rate = 1, gap = 40, pan = 0 } = {}) {
+    if (!ligado || !ctx || !buf[n]) return; const agora = performance.now(); if (agora - (ultimo[n] || 0) < gap) return; ultimo[n] = agora;
+    const s = ctx.createBufferSource(); s.buffer = buf[n]; s.playbackRate.value = rate * (0.96 + Math.random() * .08);
+    const g = ctx.createGain(); g.gain.value = vol; let no = g;
+    if (pan && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); no = p; }
+    s.connect(g); no.connect(mestre); s.start();
+  }
+  const abaixar = (v) => { if (trilha && ligado) fade(trilha, v); };
+  return { ligar, tocar, abaixar, get ligado() { return ligado; } };
+})();
+const voz = (() => {
+  let escolhida = null;
+  const achar = () => { const vs = speechSynthesis?.getVoices?.() || []; const pt = vs.filter((v) => /pt(-|_)BR/i.test(v.lang)); escolhida = pt.find((v) => /luciana|francisca|female|feminina|maria|vitória|google/i.test(v.name)) || pt[0] || vs.find((v) => /^pt/i.test(v.lang)) || null; };
+  if ('speechSynthesis' in window) { achar(); speechSynthesis.onvoiceschanged = achar; }
+  return {
+    falar(txt) {
+      if (!som.ligado || !('speechSynthesis' in window)) return;
+      speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt.replace(/[✦♥]/g, ''));
+      u.lang = 'pt-BR'; if (escolhida) u.voice = escolhida; u.pitch = 1.65; u.rate = 1.08; u.volume = 1;
+      u.onstart = () => som.abaixar(.03); u.onend = () => som.abaixar(.09);
+      speechSynthesis.speak(u);
+    },
+    calar() { try { speechSynthesis.cancel(); } catch {} },
+  };
+})();
+
 /* ================= LOGO: PALCO ================= */
-const PROF = { nome: .25, bicho: 1, estrela: .6 };
+const PROF = { contorno: .25, nome: .25, bicho: 1, estrela: .6 };
 function montarPalco() {
   const palco = $('#palco');
-  palco.innerHTML = MAPA.el.map((e) => `<div class="pc" data-id="${e.id}" data-tipo="${e.tipo}" style="left:${e.x}%;top:${e.y}%;width:${e.w}%;height:${e.h}%;z-index:${e.tipo === 'nome' ? 1 : 2}"><img src="media/logo/${e.id}.webp" alt="" draggable="false"></div>`).join('');
+  palco.innerHTML = MAPA.el.map((e) => `<div class="pc" data-id="${e.id}" data-tipo="${e.tipo}" style="left:${e.x}%;top:${e.y}%;width:${e.w}%;height:${e.h}%;z-index:${e.tipo === 'contorno' ? 0 : e.tipo === 'nome' ? 1 : 2}"><img src="media/logo/${e.id}.webp" alt="" draggable="false"></div>`).join('');
   return palco;
 }
 
 function entrada() {
   const palco = $('#palco');
   const pc = (id) => $(`.pc[data-id="${id}"]`, palco);
-  const anims = [];
+  const anims = [], timers = [];
   const A = (el, kf, o) => { if (!el) return; const a = el.animate(kf, { fill: 'backwards', ...o }); anims.push(a); return a; };
+  const S = (ms, n, o) => timers.push(setTimeout(() => som.tocar(n, o), ms));
   const expo = 'cubic-bezier(.16,1,.3,1)', mola = 'cubic-bezier(.34,1.56,.64,1)';
-  // grade do laboratório
   A($('.hero__grade .h'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, easing: expo, fill: 'both' });
   A($('.hero__grade .v'), [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 900, delay: 120, easing: expo, fill: 'both' });
   $$('.canto--1,.canto--2,.canto--3').forEach((c, i) => A(c, [{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: 600, delay: 150 + i * 80, easing: expo, fill: 'both' }));
-  // contador
   const b = $('.contador b'); const t0 = performance.now();
-  (function conta() { const k = clamp((performance.now() - t0) / 2000, 0, 1); b.textContent = String(Math.round((1 - Math.pow(1 - k, 3)) * 100)).padStart(3, '0'); if (k < 1 && document.body.classList.contains('intro')) requestAnimationFrame(conta); })();
-  // nome: escrito da esquerda pra direita
-  A(pc('delulu'), [{ clipPath: 'inset(-5% 100% -5% -5%)', scale: 1.06 }, { clipPath: 'inset(-5% -5% -5% -5%)', scale: 1 }], { duration: 1100, delay: 350, easing: 'cubic-bezier(.65,0,.35,1)' });
-  A(pc('the'), [{ translate: '0 -120%', opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 800, delay: 1050, easing: mola });
-  A(pc('labs'), [{ translate: '60% 0', opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 800, delay: 1150, easing: mola });
-  // bichos voando
+  (function conta() { const k = clamp((performance.now() - t0) / 2300, 0, 1); b.textContent = String(Math.round((1 - Math.pow(1 - k, 3)) * 100)).padStart(3, '0'); if (k < 1 && document.body.classList.contains('intro')) requestAnimationFrame(conta); })();
+  S(0, 'sobe', { vol: .35 });
+  // contorno e nome escritos da esquerda pra direita
+  const escrita = [{ clipPath: 'inset(-5% 100% -5% -5%)' }, { clipPath: 'inset(-5% -5% -5% -5%)' }];
+  A(pc('contorno'), [{ ...escrita[0], scale: 1.04, opacity: .6 }, { ...escrita[1], scale: 1, opacity: 1 }], { duration: 1150, delay: 300, easing: 'cubic-bezier(.65,0,.35,1)' });
+  A(pc('delulu'), [{ ...escrita[0], scale: 1.06 }, { ...escrita[1], scale: 1 }], { duration: 1100, delay: 420, easing: 'cubic-bezier(.65,0,.35,1)' });
+  S(380, 'magia', { vol: .5 });
+  A(pc('the'), [{ translate: '0 -140%', opacity: 0, rotate: '-12deg' }, { translate: '0 0', opacity: 1, rotate: '0deg' }], { duration: 800, delay: 1150, easing: mola });
+  A(pc('labs'), [{ translate: '80% 0', opacity: 0, rotate: '10deg' }, { translate: '0 0', opacity: 1, rotate: '0deg' }], { duration: 800, delay: 1260, easing: mola });
+  S(1150, 'pop', { vol: .5 }); S(1260, 'pop', { vol: .5, rate: 1.2 });
   const voo = {
-    'fada-verde': [{ translate: '-75vw 35vh', rotate: '-30deg', scale: .5, opacity: 1 }, { translate: '-32vw -18vh', rotate: '12deg', scale: .8, offset: .55 }, { translate: '0 0', rotate: '0deg', scale: 1, opacity: 1 }],
-    'fada-rosa': [{ translate: '70vw -30vh', rotate: '35deg', scale: .5, opacity: 1 }, { translate: '28vw 12vh', rotate: '-10deg', scale: .85, offset: .5 }, { translate: '0 0', rotate: '0deg', scale: 1, opacity: 1 }],
-    morcego: [{ translate: '-20vw 60vh', rotate: '40deg', scale: .3, opacity: 1 }, { translate: '10vw 6vh', rotate: '-15deg', scale: 1.1, offset: .6 }, { translate: '0 0', rotate: '0deg', scale: 1, opacity: 1 }],
+    'fada-verde': [{ translate: '-75vw 35vh', rotate: '-30deg', scale: .5 }, { translate: '-32vw -18vh', rotate: '12deg', scale: .8, offset: .55 }, { translate: '0 0', rotate: '0deg', scale: 1 }],
+    'fada-rosa': [{ translate: '70vw -30vh', rotate: '35deg', scale: .5 }, { translate: '28vw 12vh', rotate: '-10deg', scale: .85, offset: .5 }, { translate: '0 0', rotate: '0deg', scale: 1 }],
+    morcego: [{ translate: '-20vw 60vh', rotate: '40deg', scale: .3 }, { translate: '10vw 6vh', rotate: '-15deg', scale: 1.1, offset: .6 }, { translate: '0 0', rotate: '0deg', scale: 1 }],
   };
-  Object.entries(voo).forEach(([id, kf], i) => A(pc(id), kf, { duration: 1500, delay: 650 + i * 160, easing: 'cubic-bezier(.3,.7,.2,1)' }));
-  ['sol-amarelo', 'sol-roxo'].forEach((id, i) => A(pc(id), [{ scale: 0, rotate: '-200deg' }, { scale: 1, rotate: '0deg' }], { duration: 1000, delay: 1300 + i * 140, easing: mola }));
-  $$('.pc[data-tipo="estrela"]', palco).forEach((e, i) => A(e, [{ scale: 0, rotate: '-90deg', opacity: 0 }, { scale: 1, rotate: '0deg', opacity: 1 }], { duration: 700, delay: 1250 + ((i * 97) % 900), easing: mola }));
-  // rastro dos bichos durante o voo
+  Object.entries(voo).forEach(([id, kf], i) => { A(pc(id), kf, { duration: 1500, delay: 650 + i * 160, easing: 'cubic-bezier(.3,.7,.2,1)' }); S(650 + i * 160, 'voo', { vol: .45, pan: i === 0 ? -.6 : i === 1 ? .6 : 0, rate: 1 + i * .08 }); });
+  S(2050, 'fada', { vol: .55 });
+  ['sol-amarelo', 'sol-roxo'].forEach((id, i) => { A(pc(id), [{ scale: 0, rotate: '-200deg' }, { scale: 1, rotate: '0deg' }], { duration: 1000, delay: 1400 + i * 140, easing: mola }); S(1400 + i * 140, 'pop', { vol: .4, rate: .8 }); });
+  $$('.pc[data-tipo="estrela"]', palco).forEach((e, i) => { const d = 1350 + ((i * 97) % 900); A(e, [{ scale: 0, rotate: '-90deg', opacity: 0 }, { scale: 1, rotate: '0deg', opacity: 1 }], { duration: 700, delay: d, easing: mola }); if (i % 3 === 0) S(d, 'tique', { vol: .3, rate: 1.4 + (i % 4) * .15, gap: 0 }); });
   const voadores = Object.keys(voo).map(pc);
   (function rastro() {
     if (!document.body.classList.contains('intro')) return;
     voadores.forEach((el, i) => { const r = el.getBoundingClientRect(); if (r.width) faiscas.rastro(r.left + r.width * .5, r.top + r.height * .55, CORES[i + 1]); });
     requestAnimationFrame(rastro);
   })();
-
   let feito = false;
   const fim = () => {
-    if (feito) return; feito = true;
+    if (feito) return; feito = true; timers.forEach(clearTimeout);
     anims.forEach((a) => { try { a.finish(); } catch {} });
     document.body.classList.remove('intro');
     $('.contador').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' });
-    $$('.hero__base > *').forEach((el, i) => el.animate([{ opacity: 0, translate: '0 24px' }, { opacity: 1, translate: '0 0' }], { duration: 900, delay: i * 120, easing: expo, fill: 'forwards' }));
-    lenis?.start();
-    ocioso();
+    lenis?.start(); ocioso();
+    setTimeout(() => { document.body.classList.add('guia'); guia.falar('inicio'); }, 900);
   };
   if (RM) { fim(); return; }
-  lenis?.stop();
-  setTimeout(fim, 2700);
-  $('.pular-intro').addEventListener('click', fim);
+  lenis?.stop(); setTimeout(fim, 2900);
+  $('.pular-intro')?.addEventListener('click', fim);
   addEventListener('keydown', fim, { once: true });
 }
 
-// movimento contínuo do logo: flutuar, piscar, parallax pelo mouse
 function ocioso() {
   const palco = $('#palco'); const pcs = $$('.pc', palco).map((el, i) => ({ el, tipo: el.dataset.tipo, id: el.dataset.id, f: i * 1.7 }));
   let mx = 0, my = 0, sx = 0, sy = 0, vivo = true;
@@ -119,111 +164,150 @@ function ocioso() {
     if (!vivo) return;
     const s = ms / 1000; sx += (mx - sx) * .06; sy += (my - sy) * .06;
     for (const p of pcs) {
-      const d = PROF[p.tipo] * 26; let tx = -sx * d, ty = -sy * d, r = 0, sc = 1;
       if (RM) { p.el.style.transform = ''; continue; }
+      const d = PROF[p.tipo] * 26; let tx = -sx * d, ty = -sy * d, r = 0, sc = 1;
       if (p.tipo === 'bicho') { ty += Math.sin(s * 1.3 + p.f) * 7; r = Math.sin(s * .9 + p.f) * 3; }
       if (p.id.startsWith('sol')) r = s * 14 % 360;
-      if (p.id === 'morcego') { sc = 1; ty += Math.sin(s * 2.2) * 9; }
+      if (p.id === 'morcego') ty += Math.sin(s * 2.2) * 9;
       if (p.tipo === 'estrela') { sc = 1 + Math.sin(s * 2.4 + p.f) * .14; r = Math.sin(s + p.f) * 12; }
-      if (p.tipo === 'nome') { ty += Math.sin(s * .8) * 2; }
+      if (p.tipo === 'nome' || p.tipo === 'contorno') ty += Math.sin(s * .8) * 2;
       p.el.style.transform = `translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) rotate(${r.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
     }
     requestAnimationFrame(laco);
   }
   requestAnimationFrame(laco);
-  // tocar nos bichos solta estrelinha
   palco.addEventListener('pointerenter', (e) => { if (e.target.dataset?.tipo === 'bicho') cutucar(e.target); }, true);
-  palco.addEventListener('click', (e) => { const b = e.target.closest('.pc[data-tipo="bicho"]'); if (b) cutucar(b, 24); else faiscas.soltar(e.clientX, e.clientY, 12); });
+  palco.addEventListener('click', (e) => { const b = e.target.closest('.pc[data-tipo="bicho"]'); if (b) cutucar(b, 24); else { faiscas.soltar(e.clientX, e.clientY, 12); som.tocar('brilho', { vol: .4 }); } });
   function cutucar(el, n = 12) {
     const r = el.getBoundingClientRect(); faiscas.soltar(r.left + r.width / 2, r.top + r.height / 2, n, 1.2);
+    som.tocar(el.dataset.id === 'morcego' ? 'vento' : 'fada', { vol: .45, gap: 250, pan: (r.left / innerWidth - .5) * 1.4 });
     $('img', el).animate([{ scale: 1 }, { scale: 1.16, rotate: '-6deg' }, { scale: 1 }], { duration: 600, easing: 'cubic-bezier(.34,1.56,.64,1)' });
   }
-  // rastro do cursor só no hero
   if (!TOQUE) $('.hero').addEventListener('pointermove', (e) => { if (Math.random() < .35) faiscas.rastro(e.clientX, e.clientY); });
 }
 
 /* ================= RENDER ================= */
+const cab = (n, a, b, tit, sub) => `<header class="cab" data-cab><span class="etq"><span>${n} — ${a}</span><span>${b}</span></span>${t(tit, 'h2')}${sub ? t(sub, 'p') : '<p></p>'}</header>`;
 function render() {
   document.title = C.meta.titulo;
-  $$('[data-k]').forEach((el) => { if (el.closest('main > section:not(.hero):not(.manifesto):not(.servicos)')) return; const v = pegar(el.dataset.k) ?? ''; if (document.activeElement !== el) el.textContent = v; el.classList.toggle('vazio', vazio(v)); });
-  $('.manifesto__t').setAttribute('data-surge', ''); $('.manifesto__p').setAttribute('data-surge', ''); $('.manifesto__p').style.setProperty('--d', 3);
+  $$('[data-k]').forEach((el) => { if (el.closest('main > section:not(.hero):not(.servicos)')) return; const v = pegar(el.dataset.k) ?? ''; if (document.activeElement !== el) el.textContent = v; el.classList.toggle('vazio', vazio(v)); });
 
-  // letreiro
+  // keynote
+  const K = C.keynote;
+  $('.keynote').innerHTML = `<div class="keynote__palco">
+      <div class="kn__progresso" aria-hidden="true"><i></i></div>
+      <div class="kn kn--oi">${t('keynote.oi', 'span', 'kn__oi')}</div>
+      <div class="kn__foto">${im('keynote.foto', 'Harley Luiz')}</div>
+      <div class="kn kn--nome">${t('keynote.nome', 'span', 'kn__nome')}</div>
+      <div class="kn__verbos">${K.verbos.map((v, i) => t(`keynote.verbos.${i}`, 'span', 'kn__verbo')).join('')}</div>
+      <div class="kn kn--fim"><p class="kn__fim">${t('keynote.fecho_antes')} <mark>${t('keynote.fecho_marca')}</mark></p></div>
+      <div class="kn__numeros">${K.numeros.map((x, i) => `<div>${t(`keynote.numeros.${i}.n`, 'b')}${t(`keynote.numeros.${i}.t`)}</div>`).join('')}</div>
+    </div>`;
+
   const um = C.letreiro.map((x, i) => `<span>${esc(x)}<img src="media/logo/${['estrela-03', 'estrela-07', 'sol-amarelo', 'estrela-09'][i % 4]}.webp" alt=""></span>`).join('');
   $('.letreiro__trilho').innerHTML = um + um + um;
 
   // serviços
-  $('.sanfona').innerHTML = C.servicos.map((s, i) => `<div class="cartao${i === 0 ? ' aberto' : ''}${s.capa && !vazio(s.capa) ? ' tem-foto' : ''}" role="button" tabindex="0" data-servico="${s.id}" style="--cor:${esc(s.cor)}" data-surge>
-      <div class="cartao__img${s.capa && !vazio(s.capa) ? '' : ' sem-foto'}" data-rotulo="[foto de capa]">${s.capa && !vazio(s.capa) ? `<img src="${esc(s.capa)}" alt="" loading="lazy" data-img="servicos.${i}.capa">` : `<span data-img="servicos.${i}.capa" style="position:absolute;inset:0"></span>`}</div>
+  $('.sanfona').innerHTML = C.servicos.map((s, i) => { const foto = s.capa && !vazio(s.capa); return `<div class="cartao${i === 0 ? ' aberto' : ''}${foto ? ' tem-foto' : ''}" role="button" tabindex="0" data-servico="${s.id}" style="--cor:${esc(s.cor)};--d:${i}" data-surge>
+      <div class="cartao__img${foto ? '' : ' sem-foto'}" data-rotulo="[foto de capa]">${foto ? `<img src="${esc(s.capa)}" alt="" loading="lazy" data-img="servicos.${i}.capa">` : `<span data-img="servicos.${i}.capa" style="position:absolute;inset:0"></span>`}</div>
       <span class="cartao__n">${String(i + 1).padStart(2, '0')}</span>
-      ${t(`servicos.${i}.nome`, 'h3', 'cartao__nome')}
-      ${t(`servicos.${i}.frase`, 'p', 'cartao__frase')}
-      <span class="cartao__ver">ver tudo →</span></div>`).join('');
-  $$('.cartao').forEach((c, i) => c.style.setProperty('--d', i));
+      ${t(`servicos.${i}.nome`, 'h3', 'cartao__nome')}${t(`servicos.${i}.frase`, 'p', 'cartao__frase')}
+      <span class="cartao__ver">ver tudo →</span></div>`; }).join('');
 
-  // storymaker
-  const S = C.story;
+  // eventos
+  const E = C.eventos; const msgEv = C.servicos.find((s) => s.id === 'eventos')?.msg || '';
   $('.story').innerHTML = `<div class="story__topo">
-      <span class="etq"><span>02 — ${esc(S.etiqueta)}</span><span>fotos e vídeos ilimitados</span></span>
-      <h2 data-surge>${tituloComMarca('story.titulo', 'celular')}</h2>
-      ${t('story.texto', 'p', 'story__txt')}
-      <div class="story__eventos" data-surge>${t('story.eventos_titulo', 'span', 'etq')}<ul class="chips">${S.eventos.map((e, i) => `<li>${t(`story.eventos.${i}`)}</li>`).join('')}</ul></div>
+      <span class="etq"><span>02 — ${esc(E.etiqueta)}</span><span>fotos + vídeo emocional + vídeo de momentos</span></span>
+      <h2 data-surge>${tituloComMarca('eventos.titulo', 'câmera')}</h2>
+      ${t('eventos.texto', 'p', 'story__txt')}
+      <div class="story__eventos" data-surge>${t('eventos.ja_fiz_titulo', 'span', 'etq')}<ul class="chips">${E.ja_fiz.map((e, i) => `<li>${t(`eventos.ja_fiz.${i}`)}</li>`).join('')}</ul></div>
     </div>
-    <div class="reels" tabindex="0" aria-roledescription="carrossel" aria-label="Vídeos de eventos">${S.reels.map((r, i) => `<div class="reel" data-i="${i}">${r.video && !vazio(r.video) ? `<video src="${esc(r.video)}" ${r.capa ? `poster="${esc(r.capa)}"` : ''} muted loop playsinline preload="none"></video>` : r.capa && !vazio(r.capa) ? `<img src="${esc(r.capa)}" alt="" loading="lazy" data-img="story.reels.${i}.capa">` : `<div class="ph" data-img="story.reels.${i}.capa"><span>[vídeo 9:16]</span></div>`}<div class="reel__ui"><i></i><i></i><i></i></div>${t(`story.reels.${i}.legenda`, 'span', 'reel__leg')}</div>`).join('')}</div>
-    <div class="reels__ctrl"><button type="button" data-reel="-1" aria-label="Vídeo anterior">←</button><span class="etq">${esc(S.reels_titulo)}</span><button type="button" data-reel="1" aria-label="Próximo vídeo">→</button></div>
-    <div class="pack">${S.pack.map((p, i) => `<div data-surge style="--d:${i}">${t(`story.pack.${i}.n`, 'b')}${t(`story.pack.${i}.t`)}</div>`).join('')}</div>
-    <div class="kit">${t('story.kit_titulo', 'h3')}<ol>${S.kit.map((k, i) => `<li>${t(`story.kit.${i}.item`, 'b')}${t(`story.kit.${i}.pra`)}</li>`).join('')}</ol></div>
-    <div class="story__fim"><a class="btn" data-whats data-msg="${esc(C.servicos.find((s) => s.id === 'storymaker')?.msg || '')}" href="#contato"><i></i>quero storymaker no meu evento</a></div>`;
+    <div class="reels" tabindex="0" aria-roledescription="carrossel" aria-label="Vídeos de eventos">${E.reels.map((r, i) => `<div class="reel" data-i="${i}">${r.video && !vazio(r.video) ? `<video src="${esc(r.video)}" ${r.capa ? `poster="${esc(r.capa)}"` : ''} muted loop playsinline preload="none"></video>` : r.capa && !vazio(r.capa) ? `<img src="${esc(r.capa)}" alt="" loading="lazy" data-img="eventos.reels.${i}.capa">` : `<div class="ph" data-img="eventos.reels.${i}.capa"><span>[vídeo 9:16]</span></div>`}<div class="reel__ui"><i></i><i></i><i></i></div>${t(`eventos.reels.${i}.legenda`, 'span', 'reel__leg')}</div>`).join('')}</div>
+    <div class="reels__ctrl"><button type="button" data-reel="-1" aria-label="Vídeo anterior">←</button><span class="etq">${esc(E.reels_titulo)}</span><button type="button" data-reel="1" aria-label="Próximo vídeo">→</button></div>
+    <div class="pack">${E.pack.map((p, i) => `<div data-surge style="--d:${i}">${t(`eventos.pack.${i}.n`, 'b')}${t(`eventos.pack.${i}.t`)}</div>`).join('')}</div>
+    <div class="kit">${t('eventos.kit_titulo', 'h3')}<ol>${E.kit.map((k, i) => `<li>${t(`eventos.kit.${i}.item`, 'b')}${t(`eventos.kit.${i}.pra`)}</li>`).join('')}</ol></div>
+    <div class="story__fim"><a class="btn" data-whats data-msg="${esc(msgEv)}" href="#contato"><i></i>quero foto e vídeo no meu evento</a></div>`;
 
-  // trabalhos
+  // pacotes
+  const P = C.pacotes; const bichos = ['fada-verde', 'sol-roxo', 'fada-rosa', 'sol-amarelo']; const cores = ['#00FF01', '#C8B8FF', '#FFE45C', '#FF9ED8'];
+  $('.pacotes').innerHTML = `${cab('03', 'pacotes', 'pra começar', 'pacotes.titulo', 'pacotes.sub')}
+    <div class="pacs">${P.itens.map((p, i) => `<article class="pac" data-surge style="--d:${i}">
+      <div class="pac__foto">${p.foto && !vazio(p.foto) ? `<img src="${esc(p.foto)}" alt="" loading="lazy" data-img="pacotes.itens.${i}.foto">` : `<div class="pac__cor" style="background:${cores[i % 4]}" data-img="pacotes.itens.${i}.foto"><img src="media/logo/${bichos[i % 4]}.webp" alt=""></div>`}${p.selo && !vazio(p.selo) ? `<span class="pac__selo">${t(`pacotes.itens.${i}.selo`)}</span>` : ''}</div>
+      ${t(`pacotes.itens.${i}.nome`, 'h3')}${t(`pacotes.itens.${i}.meta`, 'p', 'pac__meta')}
+      <ul>${p.inclui.map((x, j) => `<li>${t(`pacotes.itens.${i}.inclui.${j}`)}</li>`).join('')}</ul>
+      ${t(`pacotes.itens.${i}.preco`, 'p', 'pac__preco')}
+      <a class="btn" data-whats data-msg="${esc(p.msg)}" href="#contato"><i></i>quero esse</a></article>`).join('')}</div>`;
+
+  // trabalhos (mosaico estilo pinterest)
   const T = C.trabalhos;
-  $('.trabalhos').innerHTML = `<header class="cab"><span class="etq"><span>03 — trabalhos</span><span>${T.itens.length} peças</span></span>${t('trabalhos.titulo', 'h2')}${t('trabalhos.sub', 'p')}</header>
+  $('.trabalhos').innerHTML = `${cab('04', 'trabalhos', `${T.itens.length} peças`, 'trabalhos.titulo', 'trabalhos.sub')}
     <div class="filtros" role="group" aria-label="Filtrar trabalhos">${T.filtros.map((f, i) => `<button type="button" data-filtro="${f.id}" aria-pressed="${i === 0}">${esc(f.nome)}<sup>${f.id === 'tudo' ? T.itens.length : T.itens.filter((x) => x.tipo === f.id).length}</sup></button>`).join('')}</div>
-    <div class="mosaico">${T.itens.map((x, i) => `<button type="button" class="peca" data-i="${i}" data-tipo="${x.tipo}" data-formato="${x.formato || 'quadrado'}" aria-label="Ver ${esc(x.titulo)}">${im(`trabalhos.itens.${i}.src`, x.titulo)}<span class="peca__leg">${esc(x.titulo)}</span></button>`).join('')}</div>`;
+    <div class="mosaico">${T.itens.map((x, i) => `<button type="button" class="peca" data-i="${i}" data-tipo="${x.tipo}" data-formato="${x.formato || ''}" aria-label="Ver ${esc(x.titulo)}">${im(`trabalhos.itens.${i}.src`, x.titulo)}<span class="peca__leg">${esc(x.titulo)}</span></button>`).join('')}</div>`;
 
   // como funciona
-  const cores = ['var(--lilas)', 'var(--verde)', 'var(--rosa)', 'var(--amarelo)'];
-  $('.como').innerHTML = `<header class="cab"><span class="etq"><span>04 — processo</span><span>sem mistério</span></span>${t('processo.titulo', 'h2')}<p></p></header>
-    <div class="passos">${C.processo.passos.map((p, i) => `<article class="passo" style="--i:${i};--c:${cores[i % 4]}"><span class="passo__n">${String(i + 1).padStart(2, '0')}</span>${t(`processo.passos.${i}.titulo`, 'h3')}${t(`processo.passos.${i}.texto`, 'p')}</article>`).join('')}</div>`;
+  const cs = ['var(--lilas)', 'var(--verde)', 'var(--rosa)', 'var(--amarelo)'];
+  $('.como').innerHTML = `${cab('05', 'processo', 'sem mistério', 'processo.titulo')}
+    <div class="passos">${C.processo.passos.map((p, i) => `<article class="passo" style="--i:${i};--c:${cs[i % 4]}"><span class="passo__n">${String(i + 1).padStart(2, '0')}</span>${t(`processo.passos.${i}.titulo`, 'h3')}${t(`processo.passos.${i}.texto`, 'p')}</article>`).join('')}</div>`;
 
-  // sobre
-  $('.sobre').innerHTML = `<figure data-surge><div class="sobre__foto">${im('sobre.foto', 'Harley Luiz')}</div><img class="sobre__fada" src="media/logo/fada-rosa.webp" alt=""><figcaption>${t('sobre.legenda')}</figcaption></figure>
-    <div data-surge style="--d:2"><span class="etq" style="color:var(--cinza)">05 — quem tá por trás</span>${t('sobre.titulo', 'h2')}${t('sobre.texto', 'p')}<ul>${C.sobre.fatos.map((f, i) => `<li>${t(`sobre.fatos.${i}`)}</li>`).join('')}</ul></div>`;
+  // troféus
+  const TR = C.trofeus;
+  $('.trofeus').innerHTML = `${cab('06', 'prêmios e destaques', 'clica pra explodir', 'trofeus.titulo', 'trofeus.sub')}
+    <div class="trofs">${TR.itens.map((x, i) => `<div class="trof" role="button" tabindex="0" aria-pressed="false" data-trof="${i}" style="--c:${esc(x.cor)}" data-surge>
+      <div class="trof__f"><span class="etq">${t(`trofeus.itens.${i}.ano`)}</span><img class="trof__taca" src="media/logo/${['sol-amarelo', 'estrela-03', 'sol-roxo', 'estrela-07', 'fada-verde'][i % 5]}.webp" alt=""><div>${t(`trofeus.itens.${i}.titulo`, 'b')}<br><span class="trof__abre">toca pra abrir ✦</span></div></div>
+      <div class="trof__v">${t(`trofeus.itens.${i}.onde`, 'span', 'etq')}<div>${t(`trofeus.itens.${i}.titulo`, 'b')}${t(`trofeus.itens.${i}.texto`, 'p')}</div>${x.link && !vazio(x.link) ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">ver matéria ↗</a>` : '<span></span>'}</div></div>`).join('')}</div>`;
+
+  // sobre (cartão estilo airbnb)
+  const SO = C.sobre;
+  $('.sobre').innerHTML = `<div class="anfitriao" data-surge>
+      <div class="anfitriao__eu"><div class="anfitriao__foto">${im('sobre.foto', 'Harley Luiz')}<span class="anfitriao__selo" title="${esc(SO.selo)}">✦</span></div>${t('sobre.nome', 'b')}${t('sobre.papel', 'small')}<small>${t('sobre.selo')}</small></div>
+      <div class="anfitriao__nums">${SO.numeros.map((n, i) => `<div>${t(`sobre.numeros.${i}.n`, 'b')}${t(`sobre.numeros.${i}.t`)}</div>`).join('')}</div>
+    </div>
+    <div data-surge style="--d:2"><span class="etq" style="color:var(--cinza)">07 — ${esc(SO.etiqueta)}</span>
+      <h2>${t('sobre.etiqueta')}</h2>${t('sobre.texto', 'p')}
+      <ul class="sobre__lista">${SO.linhas.map((l, i) => `<li>${t(`sobre.linhas.${i}`)}</li>`).join('')}</ul>
+      <a class="btn" data-whats href="#contato" style="margin-top:26px"><i></i>falar com o Harley</a></div>`;
 
   // depoimentos
   const tw = C.depoimentos.itens.map((d, i) => `<article class="tweet"><div class="tweet__quem"><div class="tweet__foto">${d.foto && !vazio(d.foto) ? `<img src="${esc(d.foto)}" alt="" data-img="depoimentos.itens.${i}.foto">` : `<span data-img="depoimentos.itens.${i}.foto" style="display:block;width:100%;height:100%"></span>`}</div><div>${t(`depoimentos.itens.${i}.nome`, 'b')}${t(`depoimentos.itens.${i}.arroba`, 'small')}</div></div>${t(`depoimentos.itens.${i}.texto`, 'p')}</article>`).join('');
-  $('.depo').innerHTML = `<header class="cab"><span class="etq"><span>06 — depoimentos</span><span>passa o mouse pra parar</span></span>${t('depoimentos.titulo', 'h2')}${t('depoimentos.sub', 'p')}</header><div class="tweets">${tw}${tw.replace(/data-k="[^"]*"/g, '')}</div>`;
+  $('.depo').innerHTML = `${cab('08', 'depoimentos', 'passa o mouse pra parar', 'depoimentos.titulo', 'depoimentos.sub')}<div class="tweets">${tw}${tw.replace(/data-k="[^"]*"/g, '')}</div>`;
 
-  // faculdade
-  const F = C.faculdade;
-  $('.facul').innerHTML = `<header class="cab"><span class="etq"><span>07 — da faculdade</span><span>publicidade e propaganda · UVV</span></span>${t('faculdade.titulo', 'h2')}${t('faculdade.texto', 'p')}</header>
-    <div class="indice">${F.cases.map((c, i) => `<div class="caso" data-caso="${i}">
-      <button type="button" class="caso__btn" aria-expanded="false" data-capa="${esc(c.capa)}"><span class="etq">${String(i + 1).padStart(2, '0')}</span><span>${t(`faculdade.cases.${i}.titulo`, 'span', 'caso__t')}<br>${t(`faculdade.cases.${i}.tag`, 'span', 'etq')}</span><span class="caso__mais" aria-hidden="true">+</span></button>
-      <div class="caso__corpo"><div><div class="caso__info"><dl>
-        <div><dt>o que foi</dt><dd>${t(`faculdade.cases.${i}.texto`)}</dd></div>
-        <div><dt>resultado</dt><dd>${t(`faculdade.cases.${i}.resultado`)}</dd></div>
-        <div><dt>quem fez</dt><dd>${t(`faculdade.cases.${i}.equipe`)}</dd></div></dl>
-        <div class="caso__imgs">${[c.capa, ...(c.imagens || [])].filter((x) => x && !vazio(x)).map((src) => `<button type="button" data-luz-caso="${i}" data-src="${esc(src)}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join('') || `<div class="ph" data-img="faculdade.cases.${i}.capa"><span>[imagens do projeto]</span></div>`}</div>
-      </div></div></div></div>`).join('')}</div>
-    <div class="sites">${t('faculdade.sites_titulo', 'h3')}<div class="navegador"><div class="navegador__barra" role="tablist">${F.sites.map((s, i) => `<button class="aba" role="tab" type="button" data-site="${i}" aria-selected="${i === 0}">${esc(s.nome)}</button>`).join('')}</div><div class="navegador__tela"></div><div class="navegador__rodape"><span class="etq" data-credito></span><a data-abrir target="_blank" rel="noopener">abrir site ↗</a></div></div></div>`;
+  // fora das câmeras
+  const F = C.faculdade, O = C.fora;
+  $('.fora').innerHTML = `${cab('09', 'fora das câmeras', 'faculdade · trabalho · fucape', 'fora.titulo', 'fora.texto')}
+    <div class="abas" role="tablist">${O.abas.map((a, i) => `<button type="button" role="tab" data-aba="${a.id}" aria-selected="${i === 0}">${esc(a.nome)}</button>`).join('')}</div>
+    <div class="painel" data-painel="faculdade">${t('faculdade.texto', 'p', 'painel__txt')}
+      <div class="indice" style="padding:0;margin-top:24px">${F.cases.map((c, i) => `<div class="caso" data-caso="${i}">
+        <button type="button" class="caso__btn" aria-expanded="false" data-capa="${esc(c.capa)}"><span class="etq">${String(i + 1).padStart(2, '0')}</span><span>${t(`faculdade.cases.${i}.titulo`, 'span', 'caso__t')}<br>${t(`faculdade.cases.${i}.tag`, 'span', 'etq')}</span><span class="caso__mais" aria-hidden="true">+</span></button>
+        <div class="caso__corpo"><div><div class="caso__info"><dl>
+          <div><dt>o que foi</dt><dd>${t(`faculdade.cases.${i}.texto`)}</dd></div>
+          <div><dt>resultado</dt><dd>${t(`faculdade.cases.${i}.resultado`)}</dd></div>
+          <div><dt>quem fez</dt><dd>${t(`faculdade.cases.${i}.equipe`)}</dd></div></dl>
+          <div class="caso__imgs">${[c.capa, ...(c.imagens || [])].filter((x) => x && !vazio(x)).map((src) => `<button type="button" data-luz-caso="${i}" data-src="${esc(src)}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join('') || `<div class="ph" data-img="faculdade.cases.${i}.capa"><span>[imagens do projeto]</span></div>`}</div>
+        </div></div></div></div>`).join('')}</div>
+      <div class="sites" style="margin-inline:0">${t('faculdade.sites_titulo', 'h3')}<div class="navegador"><div class="navegador__barra" role="tablist">${F.sites.map((s, i) => `<button class="aba" role="tab" type="button" data-site="${i}" aria-selected="${i === 0}">${esc(s.nome)}</button>`).join('')}</div><div class="navegador__tela"></div><div class="navegador__rodape"><span class="etq" data-credito></span><a data-abrir target="_blank" rel="noopener">abrir site ↗</a></div></div></div>
+    </div>
+    <div class="painel" data-painel="trabalho" hidden><div class="trab"><div>${t('fora.trabalho.titulo', 'h3')}</div><div>${t('fora.trabalho.texto', 'p')}<ul>${O.trabalho.itens.map((x, i) => `<li>${t(`fora.trabalho.itens.${i}`)}</li>`).join('')}</ul></div></div></div>
+    <div class="painel" data-painel="extras" hidden><div class="extras">${O.extras.itens.map((x, i) => `<article class="extra">${t(`fora.extras.itens.${i}.titulo`, 'b')}${t(`fora.extras.itens.${i}.texto`, 'p')}${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">ver ↗</a>` : ''}</article>`).join('')}</div></div>`;
   if (!$('.previa')) document.body.insertAdjacentHTML('beforeend', '<div class="previa" aria-hidden="true"><img alt=""></div>');
 
-  // faq
-  $('.faq').innerHTML = `<div><span class="etq" style="color:var(--cinza)">08 — dúvidas</span>${t('faq_titulo', 'h2')}</div><div>${C.faq.map((f, i) => `<details>${`<summary>${t(`faq.${i}.p`)}</summary>`}${t(`faq.${i}.r`, 'p')}</details>`).join('')}</div>`;
+  $('.faq').innerHTML = `<div><span class="etq" style="color:var(--cinza)">10 — dúvidas</span>${t('faq_titulo', 'h2')}</div><div>${C.faq.map((f, i) => `<details><summary>${t(`faq.${i}.p`)}</summary>${t(`faq.${i}.r`, 'p')}</details>`).join('')}</div>`;
 
-  // fecho
   $('.fecho').innerHTML = `<h2 data-k="fecho.titulo">${esc(C.fecho.titulo)}</h2>${t('fecho.texto', 'p')}
     <a class="btn" data-whats href="#contato"><i></i>${t('fecho.cta')}</a>
-    <div class="fecho__mais"><button type="button" data-copiar>${t('fecho.email_rotulo')}</button>${!vazio(C.contato.instagram) ? `<a href="${esc(C.contato.instagram)}" target="_blank" rel="noopener">instagram ↗</a>` : ''}${!vazio(C.contato.tiktok) ? `<a href="${esc(C.contato.tiktok)}" target="_blank" rel="noopener">tiktok ↗</a>` : ''}</div>`;
+    <div class="fecho__mais"><button type="button" data-copiar>${t('fecho.email_rotulo')}</button>${['instagram', 'tiktok', 'linkedin'].filter((k) => !vazio(C.contato[k])).map((k) => `<a href="${esc(C.contato[k])}" target="_blank" rel="noopener">${k} ↗</a>`).join('')}</div>`;
   $$('[data-k]', $('.rodape')).forEach((el) => { el.textContent = pegar(el.dataset.k); });
 
+  if (!editor.ativo) partirTitulos();
   ligarWhats(); surgir(); site(0); reels.ligar(); editor.marcar();
 }
-// título com uma palavra marcada a marca-texto (mantém o texto editável inteiro)
+// títulos entram palavra por palavra (fora do modo edição)
+function partirTitulos() {
+  $$('.cab h2').forEach((h) => { if (h.dataset.partido) return; h.dataset.partido = 1; const txt = h.textContent; h.innerHTML = txt.split(' ').map((w, i) => `<span class="pal" style="--p:${i}"><span>${esc(w)}</span></span>`).join(' '); });
+}
 function tituloComMarca(p, palavra) {
   const v = pegar(p) || ''; const i = v.toLowerCase().lastIndexOf(palavra);
   if (i < 0 || editor.ativo) return t(p);
-  return `<span data-k-ver="${p}">${esc(v.slice(0, i))}<mark>${esc(v.slice(i, i + palavra.length))}</mark>${esc(v.slice(i + palavra.length))}</span>`;
+  return `<span>${esc(v.slice(0, i))}<mark>${esc(v.slice(i, i + palavra.length))}</mark>${esc(v.slice(i + palavra.length))}</span>`;
 }
 
 function ligarWhats() {
@@ -240,7 +324,7 @@ document.addEventListener('click', (e) => {
 
 /* ---------- aparecer ao rolar ---------- */
 const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visto'); obs.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-function surgir() { $$('[data-surge]:not(.visto), mark:not(.visto), .manifesto:not(.visto), .story h2').forEach((el) => obs.observe(el)); }
+function surgir() { $$('[data-surge]:not(.visto), mark:not(.visto), [data-cab]:not(.visto), [data-revela]:not(.visto), .story h2').forEach((el) => { if (!el.closest('.keynote')) obs.observe(el); }); }
 
 /* ================= SERVIÇOS: sanfona + sala ================= */
 document.addEventListener('pointerover', (e) => { const c = e.target.closest('.cartao'); if (!c || TOQUE || innerWidth < 900) return; abrirCartao(c); });
@@ -269,13 +353,13 @@ function abrirSala(id, ev, historico = true) {
   sala.hidden = false; sala.classList.remove('fechando'); sala.scrollTop = 0;
   requestAnimationFrame(() => requestAnimationFrame(() => sala.classList.add('abrindo')));
   lenis?.stop(); document.documentElement.style.overflow = 'hidden';
-  salaAberta = id; ligarWhats(); editor.marcar();
+  salaAberta = id; ligarWhats(); editor.marcar(); som.tocar('abre', { vol: .55 }); som.tocar('magia', { vol: .3 }); guia.esconder();
   $('[data-fechar]', sala).focus({ preventScroll: true });
   if (historico) history.pushState({ sala: id }, '', '#' + id);
 }
 function fecharSala(historico = true) {
   if (!salaAberta) return; const sala = $('#sala');
-  sala.classList.add('fechando'); sala.classList.remove('abrindo'); salaAberta = null;
+  sala.classList.add('fechando'); sala.classList.remove('abrindo'); salaAberta = null; som.tocar('vento', { vol: .45 });
   setTimeout(() => { sala.hidden = true; sala.classList.remove('fechando'); }, 520);
   lenis?.start(); document.documentElement.style.overflow = '';
   foco?.focus?.({ preventScroll: true });
@@ -289,10 +373,10 @@ addEventListener('popstate', () => { if (salaAberta) fecharSala(false); else { c
 
 /* ================= LIGHTBOX ================= */
 let luzLista = [], luzI = 0;
-function abrirLuz(lista, i) { if (!lista.length) return; luzLista = lista; luzI = Math.max(0, i); const l = $('#luz'); l.hidden = false; mostrarLuz(); $('.luz__x', l).focus(); lenis?.stop(); }
+function abrirLuz(lista, i) { if (!lista.length) return; som.tocar('pop', { vol: .5 }); luzLista = lista; luzI = Math.max(0, i); const l = $('#luz'); l.hidden = false; mostrarLuz(); $('.luz__x', l).focus(); lenis?.stop(); }
 function mostrarLuz() { const l = $('#luz'), x = luzLista[luzI]; const img = $('img', l); img.src = x.src; img.alt = x.leg || ''; $('figcaption', l).textContent = `${x.leg || ''}  ·  ${luzI + 1}/${luzLista.length}`; img.animate([{ opacity: 0, scale: .97 }, { opacity: 1, scale: 1 }], { duration: 350, easing: 'cubic-bezier(.16,1,.3,1)' }); }
 function fecharLuz() { $('#luz').hidden = true; if (!salaAberta) lenis?.start(); }
-const passa = (d) => { luzI = (luzI + d + luzLista.length) % luzLista.length; mostrarLuz(); };
+const passa = (d) => { som.tocar('vento', { vol: .35 }); luzI = (luzI + d + luzLista.length) % luzLista.length; mostrarLuz(); };
 $('#luz').addEventListener('click', (e) => { if (e.target.closest('.luz__x') || e.target === e.currentTarget) fecharLuz(); if (e.target.closest('.luz__ant')) passa(-1); if (e.target.closest('.luz__prox')) passa(1); });
 let tx0 = null; $('#luz').addEventListener('pointerdown', (e) => (tx0 = e.clientX)); $('#luz').addEventListener('pointerup', (e) => { if (tx0 != null && Math.abs(e.clientX - tx0) > 50) passa(e.clientX < tx0 ? 1 : -1); tx0 = null; });
 addEventListener('keydown', (e) => {
@@ -304,12 +388,9 @@ addEventListener('keydown', (e) => {
 document.addEventListener('click', (e) => {
   const f = e.target.closest('[data-filtro]');
   if (f) {
-    $$('[data-filtro]').forEach((b) => b.setAttribute('aria-pressed', b === f));
-    const pecas = $$('.peca'); const antes = new Map(pecas.map((p) => [p, p.getBoundingClientRect()]));
-    pecas.forEach((p) => p.classList.toggle('escondida', f.dataset.filtro !== 'tudo' && p.dataset.tipo !== f.dataset.filtro));
-    pecas.forEach((p) => { if (p.classList.contains('escondida')) return; const a = antes.get(p), d = p.getBoundingClientRect();
-      if (!a.width) { p.animate([{ opacity: 0, scale: .9 }, { opacity: 1, scale: 1 }], { duration: 500, easing: 'cubic-bezier(.16,1,.3,1)' }); return; }
-      p.animate([{ transform: `translate(${a.left - d.left}px,${a.top - d.top}px) scale(${a.width / d.width},${a.height / d.height})` }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)' }); });
+    $$('[data-filtro]').forEach((b) => b.setAttribute('aria-pressed', b === f)); let k = 0;
+    $$('.peca').forEach((p) => { const on = f.dataset.filtro === 'tudo' || p.dataset.tipo === f.dataset.filtro; p.classList.toggle('escondida', !on); p.classList.remove('entra'); if (on) { void p.offsetWidth; p.style.setProperty('--k', k++); p.classList.add('entra'); } });
+    som.tocar('pop', { vol: .45 });
     return;
   }
   const p = e.target.closest('.peca'); if (p && !editor.ativo) {
@@ -351,7 +432,7 @@ const reels = (() => {
       c.style.zIndex = 100 - Math.round(a * 10); c.style.opacity = a > 3.6 ? 0 : 1 - Math.max(0, a - 2.6) * .8;
     });
     const r = Math.round(pos);
-    if (r !== atual) { atual = r; cards.forEach((c, i) => { c.classList.toggle('atual', i === r); const v = $('video', c); if (v) { if (i === r && vivo) v.play().catch(() => {}); else v.pause(); } }); }
+    if (r !== atual) { if (atual >= 0) som.tocar('tique', { vol: .4 }); atual = r; cards.forEach((c, i) => { c.classList.toggle('atual', i === r); const v = $('video', c); if (v) { if (i === r && vivo) v.play().catch(() => {}); else v.pause(); } }); }
     if (vivo || Math.abs(vel) > .001) requestAnimationFrame(laco);
   }
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-reel]'); if (b) { ir(+b.dataset.reel); if (!vivo) requestAnimationFrame(laco); } });
@@ -403,9 +484,9 @@ function caixaFisica() {
   const novo = (n, x, y) => { const m = el(n); const base = Math.min(w, 1000) * (tam[n] || .07); const ar = (m.w * MAPA.w) / (m.h * MAPA.h); const bw = ar >= 1 ? base : base * ar, bh = ar >= 1 ? base / ar : base; return { n, x, y, vx: (Math.random() - .5) * 300, vy: 0, a: (Math.random() - .5), va: 0, w: bw, h: bh, r: Math.max(bw, bh) * .42 }; };
   new IntersectionObserver(([e]) => { vivo = e.isIntersecting; if (vivo) { if (!corpos.length) corpos = nomes.map((n, i) => novo(n, w * (.12 + (i % 5) * .19), -60 - i * 60)); antes = 0; requestAnimationFrame(laco); } }, { threshold: .2 }).observe(caixa);
   const pos = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  cv.addEventListener('pointerdown', (e) => { const [x, y] = pos(e); const c = [...corpos].reverse().find((c) => Math.hypot(c.x - x, c.y - y) < c.r); if (!c) { faiscas.soltar(e.clientX, e.clientY, 10); return; } arr = { c, x, y, t: performance.now(), vx: 0, vy: 0 }; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+  cv.addEventListener('pointerdown', (e) => { const [x, y] = pos(e); const c = [...corpos].reverse().find((c) => Math.hypot(c.x - x, c.y - y) < c.r); if (!c) { faiscas.soltar(e.clientX, e.clientY, 10); return; } arr = { c, x, y, t: performance.now(), vx: 0, vy: 0 }; cv.setPointerCapture(e.pointerId); som.tocar('pop', { vol: .4 }); cv.style.cursor = 'grabbing'; });
   cv.addEventListener('pointermove', (e) => { if (!arr) return; const [x, y] = pos(e); const agora = performance.now(), dt = Math.max(1, agora - arr.t) / 1000; arr.vx = (x - arr.x) / dt; arr.vy = (y - arr.y) / dt; arr.c.x = x; arr.c.y = y; arr.x = x; arr.y = y; arr.t = agora; });
-  const solta = () => { if (!arr) return; arr.c.vx = clamp(arr.vx, -2500, 2500); arr.c.vy = clamp(arr.vy, -2500, 2500); arr.c.va = arr.vx / 400; arr = null; cv.style.cursor = ''; };
+  const solta = () => { if (!arr) return; if (Math.hypot(arr.vx, arr.vy) > 600) som.tocar('voo', { vol: .4 }); arr.c.vx = clamp(arr.vx, -2500, 2500); arr.c.vy = clamp(arr.vy, -2500, 2500); arr.c.va = arr.vx / 400; arr = null; cv.style.cursor = ''; };
   cv.addEventListener('pointerup', solta); cv.addEventListener('pointercancel', solta);
   function laco(agora) {
     if (!vivo) return;
@@ -430,7 +511,7 @@ function rolagem() {
   const links = $$('.nav__links a');
   function aoRolar() {
     const y = scrollY, H = innerHeight; $('.previa')?.classList.remove('mostra');
-    nav.classList.toggle('cheio', y > H * .55);
+    nav.classList.toggle('cheio', y > H * .55); keynote.atualizar();
     const p = clamp(y / H, 0, 1);
     if (!RM) { palco.style.transform = `translateY(${(-p * 90).toFixed(1)}px) scale(${(1 - p * .14).toFixed(3)})`; palco.style.opacity = (1 - p * .7).toFixed(3); }
     const fecho = $('.fecho')?.getBoundingClientRect();
@@ -461,15 +542,125 @@ async function abrirEditor() {
 addEventListener('keydown', (e) => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') { e.preventDefault(); abrirEditor(); } });
 let cliques = 0; $('.rodape__morcego').addEventListener('click', (e) => { cliques++; clearTimeout(cliques.t); setTimeout(() => (cliques = 0), 700); const r = e.currentTarget.getBoundingClientRect(); faiscas.soltar(r.left + r.width / 2, r.top, 8); if (cliques >= 3) { cliques = 0; abrirEditor(); } });
 
+/* ================= KEYNOTE (apresentação rolando, estilo Apple) ================= */
+const keynote = (() => {
+  const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+  const suave = (x) => x * x * (3 - 2 * x);
+  let ultimoVerbo = -1, avisos = {};
+  function atualizar() {
+    const k = $('.keynote'); if (!k) return; const r = k.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = clamp(-r.top / (r.height - innerHeight), 0, 1);
+    const q = (s) => $(s, k);
+    q('.kn__progresso i').style.transform = `scaleX(${p})`;
+    // 1. "oi."
+    const oiIn = suave(seg(p, 0, .05)), oiOut = suave(seg(p, .08, .16));
+    Object.assign(q('.kn--oi').style, { opacity: oiIn * (1 - oiOut), transform: `scale(${(.85 + oiIn * .15 + oiOut * .6).toFixed(3)})`, filter: `blur(${(oiOut * 14).toFixed(1)}px)` });
+    // 2. foto cresce até ocupar a tela
+    const f = q('.kn__foto'); const cobre = 1;
+    const fIn = suave(seg(p, .12, .2)), fGrow = suave(seg(p, .2, .4));
+    const esc_ = .55 + fIn * .2 + fGrow * .25;
+    f.style.opacity = fIn; f.style.transform = `scale(${esc_.toFixed(4)})`; f.style.borderRadius = `${(40 - fGrow * 12) / esc_}px`;
+    $('img', f) && ($('img', f).style.transform = `scale(${(1.12 - fGrow * .12 + seg(p, .4, .9) * .06).toFixed(3)})`);
+    // 3. nome com gradiente
+    const nIn = suave(seg(p, .2, .27)), nOut = suave(seg(p, .38, .44));
+    const nome = q('.kn--nome'); nome.style.opacity = nIn * (1 - nOut); nome.style.transform = `translateY(${((1 - nIn) * 60 - nOut * 60).toFixed(1)}px)`;
+    const kn = q('.kn__nome'); if (kn) kn.style.backgroundPosition = `${(100 - seg(p, .2, .44) * 100).toFixed(1)}% 0`;
+    // 4. verbos, um de cada vez
+    const vs = $$('.kn__verbo', k); const v0 = .44, v1 = .74, passo = (v1 - v0) / vs.length;
+    let atual = -1;
+    vs.forEach((v, i) => { const a = v0 + i * passo; const ent = suave(seg(p, a, a + passo * .3)), sai = suave(seg(p, a + passo * .75, a + passo)); const o = ent * (1 - sai); if (o > .5) atual = i;
+      v.style.opacity = o; v.style.transform = `translateY(${((1 - ent) * 50 - sai * 50).toFixed(1)}px)`; v.style.filter = `blur(${((1 - ent) * 8 + sai * 8).toFixed(1)}px)`; });
+    if (atual !== ultimoVerbo && atual >= 0) som.tocar('passa', { vol: .5, rate: 1 + atual * .1 }); ultimoVerbo = atual;
+    // 5. escurece a foto e entra o fecho
+    const fimIn = suave(seg(p, .76, .84)), fimOut = suave(seg(p, .9, .95));
+    f.style.filter = `brightness(${(1 - fimIn * .78).toFixed(3)})`;
+    const fim = q('.kn--fim'); fim.style.opacity = fimIn * (1 - fimOut); fim.style.transform = `scale(${(.94 + fimIn * .06).toFixed(3)})`;
+    q('.kn--fim mark')?.classList.toggle('visto', fimIn > .6);
+    if (fimIn > .6 && !avisos.fim) { avisos.fim = 1; som.tocar('brilho', { vol: .5 }); }
+    // 6. números
+    $$('.kn__numeros div', k).forEach((d, i) => { const e = suave(seg(p, .9 + i * .025, .95 + i * .025)); d.style.opacity = e; d.style.translate = `0 ${((1 - e) * 30).toFixed(1)}px`; });
+  }
+  return { atualizar };
+})();
+
+/* ================= TROFÉUS: vira e explode ================= */
+function explodir(el) {
+  const r = el.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height * .4;
+  faiscas.confete(x, y, 90); faiscas.fumaca(x, y + 40, 14); faiscas.soltar(x, y, 30, 2);
+  som.tocar('boom', { vol: .55, gap: 0 }); som.tocar('confete', { vol: .7, gap: 0 }); setTimeout(() => som.tocar('parabens', { vol: .4 }), 120);
+  if (!RM) document.body.animate([{ translate: '0 0' }, { translate: '-4px 3px' }, { translate: '4px -2px' }, { translate: '-2px 1px' }, { translate: '0 0' }], { duration: 380 });
+}
+document.addEventListener('click', (e) => { const tr = e.target.closest('.trof'); if (!tr || e.target.closest('a') || (editor.ativo && e.target.closest('[data-k]'))) return; const v = !tr.classList.contains('virado'); tr.classList.toggle('virado', v); tr.setAttribute('aria-pressed', v); if (v) explodir(tr); else som.tocar('vento', { vol: .4 }); });
+document.addEventListener('keydown', (e) => { const tr = e.target.closest?.('.trof'); if (tr && (e.key === 'Enter' || e.key === ' ') && !e.target.isContentEditable) { e.preventDefault(); tr.click(); } });
+
+/* ================= FADINHA GUIA ================= */
+const guia = (() => {
+  const raiz = $('.fada'), balao = $('.fada__balao'), fala = $('.fada__fala'), ops = $('.fada__opcoes');
+  const ditas = new Set(); let timer = null, digitando = null, menuAberto = false;
+  function mostrar(txt, { voz: comVoz = true, fica = false } = {}) {
+    if (!document.body.classList.contains('guia')) return;
+    balao.hidden = false; clearTimeout(timer); clearInterval(digitando);
+    $('.fada__btn').classList.remove('pula'); void $('.fada__btn').offsetWidth; $('.fada__btn').classList.add('pula');
+    som.tocar('fala', { vol: .45 }); if (comVoz) voz.falar(txt);
+    if (RM) fala.textContent = txt; else { let i = 0; fala.innerHTML = '<span class="cursor"></span>'; digitando = setInterval(() => { i += 2; fala.innerHTML = esc(txt.slice(0, i)) + (i < txt.length ? '<span class="cursor"></span>' : ''); if (i >= txt.length) clearInterval(digitando); }, 28); }
+    if (!fica) timer = setTimeout(esconder, Math.max(6000, txt.length * 90));
+  }
+  function esconder() { if (menuAberto) return; balao.hidden = true; }
+  function falar(secao) { if (ditas.has(secao) || menuAberto) return; const txt = C.fada?.falas?.[secao]; if (!txt || vazio(txt)) return; ditas.add(secao); mostrar(txt); }
+  function menu() {
+    menuAberto = true; ops.hidden = false;
+    ops.innerHTML = C.fada.opcoes.map((o, i) => `<button type="button" data-op="${i}">${esc(o.rotulo)}</button>`).join('');
+    mostrar(C.fada.pergunta, { fica: true });
+  }
+  function fechar() { menuAberto = false; ops.hidden = true; balao.hidden = true; voz.calar(); }
+  $('.fada__btn').addEventListener('click', (e) => { const r = e.currentTarget.getBoundingClientRect(); faiscas.soltar(r.left + r.width / 2, r.top + r.height / 3, 16); som.tocar('fada', { vol: .5 }); menuAberto ? fechar() : menu(); });
+  $('.fada__perg').addEventListener('click', menu);
+  $('.fada__x').addEventListener('click', fechar);
+  ops.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-op]'); if (!b) return; const o = C.fada.opcoes[+b.dataset.op]; const [tipo, alvo] = o.acao.split(':');
+    fechar(); som.tocar('magia', { vol: .5 });
+    if (tipo === 'whats') { const s = C.servicos.find((x) => x.id === alvo); const url = whats(s?.msg); if (url) open(url, '_blank', 'noopener'); else { aviso('o número do whats ainda não foi preenchido'); ir('#contato'); } }
+    if (tipo === 'ir') ir(alvo);
+  });
+  const obsF = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) falar(e.target.dataset.fala); }), { threshold: .35 });
+  return { falar, ligar: () => $$('[data-fala]').forEach((s) => obsF.observe(s)), esconder: fechar };
+})();
+function ir(alvo) { const el = $(alvo); if (!el) return; lenis ? lenis.scrollTo(el, { offset: -70 }) : el.scrollIntoView({ behavior: 'smooth' }); }
+
+/* ================= ABAS "fora das câmeras" ================= */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-aba]'); if (!a) return;
+  $$('[data-aba]').forEach((b) => b.setAttribute('aria-selected', b === a));
+  $$('[data-painel]').forEach((p) => { const on = p.dataset.painel === a.dataset.aba; p.hidden = !on; if (on) { p.classList.remove('entra'); void p.offsetWidth; p.classList.add('entra'); } });
+  som.tocar('tique', { vol: .5 });
+  if (a.dataset.aba === 'faculdade') site(+($('[data-site][aria-selected="true"]')?.dataset.site || 0));
+});
+
+/* ================= SONS DA INTERFACE + CURSOR ================= */
+const INTERATIVO = 'a, button, .cartao, .peca, .pac, .trof, summary, [role="tab"]';
+document.addEventListener('pointerover', (e) => { if (TOQUE) return; const el = e.target.closest?.(INTERATIVO); if (el && el !== e.relatedTarget?.closest?.(INTERATIVO)) som.tocar('passa', { vol: .22, gap: 70 }); });
+document.addEventListener('pointerdown', (e) => { const el = e.target.closest?.(INTERATIVO); if (!el || el.closest('.trof')) return; som.tocar(el.matches('[data-whats]') ? 'fada' : 'clique', { vol: .5 }); });
+document.addEventListener('toggle', (e) => { if (e.target.tagName === 'DETAILS') som.tocar(e.target.open ? 'pop' : 'tique', { vol: .4 }); }, true);
+$('.som').addEventListener('click', () => { som.ligar(!som.ligado); if (som.ligado) som.tocar('brilho', { vol: .5 }); });
+if (!TOQUE && !RM) {
+  const c = document.createElement('div'); c.className = 'cursor-fada'; document.body.append(c);
+  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+  addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; c.classList.toggle('grande', !!e.target.closest?.(INTERATIVO)); });
+  (function seg() { cx += (x - cx) * .22; cy += (y - cy) * .22; c.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(seg); })();
+}
+
 /* ================= INÍCIO ================= */
 async function iniciar() {
   const [c, m] = await Promise.all([fetch('content.json', { cache: 'no-cache' }).then((r) => r.json()), fetch('media/logo/mapa.json').then((r) => r.json())]);
   C = c; MAPA = m;
   try { const r = localStorage.getItem(RASCUNHO); if (r && location.hash === '#editar') { C = JSON.parse(r); document.documentElement.classList.add('tem-rascunho'); } } catch {}
   if (!RM) { lenis = new Lenis({ lerp: .1, smoothWheel: true }); (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now()); window.__lenis = lenis; }
-  montarPalco(); render(); rolagem(); caixaFisica();
-  if (location.hash === '#editar') { document.body.classList.remove('intro'); entrada(); abrirEditor(); }
-  else entrada();
+  montarPalco(); render(); rolagem(); caixaFisica(); guia.ligar();
+  $$('[data-k]', $('.portao')).forEach((el) => (el.textContent = pegar(el.dataset.k)));
+  const entrar = (comSom) => { document.body.classList.remove('portao-aberto'); som.ligar(comSom); entrada(); };
+  if (location.hash === '#editar' || RM) { document.body.classList.remove('portao-aberto'); entrada(); if (location.hash === '#editar') abrirEditor(); }
+  else { lenis?.stop(); $$('[data-entrar]').forEach((b) => b.addEventListener('click', () => entrar(b.dataset.entrar === '1'), { once: true })); $('[data-entrar="1"]').focus({ preventScroll: true }); }
   const id = location.hash.slice(1); if (C.servicos.some((s) => s.id === id)) setTimeout(() => abrirSala(id, null, false), 2900);
   addEventListener('resize', () => { const a = $('[data-site][aria-selected="true"]'); if (a) { clearTimeout(iniciar.r); iniciar.r = setTimeout(() => site(+a.dataset.site), 200); } });
   window.__delulu = { C: () => C, abrirSala, fecharSala };
