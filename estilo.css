@@ -775,3 +775,29 @@ body.guia .madrinha { opacity: 1; }
 .ig__chamada { font: 600 17px var(--txt); }
 .ig__post { display: block; aspect-ratio: 1; overflow: hidden; } .ig__post img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--ease); } .ig__post:hover img { scale: 1.08; }
 .musica__embed iframe.yt { height: auto; aspect-ratio: 16 / 9; }
+
+/* ======================= v7 ======================= */
+.madrinha__luz { position: absolute; left: 50%; top: 50%; width: 420px; height: 420px; translate: -50% -50%; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255,230,250,.55), rgba(200,184,255,.18) 30%, rgba(255,228,92,.06) 50%, transparent 70%); mix-blend-mode: screen; opacity: .25; transition: opacity .8s; z-index: -1; }
+.escuro-ativo .madrinha__luz { opacity: 1; }
+.madrinha__corpo img { filter: drop-shadow(0 0 10px rgba(255,200,240,.55)); }
+.madrinha__shh { font: 600 12px var(--txt); color: var(--cinza); }
+.ilha__pergunta { margin-top: 8px; border-radius: 26px; padding: 14px; display: grid; gap: 10px; background: rgba(255,255,255,.55); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 0 0 1px rgba(15,15,16,.07), 0 18px 40px -18px rgba(0,0,0,.35); animation: balao .6s var(--mola); position: relative; overflow: hidden; color: var(--tinta); }
+.ilha__pergunta.sai { animation: sobeSai .45s var(--ease) forwards; }
+@keyframes sobeSai { to { opacity: 0; translate: 0 -20px; scale: .9; } }
+.ilha__pergunta p { font: 600 16px var(--tit); text-align: center; }
+.ilha__pergunta div { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.ilha__pergunta .btn { min-height: 42px; font-size: 14px; padding: 0 16px; }
+.ilha__tempo { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--verde); transform-origin: left; animation: tempo 9s linear forwards; }
+@keyframes tempo { to { transform: scaleX(0); } }
+/* editor: trocar foto fácil */
+.ed-troca { position: fixed; z-index: 92; padding: 9px 14px; border-radius: 99px; background: var(--tinta); color: #fff; font: 600 13px var(--txt); box-shadow: 0 8px 20px -6px rgba(0,0,0,.5); }
+.ed-sobre { outline: 3px solid var(--verde) !important; outline-offset: -3px; }
+.ed-solta { border: 2px dashed var(--tinta); border-radius: 18px; min-height: 200px; display: grid; place-items: center; gap: 8px; padding: 12px; cursor: pointer; text-align: center; background: #fff; }
+.ed-solta.sobre { background: rgba(0,255,1,.15); }
+.ed-solta img, .ed-solta video { max-height: 220px; width: auto; max-width: 100%; border-radius: 12px; }
+.ed-solta b { font: 700 15px var(--tit); }
+.ed-fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ed-fotos button { display: grid; gap: 4px; text-align: left; }
+.ed-fotos img, .ed-fotos video, .ed-fotos span { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: var(--papel2); display: grid; place-items: center; font-size: 11px; color: var(--cinza); }
+.ed-fotos small { font: 500 9px var(--mono); color: var(--cinza); line-height: 1.2; word-break: break-word; }
+.ilha__painel { position: absolute; left: 0; right: 0; top: 56px; }

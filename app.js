@@ -264,7 +264,7 @@ function render() {
   const TR = C.trofeus;
   $('.trofeus').innerHTML = `${cab('06', 'prêmios e destaques', 'clica pra explodir', 'trofeus.titulo', 'trofeus.sub')}
     <div class="trofs">${TR.itens.map((x, i) => `<div class="trof" role="button" tabindex="0" aria-pressed="false" data-trof="${i}" style="--c:${esc(x.cor)}" data-surge>
-      <div class="trof__f">${x.foto && !vazio(x.foto) ? `<div class="trof__foto"><img src="${esc(x.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>` : ''}<span class="etq">${t(`trofeus.itens.${i}.ano`)}</span><img class="trof__taca" src="media/logo/${['sol-amarelo', 'estrela-03', 'sol-roxo', 'estrela-07', 'fada-verde'][i % 5]}.webp" alt=""><div>${t(`trofeus.itens.${i}.titulo`, 'b')}<br><span class="trof__abre">toca pra abrir a matéria ✦</span></div></div>
+      <div class="trof__f">${editor.ativo && !(x.foto && !vazio(x.foto)) ? `<div class="trof__foto" data-img="trofeus.itens.${i}.foto"></div>` : ''}${x.foto && !vazio(x.foto) ? `<div class="trof__foto"><img src="${esc(PREVIA[x.foto] || x.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-img="trofeus.itens.${i}.foto" onerror="this.parentNode.remove()"></div>` : ''}<span class="etq">${t(`trofeus.itens.${i}.ano`)}</span><img class="trof__taca" src="media/logo/${['sol-amarelo', 'estrela-03', 'sol-roxo', 'estrela-07', 'fada-verde'][i % 5]}.webp" alt=""><div>${t(`trofeus.itens.${i}.titulo`, 'b')}<br><span class="trof__abre">toca pra abrir a matéria ✦</span></div></div>
       <div class="trof__v">${t(`trofeus.itens.${i}.onde`, 'span', 'etq')}<div>${t(`trofeus.itens.${i}.titulo`, 'b')}${t(`trofeus.itens.${i}.texto`, 'p')}</div>${x.link && !vazio(x.link) ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">ver matéria ↗</a>` : '<span></span>'}</div></div>`).join('')}</div>`;
 
   // sobre: conheça seu futuro ___ + crachá pendurado
@@ -306,7 +306,7 @@ function render() {
           <div><dt>o que foi</dt><dd>${t(`faculdade.cases.${i}.texto`)}</dd></div>
           <div><dt>resultado</dt><dd>${t(`faculdade.cases.${i}.resultado`)}</dd></div>
           <div><dt>quem fez</dt><dd>${t(`faculdade.cases.${i}.equipe`)}</dd></div></dl>
-          <div class="caso__imgs">${[c.capa, ...(c.imagens || [])].filter((x) => x && !vazio(x)).map((src) => `<button type="button" data-luz-caso="${i}" data-src="${esc(src)}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join('') || `<div class="ph" data-img="faculdade.cases.${i}.capa"><span>[imagens do projeto]</span></div>`}</div>
+          <div class="caso__imgs">${[c.capa, ...(c.imagens || [])].filter((x) => x && !vazio(x)).map((src) => `<button type="button" data-luz-caso="${i}" data-src="${esc(src)}"><img src="${esc(PREVIA[src] || src)}" alt="" loading="lazy" data-img="${src === c.capa ? `faculdade.cases.${i}.capa` : `faculdade.cases.${i}.imagens.${(c.imagens || []).indexOf(src)}`}"></button>`).join('') || `<div class="ph" data-img="faculdade.cases.${i}.capa"><span>[imagens do projeto]</span></div>`}</div>
         </div></div></div></div>`).join('')}</div>
     </div>
     <div class="painel" data-painel="trabalho" hidden><div class="trab"><div>${t('fora.trabalho.titulo', 'h3')}</div><div>${t('fora.trabalho.texto', 'p')}<ul>${O.trabalho.itens.map((x, i) => `<li>${t(`fora.trabalho.itens.${i}`)}</li>`).join('')}</ul></div></div></div>
@@ -571,8 +571,20 @@ function rolagem() {
 document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a?.hasAttribute('data-sem-link')) { e.preventDefault(); aviso('o link desse perfil ainda não foi preenchido'); return; } if (!a || a.hasAttribute('data-whats') && whats()) return; const alvo = a.getAttribute('href'); if (alvo.length < 2 || editor.ativo) return; const el = $(alvo); if (!el) return; e.preventDefault(); lenis ? lenis.scrollTo(el, { offset: -70 }) : el.scrollIntoView({ behavior: 'smooth' }); });
 
 /* ================= EDITOR ================= */
+const SENHA = '15028022d1dfe1b8f067ac5d47398fedff3ba7fe4de703d3bf683b3959cf7f20';
+async function hash(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('delulu:' + t)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
+function pedirSenha() {
+  return new Promise((ok) => {
+    if (sessionStorage.getItem('delulu-ed') === '1') return ok(true);
+    const d = document.createElement('div'); d.className = 'orc'; d.innerHTML = `<form class="orc__caixa" style="max-width:380px"><span class="etq" style="color:var(--cinza)">área do Harley</span><h3>senha, meu bem?</h3><input type="password" inputmode="numeric" autocomplete="off" required><div class="orc__nav"><button type="button" class="btn btn--linha" data-x>cancelar</button><button class="btn"><i></i>entrar</button></div></form>`;
+    document.body.append(d); const i = $('input', d); i.focus();
+    $('[data-x]', d).onclick = () => { d.remove(); ok(false); };
+    $('form', d).onsubmit = async (e) => { e.preventDefault(); if (await hash(i.value) === SENHA) { sessionStorage.setItem('delulu-ed', '1'); d.remove(); ok(true); } else { i.value = ''; $('.orc__caixa', d).animate([{ translate: '-8px 0' }, { translate: '8px 0' }, { translate: '0 0' }], { duration: 300 }); som.tocar('vento', { vol: .4 }); } };
+  });
+}
 async function abrirEditor() {
   if (editor.ativo) return;
+  if (!(await pedirSenha())) { if (location.hash === '#editar') history.replaceState(null, '', location.pathname); return; }
   const { ligar } = await import('./editor.js');
   ligar({ editor, previa: (k, u) => { PREVIA[k] = u; }, C: () => C, setC: (n) => { C = n; }, pegar, por, render: () => { render(); }, salvarRascunho: () => localStorage.setItem(RASCUNHO, JSON.stringify(C)), RASCUNHO, aviso });
   render();
@@ -616,6 +628,7 @@ const keynote = (() => {
     const fim = q('.kn--fim'); fim.style.opacity = fimIn * (1 - fimOut); fim.style.transform = `scale(${(.94 + fimIn * .06).toFixed(3)})`;
     q('.kn--fim mark')?.classList.toggle('visto', fimIn > .6);
     if (fimIn > .6 && !avisos.fim) { avisos.fim = 1; som.tocar('brilho', { vol: .5 }); }
+    if (p > .97 && !avisos.musica) { avisos.musica = 1; setTimeout(() => ilha.perguntar(), 600); }
     // 6. luz vazando e legenda
     q('.kn__luz').style.transform = `translateX(${(-60 + p * 160).toFixed(1)}%) rotate(18deg)`; q('.kn__luz').style.opacity = (seg(p, .15, .3) * (1 - seg(p, .85, 1)) * .7).toFixed(3);
     q('.kn__raios').style.opacity = (seg(p, .14, .3) * (1 - seg(p, .7, .85)) * .9).toFixed(3); q('.kn__raios').style.rotate = `${(p * 40 - 10).toFixed(1)}deg`;
@@ -671,7 +684,7 @@ const guia = (() => {
     p.x += v.x; p.y += v.y;
     const vel = Math.hypot(v.x, v.y);
     if (Math.abs(v.x) > .6) raiz.classList.toggle('virada', v.x > 0);
-    if (vel > 2.2 && !RM) faiscas.rastro(p.x + W() * .5, p.y + W() * .55, CORES[(Math.random() * 5) | 0]);
+    if (!RM && (vel > 2.2 || Math.random() < .06)) faiscas.rastro(p.x + W() * .5 + (Math.random() - .5) * 20, p.y + W() * .6, vel > 2.2 ? CORES[(Math.random() * 5) | 0] : '#FFE45C');
     const bate = RM ? 0 : Math.sin(s * (vel > 1 ? 26 : 9)) * (vel > 1 ? .06 : .03), boia = RM ? 0 : Math.sin(s * 2.1) * 6, inc = clamp(v.x * 1.4, -18, 18);
     raiz.style.transform = `translate(${p.x.toFixed(1)}px,${(p.y + boia).toFixed(1)}px)`;
     corpo.style.transform = `rotate(${inc.toFixed(1)}deg) scale(1, ${(1 + bate).toFixed(3)})`;
@@ -704,7 +717,13 @@ const guia = (() => {
   function esconder() { if (menuAberto) return; balao.hidden = true; }
   let fila = [], filaT = null;
   function duracao(txt) { return Math.max(4200, txt.length * 68); }
-  function chave(k, { alvo, escopo } = {}) {
+  const QUIETA = 'delulu-lulu-quieta', VISTAS = 'delulu-lulu-vistas';
+  const lembrar = (() => { try { return new Set(JSON.parse(localStorage.getItem(VISTAS) || '[]')); } catch { return new Set(); } })();
+  const guardar = (sec) => { lembrar.add(sec); try { localStorage.setItem(VISTAS, JSON.stringify([...lembrar])); } catch {} };
+  const quieta = () => localStorage.getItem(QUIETA) === '1';
+  const unicas = new Set(); // falas de evento: uma vez por visita
+  function chave(k, { alvo, escopo, sempre = false } = {}) {
+    if (!sempre && /^(sala_|trofeu_|orcamento_|parado)/.test(k)) { if (unicas.has(k) || quieta()) return 0; unicas.add(k); }
     const txt = C.fada?.falas?.[k]; if (!txt || vazio(txt)) return 0;
     const sel = alvo || C.fada.alvos?.[k]; const el = sel ? $(sel, escopo || document) : null;
     if (el) apontar(el, duracao(txt) + 800); else soltar();
@@ -712,10 +731,16 @@ const guia = (() => {
   }
   function tocarFila() { clearTimeout(filaT); const k = fila.shift(); if (!k) return; const d = chave(k.k, { escopo: k.escopo }); if (fila.length) filaT = setTimeout(tocarFila, d + 400); }
   function falar(secao) {
-    if (ditas.has(secao) || menuAberto) return; ditas.add(secao);
+    if (ditas.has(secao) || menuAberto || quieta() || !$('#orc').hidden || salaAberta) return;
+    if (lenis && Math.abs(lenis.velocity) > 1.2) { setTimeout(() => { const s = $(`[data-fala="${secao}"]`)?.getBoundingClientRect(); if (s && s.top < innerHeight * .7 && s.bottom > innerHeight * .3) falar(secao); }, 450); return; }
+    ditas.add(secao);
+    if (lembrar.has(secao) && secao !== 'contato') return; // já explicou isso numa visita anterior
+    guardar(secao);
+    if (secao === 'inicio' && visitas > 1) { setTimeout(menu, 600); return; } // quem voltou vai direto pro "o que você quer?" 
     const seq = C.fada?.sequencias?.[secao] || [secao]; const escopo = $(`[data-fala="${secao}"]`);
     fila = seq.map((k) => ({ k, escopo })); tocarFila();
   }
+  let visitas = 1; try { visitas = +(localStorage.getItem('delulu-visitas') || 0) + 1; localStorage.setItem('delulu-visitas', visitas); } catch {}
   // "tá aí ainda?" depois de um tempo sem mexer
   let quieto = performance.now(), avisouParado = 0;
   ['pointermove', 'scroll', 'keydown', 'touchstart'].forEach((ev) => addEventListener(ev, () => (quieto = performance.now()), { passive: true }));
@@ -728,6 +753,8 @@ const guia = (() => {
   function fechar() { menuAberto = false; ops.hidden = true; balao.hidden = true; voz.calar(); audio?.pause(); }
   corpo.addEventListener('click', (e) => { const r = corpo.getBoundingClientRect(); faiscas.soltar(r.left + r.width / 2, r.top + r.height / 3, 20, 1.3); som.tocar('fada', { vol: .5 }); corpo.animate([{ scale: '1' }, { scale: '1.2' }, { scale: '1' }], { duration: 500, easing: 'cubic-bezier(.34,1.56,.64,1)' }); menuAberto ? fechar() : menu(); });
   $('.madrinha__perg').addEventListener('click', menu);
+  const shh = $('.madrinha__shh'); const rotShh = () => (shh.textContent = quieta() ? 'Lulu, volta!' : 'shh, Lulu');
+  rotShh(); shh.addEventListener('click', () => { const q = !quieta(); localStorage.setItem(QUIETA, q ? '1' : '0'); rotShh(); fechar(); soltar(); audio?.pause(); voz.calar(); aviso(q ? 'a Lulu vai ficar quietinha. clica nela quando precisar' : 'a Lulu voltou ✦'); });
   $('.madrinha__x').addEventListener('click', () => { fechar(); soltar(); });
   ops.addEventListener('click', (e) => {
     const b = e.target.closest('[data-op]'); if (!b) return; const o = C.fada.opcoes[+b.dataset.op]; const [tipo, alvo] = o.acao.split(':');
@@ -819,7 +846,23 @@ const ilha = (() => {
     const box = $('.musica__embed'); if (!box.firstChild) box.innerHTML = `<iframe class="${/youtube/.test(src) ? 'yt' : ''}" src="${esc(src)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Música"></iframe>`;
     $('.musica').classList.add('tocando'); som.pausarTrilha(); b.textContent = '♪';
   });
-  return { abrir: () => abrir(true), fechar: () => abrir(false), secao, musica };
+  function perguntar() {
+    if (perguntou || !som.ligado || editor.ativo) return; perguntou = true;
+    try { const ant = localStorage.getItem('delulu-musica'); if (ant) { aplicar(ant, false); return; } } catch {}
+    const M = C.musica || {}; const temPlaylist = !vazio(M.link);
+    const box = document.createElement('div'); box.className = 'ilha__pergunta';
+    box.innerHTML = `<p><b>o que toca enquanto você passeia?</b></p><div>${temPlaylist ? `<button type="button" class="btn" data-mus="playlist"><i></i>${esc(M.titulo || 'playlist do Harley')}</button>` : ''}<button type="button" class="btn btn--linha" data-mus="trilha">trilha do site</button><button type="button" class="btn btn--linha" data-mus="nada">sem música</button></div><i class="ilha__tempo"></i>`;
+    el.append(box); som.tocar('fala', { vol: .4 });
+    const t = setTimeout(() => escolher('trilha', false), 9000);
+    box.addEventListener('click', (e) => { const b = e.target.closest('[data-mus]'); if (b) { clearTimeout(t); escolher(b.dataset.mus, true); } });
+    function escolher(op, salvar) { if (salvar) try { localStorage.setItem('delulu-musica', op); } catch {} box.classList.add('sai'); setTimeout(() => box.remove(), 500); aplicar(op, true); }
+  }
+  let perguntou = false;
+  function aplicar(op, falou) {
+    if (op === 'nada') som.pausarTrilha();
+    if (op === 'playlist') { const src = !vazio(C.musica?.link) && embed(C.musica.link); if (!src) return; $('.musica__embed').innerHTML = `<iframe class="${/youtube/.test(src) ? 'yt' : ''}" src="${esc(src)}" allow="autoplay; encrypted-media; picture-in-picture" title="Música"></iframe>`; $('.musica').classList.add('tocando'); som.pausarTrilha(); if (falou) aviso('a playlist tá no menu de vidro ☰'); }
+  }
+  return { abrir: () => abrir(true), fechar: () => abrir(false), secao, musica, perguntar };
 })();
 
 /* ================= CRACHÁ PENDURADO (corda com física) ================= */

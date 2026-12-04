@@ -36,6 +36,7 @@ export function ligar(api) {
   const barra = document.createElement('div');
   barra.className = 'ed-barra';
   barra.innerHTML = `<span class="ed-titulo">✎ modo edição</span><span class="ed-status">clique em qualquer texto pra editar</span>
+    <button type="button" data-ed="fotos">📷 Fotos</button>
     <button type="button" data-ed="dados">Listas e dados</button>
     <button type="button" class="verde" data-ed="publicar">Publicar no site ✦</button>
     <label title="Publica sozinho alguns segundos depois de cada mudança"><input type="checkbox" data-ed="auto"> publicar sozinho</label>
@@ -72,6 +73,7 @@ export function ligar(api) {
     const b = e.target.closest('[data-ed]'); if (!b) return;
     const acao = b.dataset.ed;
     if (acao === 'dados') abrirPainel();
+    if (acao === 'fotos') todasFotos();
     if (acao === 'publicar') publicar();
     if (acao === 'token') pedirToken();
     if (acao === 'baixar') {
@@ -109,21 +111,46 @@ export function ligar(api) {
     });
   }
   editor.marcar = marcar;
+  const troca = document.createElement('button'); troca.type = 'button'; troca.className = 'ed-troca'; troca.textContent = '📷 trocar'; troca.hidden = true; document.body.append(troca);
+  let alvoImg = null;
+  document.addEventListener('pointerover', (e) => { if (!editor.ativo) return; const el = e.target.closest?.('[data-img]'); if (!el || el.closest('.ed-painel')) return; alvoImg = el; const r = el.getBoundingClientRect(); Object.assign(troca.style, { left: Math.max(8, r.left + 8) + 'px', top: Math.max(8, r.top + 8) + 'px' }); troca.hidden = false; });
+  addEventListener('scroll', () => { troca.hidden = true; }, { passive: true });
+  troca.addEventListener('click', () => { if (alvoImg) escolherImagem(alvoImg.dataset.img); troca.hidden = true; });
+  document.addEventListener('dragover', (e) => { if (editor.ativo && e.target.closest?.('[data-img]')) { e.preventDefault(); e.target.closest('[data-img]').classList.add('ed-sobre'); } });
+  document.addEventListener('dragleave', (e) => e.target.closest?.('[data-img]')?.classList.remove('ed-sobre'));
+  document.addEventListener('drop', async (e) => { const el = e.target.closest?.('[data-img]'); if (!editor.ativo || !el || el.closest('.ed-painel')) return; e.preventDefault(); el.classList.remove('ed-sobre'); const f = e.dataTransfer.files[0]; if (f) await usarArquivo(el.dataset.img, f); });
   // links e botões não navegam enquanto edita
   document.addEventListener('click', (e) => { if (!editor.ativo) return; const a = e.target.closest('a[href], [data-copiar], .aba'); if (a && !a.closest('.ed-barra, .ed-painel') && e.target.closest('[data-k]')) e.preventDefault(); }, true);
   marcar();
 
   /* ---------- imagens ---------- */
   function escolherImagem(caminho) {
-    abrirPainel(`<h3>Trocar imagem</h3>
-      <p>Melhor jeito: sobe a foto na pasta <b>media/</b> do GitHub e escreve o caminho aqui (ex.: <code>media/ensaio-01.webp</code>). Também dá pra escolher um arquivo do computador: ele fica embutido no content.json (deixa o arquivo pesado, use pouco).</p>
-      <label>Caminho ou link<input type="text" data-cam value="${esc(api.pegar(caminho)?.startsWith?.('data:') ? '(imagem embutida)' : api.pegar(caminho) || '')}"></label>
-      <label>Ou escolher do computador (foto ou vídeo)<input type="file" accept="image/*,video/mp4,video/webm,video/quicktime" data-arq></label>
-      <button type="button" data-tirar class="ed-add">Deixar vazio (vira espaço reservado)</button>`);
-    const p = $('.ed-painel');
+    const atual = api.pegar(caminho) || ''; const vid = /\.(mp4|webm|mov)$/i.test(atual);
+    abrirPainel(`<h3>Trocar foto${caminho.endsWith('video') ? ' / vídeo' : ''}</h3>
+      <div class="ed-solta" data-solta tabindex="0">${atual && !atual.startsWith('[') ? (vid ? `<video src="${esc(atual)}" muted autoplay loop playsinline></video>` : `<img src="${esc(atual)}" alt="">`) : '<span>sem foto ainda</span>'}<b>toca aqui ou arrasta a foto/vídeo</b></div>
+      <input type="file" accept="image/*,video/mp4,video/webm,video/quicktime" data-arq hidden>
+      <details><summary style="cursor:pointer;font-size:14px">usar um link em vez de arquivo</summary><label>link ou caminho<input type="text" data-cam value="${esc(atual.startsWith('data:') ? '' : atual)}"></label></details>
+      <button type="button" data-tirar class="ed-add">tirar a foto (vira espaço reservado)</button>`);
+    const p = $('.ed-painel'), zona = $('[data-solta]', p), arq = $('[data-arq]', p);
+    zona.addEventListener('click', () => arq.click()); zona.addEventListener('keydown', (e) => { if (e.key === 'Enter') arq.click(); });
+    zona.addEventListener('dragover', (e) => { e.preventDefault(); zona.classList.add('sobre'); }); zona.addEventListener('dragleave', () => zona.classList.remove('sobre'));
+    zona.addEventListener('drop', async (e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) { await usarArquivo(caminho, f); fecharPainel(); } });
     $('[data-cam]', p).addEventListener('change', (e) => { api.por(caminho, e.target.value.trim()); salvar(); });
     $('[data-tirar]', p).addEventListener('click', () => { api.por(caminho, ''); salvar(); fecharPainel(); });
-    $('[data-arq]', p).addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return; await usarArquivo(caminho, f); fecharPainel(); });
+    arq.addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return; await usarArquivo(caminho, f); fecharPainel(); });
+  }
+  // todas as fotos do site num lugar só
+  function todasFotos() {
+    const lista = [];
+    const andar = (v, cam) => { if (Array.isArray(v)) v.forEach((x, i) => andar(x, `${cam}.${i}`)); else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => andar(x, cam ? `${cam}.${k}` : k));
+      else if (typeof v === 'string') { const ult = cam.split('.').slice(-1)[0], pen = cam.split('.').slice(-2)[0]; if (CAMPOS_IMAGEM.includes(ult) || ['imagens', 'posts'].includes(pen) || /\.(webp|jpe?g|png|gif|mp4|webm)$/i.test(v)) if (!cam.startsWith('fada.audios')) lista.push({ cam, v }); } };
+    andar(api.C(), '');
+    abrirPainel(`<h3>Todas as fotos e vídeos</h3><p>Toca numa pra trocar. Dá pra arrastar um arquivo em cima também.</p>
+      <div class="ed-fotos">${lista.map((x) => `<button type="button" data-foto="${esc(x.cam)}" title="${esc(x.cam)}">${x.v && !x.v.startsWith('[') ? (/\.(mp4|webm|mov)$/i.test(x.v) ? `<video src="${esc(x.v)}" muted></video>` : `<img src="${esc(x.v)}" alt="" loading="lazy">`) : '<span>vazio</span>'}<small>${esc(x.cam.replace(/\.(\d+)/g, ' $1').replace(/\./g, ' › '))}</small></button>`).join('')}</div>`);
+    const p = $('.ed-painel');
+    p.addEventListener('click', (e) => { const b = e.target.closest('[data-foto]'); if (b) escolherImagem(b.dataset.foto); });
+    p.addEventListener('dragover', (e) => { if (e.target.closest('[data-foto]')) e.preventDefault(); });
+    p.addEventListener('drop', async (e) => { const b = e.target.closest('[data-foto]'); if (!b) return; e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) { await usarArquivo(b.dataset.foto, f); todasFotos(); } });
   }
   async function usarArquivo(caminho, f) {
     const video = f.type.startsWith('video/');
