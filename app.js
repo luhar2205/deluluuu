@@ -809,12 +809,14 @@ const ilha = (() => {
   function embed(url) {
     const sp = url.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist)\/([A-Za-z0-9]+)/); if (sp) return `https://open.spotify.com/embed/${sp[1]}/${sp[2]}?utm_source=generator&theme=0`;
     if (/music\.apple\.com/.test(url)) return url.replace('music.apple.com', 'embed.music.apple.com');
+    const ytl = url.match(/[?&]list=([A-Za-z0-9_-]+)/); if (/youtu/.test(url) && ytl) return `https://www.youtube-nocookie.com/embed/videoseries?list=${ytl[1]}&autoplay=1`;
+    const ytv = url.match(/(?:youtu\.be\/|v=|shorts\/)([A-Za-z0-9_-]{11})/); if (ytv) return `https://www.youtube-nocookie.com/embed/${ytv[1]}?autoplay=1`;
     return null;
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-tocar]'); if (!b) return; const M = C.musica || {}; const src = !vazio(M.link) && embed(M.link);
     if (!src) { aviso('a música ainda não foi escolhida (edita em "Música")'); return; }
-    const box = $('.musica__embed'); if (!box.firstChild) box.innerHTML = `<iframe src="${esc(src)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Música"></iframe>`;
+    const box = $('.musica__embed'); if (!box.firstChild) box.innerHTML = `<iframe class="${/youtube/.test(src) ? 'yt' : ''}" src="${esc(src)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Música"></iframe>`;
     $('.musica').classList.add('tocando'); som.pausarTrilha(); b.textContent = '♪';
   });
   return { abrir: () => abrir(true), fechar: () => abrir(false), secao, musica };
