@@ -861,14 +861,26 @@ const ilha = (() => {
     if (!f) {
       box.innerHTML = `<iframe class="${/youtube/.test(src) ? 'yt' : ''}" src="${esc(src)}" allow="autoplay; encrypted-media; picture-in-picture" title="Playlist do Harley"></iframe>`; f = $('iframe', box);
       f.addEventListener('load', () => { const ouvir = () => f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'delulu' }), '*'); ouvir();
-        [600, 1400, 2600].forEach((ms, i) => setTimeout(() => { ouvir(); yt('setShuffle', [true]); yt('setLoop', [true]); yt('setVolume', [45]); if (i === 0) yt('nextVideo'); yt('playVideo'); }, ms)); });
+        [400, 1200, 2400].forEach((ms) => setTimeout(() => { ouvir(); yt('setShuffle', [true]); yt('setLoop', [true]); yt('setVolume', [45]); yt('playVideo'); }, ms)); });
     } else yt('playVideo');
-    $('.musica')?.classList.add('tocando'); const b = $('[data-tocar]'); if (b) b.textContent = '❚❚'; marcarModo();
+    marcarModo();
+    // celular (principalmente iPhone) só deixa tocar com toque dentro do player: se não começou, mostra o player e pede um toque
+    clearTimeout(tocarPlaylist.t); tocarPlaylist.t = setTimeout(() => { if (!tocandoYT && som.modo === 'playlist') { abrir(true); const m = $('.musica'); m?.classList.add('pede-toque'); m?.scrollIntoView({ block: 'nearest' }); } }, 3200);
   }
+  let tocandoYT = false, embaralhou = false;
+  addEventListener('message', (e) => {
+    if (!/youtube/.test(e.origin)) return; let d; try { d = JSON.parse(e.data); } catch { return; }
+    const est = d.event === 'onStateChange' ? d.info : d.info?.playerState; if (est == null) return;
+    tocandoYT = est === 1;
+    const m = $('.musica'); m?.classList.toggle('tocando', tocandoYT); if (tocandoYT) m?.classList.remove('pede-toque');
+    const b = $('[data-tocar]'); if (b) b.textContent = tocandoYT ? '❚❚' : '▶';
+    if (tocandoYT && !embaralhou) { embaralhou = true; yt('setShuffle', [true]); yt('setLoop', [true]); yt('setVolume', [45]); setTimeout(() => yt('nextVideo'), 300); }
+    if (tocandoYT && som.modo !== 'playlist') som.setModo('playlist');
+  });
   document.addEventListener('click', (e) => {
     const m = e.target.closest('[data-modo]'); if (m) { if (!som.ligado) som.ligar(true); som.setModo(m.dataset.modo); marcarModo(); if (m.dataset.modo !== 'playlist') { $('.musica')?.classList.remove('tocando'); const b = $('[data-tocar]'); if (b) b.textContent = '▶'; } return; }
     const b = e.target.closest('[data-tocar]'); if (!b) return;
-    if (som.modo === 'playlist' && $('.musica__embed iframe')) { som.setModo('nada'); yt('pauseVideo'); b.textContent = '▶'; $('.musica').classList.remove('tocando'); marcarModo(); }
+    if (som.modo === 'playlist' && tocandoYT) { som.setModo('nada'); yt('pauseVideo'); marcarModo(); }
     else { if (!som.ligado) som.ligar(true); som.setModo('playlist'); }
   });
   function perguntar() {

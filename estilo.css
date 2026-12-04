@@ -805,3 +805,5 @@ body.guia .madrinha { opacity: 1; }
 .musica__modos button { width: auto; height: auto; padding: 8px 12px; border-radius: 99px; background: rgba(255,255,255,.12); color: #fff; font: 600 13px var(--txt); }
 .musica__modos button[aria-pressed="true"] { background: var(--verde); color: var(--tinta); }
 .musica span a { color: var(--verde); }
+.musica.pede-toque .musica__embed { position: relative; box-shadow: 0 0 0 3px var(--verde); animation: holofote 1.4s ease-in-out infinite; }
+.musica.pede-toque .musica__embed::before { content: 'toca no ▶ do vídeo pra soltar o som (o celular pede esse toque)'; display: block; padding: 8px 10px; background: var(--verde); color: var(--tinta); font: 600 13px var(--txt); text-align: center; }
