@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Estúdio de voz da Lulu · the delulu labs</title>
+<link rel="icon" href="media/logo/fada-rosa.webp">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --papel: #F3F2EE; --tinta: #0F0F10; --verde: #00FF01; --cinza: #6B6A66; --linha: rgba(15,15,16,.14); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 16px/1.5 'Bricolage', system-ui, sans-serif; padding: 24px 16px 80px; }
+  main { max-width: 860px; margin: 0 auto; display: grid; gap: 18px; }
+  h1 { font: 800 clamp(36px, 6vw, 64px)/.95 'Bricolage'; font-stretch: 80%; letter-spacing: -.035em; margin: 0; display: flex; align-items: center; gap: 12px; }
+  h1 img { width: 70px; }
+  h2 { font: 700 22px 'Bricolage'; margin: 0 0 8px; }
+  .card { background: #fff; border-radius: 22px; padding: 18px; box-shadow: 0 0 0 1px var(--linha); display: grid; gap: 10px; }
+  .etq { font: 500 12px 'Geist Mono', monospace; text-transform: uppercase; letter-spacing: .06em; color: var(--cinza); }
+  input, select, textarea { font: inherit; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--tinta); background: #fff; width: 100%; }
+  textarea { min-height: 64px; resize: vertical; }
+  button { font: 600 15px 'Bricolage'; padding: 12px 16px; border-radius: 99px; border: 0; background: var(--tinta); color: var(--papel); cursor: pointer; }
+  button.linha { background: none; color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+  button.verde { background: var(--verde); color: var(--tinta); }
+  button:disabled { opacity: .4; cursor: default; }
+  .linha2 { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .ok { color: #11891a; font-weight: 700; } .erro { color: #c02020; font-weight: 700; }
+  .fala { border-top: 1px solid var(--linha); padding-top: 12px; display: grid; gap: 8px; }
+  .fala b { font: 600 13px 'Geist Mono', monospace; }
+  .fala audio { width: 100%; height: 36px; }
+  .estado { font-size: 13px; color: var(--cinza); }
+  .reguas { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .reguas label { font-size: 13px; color: var(--cinza); display: grid; gap: 4px; }
+  input[type=range] { padding: 0; border: 0; }
+  #aviso { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; background: var(--tinta); color: #fff; padding: 12px 18px; border-radius: 99px; opacity: 0; transition: .3s; pointer-events: none; }
+  #aviso.on { opacity: 1; }
+</style>
+</head>
+<body>
+<main>
+  <h1><img src="media/logo/fada-rosa.webp" alt="">estúdio de voz da Lulu</h1>
+  <p>Aqui você gera (ElevenLabs) ou sobe (VoiceStudio) as falas da Lulu e publica direto no site. <b>As chaves ficam guardadas só neste navegador</b>: não vão pro código, nem pro site, nem pro chat.</p>
+
+  <section class="card">
+    <h2>1. chaves</h2>
+    <label class="etq" for="k11">chave da ElevenLabs</label>
+    <div class="linha2"><input id="k11" type="password" placeholder="cola aqui a chave (começa com sk_)" autocomplete="off" style="flex:1"><button id="salvar11">salvar e testar</button></div>
+    <span id="st11" class="estado"></span>
+    <label class="etq" for="kgh">token do GitHub (o mesmo do modo edição)</label>
+    <div class="linha2"><input id="kgh" type="password" placeholder="github_pat_…" autocomplete="off" style="flex:1"><button id="salvargh" class="linha">salvar</button></div>
+    <span class="estado">Sem token do GitHub você ainda pode gerar e baixar os áudios, só não publica sozinho.</span>
+    <button id="esquecer" class="linha" style="justify-self:start">apagar as chaves deste navegador</button>
+  </section>
+
+  <section class="card">
+    <h2>2. voz</h2>
+    <label class="etq" for="vozes">escolhe uma voz da tua conta</label>
+    <select id="vozes"><option value="">salva a chave pra carregar as vozes…</option></select>
+    <label class="etq" for="vozid">ou cola o ID de uma voz (Voice Library)</label>
+    <input id="vozid" placeholder="ex.: 21m00Tcm4TlvDq8ikWAM">
+    <div class="reguas">
+      <label>estabilidade <span id="vEst">0.35</span><input id="est" type="range" min="0" max="1" step=".05" value=".35"></label>
+      <label>semelhança <span id="vSem">0.8</span><input id="sem" type="range" min="0" max="1" step=".05" value=".8"></label>
+      <label>estilo (exagero) <span id="vEsti">0.55</span><input id="esti" type="range" min="0" max="1" step=".05" value=".55"></label>
+      <label>velocidade <span id="vVel">1.05</span><input id="vel" type="range" min=".7" max="1.2" step=".05" value="1.05"></label>
+    </div>
+    <div class="linha2"><button id="testar" class="verde">ouvir um teste</button><audio id="teste" controls hidden></audio></div>
+  </section>
+
+  <section class="card">
+    <div class="linha2" style="justify-content:space-between"><h2 style="margin:0">3. falas</h2><div class="linha2"><button id="todas">gerar todas</button><button id="publicar" class="verde">publicar no site ✦</button></div></div>
+    <span id="progresso" class="estado">as falas vêm do site. dá pra editar o texto aqui antes de gerar (não muda o texto do site).</span>
+    <div id="falas"></div>
+  </section>
+</main>
+<div id="aviso"></div>
+<script>
+const $ = (s) => document.querySelector(s);
+const K11 = 'delulu-11-key', KGH = 'delulu-gh-token', KVOZ = 'delulu-11-voz';
+const DONO = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : 'luhar2205';
+const REPO = location.hostname.endsWith('.github.io') ? (location.pathname.split('/')[1] || 'deluluuu') : 'deluluuu';
+const MODELO = 'eleven_multilingual_v2';
+let C = null; const audios = {};
+const aviso = (m) => { const a = $('#aviso'); a.textContent = m; a.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('on'), 2800); };
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+async function eleven(caminho, opcoes = {}) {
+  const key = localStorage.getItem(K11); if (!key) throw new Error('falta a chave da ElevenLabs');
+  const r = await fetch('https://api.elevenlabs.io' + caminho, { ...opcoes, headers: { 'xi-api-key': key, ...(opcoes.headers || {}) } });
+  if (!r.ok) { let m = r.status; try { m = (await r.json()).detail?.message || m; } catch {} throw new Error('ElevenLabs: ' + m); }
+  return r;
+}
+async function carregarVozes() {
+  try {
+    const d = await (await eleven('/v1/voices')).json();
+    const sel = $('#vozes'); const salva = localStorage.getItem(KVOZ);
+    sel.innerHTML = '<option value="">— escolhe —</option>' + d.voices.map((v) => `<option value="${v.voice_id}" ${v.voice_id === salva ? 'selected' : ''}>${esc(v.name)}${v.labels?.gender ? ' · ' + v.labels.gender : ''}${v.labels?.accent ? ' · ' + v.labels.accent : ''}</option>`).join('');
+    if (salva && !d.voices.some((v) => v.voice_id === salva)) $('#vozid').value = salva;
+    $('#st11').innerHTML = `<span class="ok">conectado ✓</span> ${d.voices.length} vozes na conta`;
+  } catch (e) { $('#st11').innerHTML = `<span class="erro">${esc(e.message)}</span>`; }
+}
+const vozAtual = () => $('#vozid').value.trim() || $('#vozes').value;
+async function falar(texto) {
+  const v = vozAtual(); if (!v) throw new Error('escolhe uma voz primeiro'); localStorage.setItem(KVOZ, v);
+  const r = await eleven(`/v1/text-to-speech/${v}?output_format=mp3_44100_128`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
+    body: JSON.stringify({ text: texto, model_id: MODELO, voice_settings: { stability: +$('#est').value, similarity_boost: +$('#sem').value, style: +$('#esti').value, use_speaker_boost: true, speed: +$('#vel').value } }) });
+  return r.blob();
+}
+function desenharFalas() {
+  const ordem = Object.keys(C.fada.falas);
+  $('#falas').innerHTML = ordem.map((k, i) => `<div class="fala" data-k="${k}"><div class="linha2" style="justify-content:space-between"><b>${String(i + 1).padStart(2, '0')} · ${k}.mp3</b><span class="estado" data-st>${C.fada.audios?.[k] ? 'já tem áudio no site' : ''}</span></div>
+    <textarea data-txt>${esc(C.fada.falas[k])}</textarea>
+    <div class="linha2"><button class="linha" data-gerar>gerar</button><label class="linha2" style="font-size:14px;cursor:pointer"><input type="file" accept="audio/*" data-arq hidden><span style="text-decoration:underline">ou subir arquivo (VoiceStudio)</span></label><a data-baixar hidden download="${k}.mp3" style="font-size:14px">baixar</a></div>
+    <audio controls hidden data-play></audio></div>`).join('');
+}
+function usar(k, blob) {
+  audios[k] = blob; const box = document.querySelector(`.fala[data-k="${k}"]`); const a = box.querySelector('[data-play]'); const url = URL.createObjectURL(blob);
+  a.src = url; a.hidden = false; const d = box.querySelector('[data-baixar]'); d.href = url; d.hidden = false; box.querySelector('[data-st]').innerHTML = '<span class="ok">pronto ✓</span>';
+}
+async function gerar(k) {
+  const box = document.querySelector(`.fala[data-k="${k}"]`); box.querySelector('[data-st]').textContent = 'gerando…';
+  try { usar(k, await falar(box.querySelector('[data-txt]').value.trim())); } catch (e) { box.querySelector('[data-st]').innerHTML = `<span class="erro">${esc(e.message)}</span>`; throw e; }
+}
+const b64 = (blob) => new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1]); fr.readAsDataURL(blob); });
+async function gh(caminho, metodo = 'GET', corpo) {
+  const tk = localStorage.getItem(KGH); if (!tk) throw new Error('falta o token do GitHub');
+  const r = await fetch(`https://api.github.com/repos/${DONO}/${REPO}/contents/${caminho}`, { method: metodo, headers: { Authorization: `Bearer ${tk}`, Accept: 'application/vnd.github+json' }, body: corpo ? JSON.stringify(corpo) : undefined, cache: 'no-store' });
+  if (!r.ok && !(metodo === 'GET' && r.status === 404)) throw new Error('GitHub respondeu ' + r.status);
+  return r.status === 404 ? null : r.json();
+}
+async function subir(caminho, base64, msg) { const atual = await gh(caminho + '?ref=main'); return gh(caminho, 'PUT', { message: msg, content: base64, branch: 'main', ...(atual?.sha ? { sha: atual.sha } : {}) }); }
+
+$('#salvar11').onclick = () => { const v = $('#k11').value.trim(); if (!v) return; localStorage.setItem(K11, v); $('#k11').value = ''; $('#st11').textContent = 'testando…'; carregarVozes(); };
+$('#salvargh').onclick = () => { const v = $('#kgh').value.trim(); if (!v) return; localStorage.setItem(KGH, v); $('#kgh').value = ''; aviso('token do GitHub salvo'); };
+$('#esquecer').onclick = () => { localStorage.removeItem(K11); localStorage.removeItem(KGH); aviso('chaves apagadas deste navegador'); $('#st11').textContent = ''; };
+[['est', 'vEst'], ['sem', 'vSem'], ['esti', 'vEsti'], ['vel', 'vVel']].forEach(([i, o]) => $('#' + i).oninput = (e) => ($('#' + o).textContent = e.target.value));
+$('#testar').onclick = async () => { try { $('#testar').disabled = true; const b = await falar('Ai, meu bem, chegou! Eu sou a Lulu, a fada madrinha do delulu labs. Confia na madrinha.'); const a = $('#teste'); a.src = URL.createObjectURL(b); a.hidden = false; a.play(); } catch (e) { aviso(e.message); } $('#testar').disabled = false; };
+$('#falas').addEventListener('click', (e) => { const b = e.target.closest('[data-gerar]'); if (b) gerar(b.closest('.fala').dataset.k).catch((er) => aviso(er.message)); });
+$('#falas').addEventListener('change', (e) => { const i = e.target.closest('[data-arq]'); if (i?.files[0]) usar(i.closest('.fala').dataset.k, i.files[0]); });
+$('#todas').onclick = async () => {
+  const ks = Object.keys(C.fada.falas); $('#todas').disabled = true;
+  for (let i = 0; i < ks.length; i++) { if (audios[ks[i]]) continue; $('#progresso').textContent = `gerando ${i + 1} de ${ks.length}…`; try { await gerar(ks[i]); } catch (e) { aviso(e.message); break; } }
+  $('#progresso').textContent = 'pronto! ouve, regera o que não gostar e publica.'; $('#todas').disabled = false;
+};
+$('#publicar').onclick = async () => {
+  const ks = Object.keys(audios); if (!ks.length) { aviso('gera ou sobe algum áudio primeiro'); return; }
+  $('#publicar').disabled = true;
+  try {
+    for (let i = 0; i < ks.length; i++) { $('#progresso').textContent = `enviando ${i + 1} de ${ks.length}…`; const ext = audios[ks[i]].type.includes('wav') ? 'wav' : 'mp3'; await subir(`media/voz/${ks[i]}.${ext}`, await b64(audios[ks[i]]), `Voz da Lulu: ${ks[i]}`); C.fada.audios[ks[i]] = `media/voz/${ks[i]}.${ext}`; }
+    const atual = await gh('content.json?ref=main'); const site = JSON.parse(decodeURIComponent(escape(atob(atual.content.replace(/\n/g, '')))));
+    site.fada.audios = { ...(site.fada.audios || {}), ...C.fada.audios };
+    await gh('content.json', 'PUT', { message: 'Liga os áudios da Lulu', content: btoa(unescape(encodeURIComponent(JSON.stringify(site, null, 2)))), branch: 'main', sha: atual.sha });
+    $('#progresso').innerHTML = '<span class="ok">publicado ✓</span> a Lulu fala com essa voz no site em ~1 minuto (com o som ligado).'; aviso('publicado ✦');
+  } catch (e) { $('#progresso').innerHTML = `<span class="erro">${esc(e.message)}</span>`; }
+  $('#publicar').disabled = false;
+};
+
+fetch('content.json', { cache: 'no-cache' }).then((r) => r.json()).then((c) => { C = c; C.fada.audios = C.fada.audios || {}; desenharFalas(); if (localStorage.getItem(K11)) carregarVozes(); });
+</script>
+</body>
+</html>
