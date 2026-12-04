@@ -371,7 +371,8 @@
         ],
         "selo": "o mais pedido",
         "msg": "Oi Harley! Quero o pacote evento completo. Data: / Local: / Tipo de evento:",
-        "botao": "quero saber o valor"
+        "botao": "quero saber o valor",
+        "ideal": "casamento, aniversário, 15 anos e festas"
       },
       {
         "nome": "social media mensal",
@@ -384,7 +385,8 @@
         ],
         "selo": "",
         "msg": "Oi Harley! Quero saber do pacote de social media mensal pra minha empresa:",
-        "botao": "quero saber o valor"
+        "botao": "quero saber o valor",
+        "ideal": "empresa que quer aparecer sem ter que pensar nisso"
       },
       {
         "nome": "marca do zero",
@@ -397,7 +399,8 @@
         ],
         "selo": "",
         "msg": "Oi Harley! Quero o pacote marca do zero pro meu negócio:",
-        "botao": "quero saber o valor"
+        "botao": "quero saber o valor",
+        "ideal": "quem tá abrindo ou renovando o negócio"
       },
       {
         "nome": "convite ou flyer",
@@ -410,9 +413,17 @@
         ],
         "selo": "",
         "msg": "Oi Harley! Quero um convite / flyer. É pra:",
-        "botao": "quero saber o valor"
+        "botao": "quero saber o valor",
+        "ideal": "aniversário, casamento, igreja e eventos"
       }
-    ]
+    ],
+    "confianca": [
+      "resposta rápida no whats",
+      "contrato certinho",
+      "ideia e roteiro inclusos",
+      "entregue pronto pra postar"
+    ],
+    "agenda": "[preencher: ex.: agenda de janeiro abrindo · poucas datas]"
   },
   "trabalhos": {
     "titulo": "coisas que eu já fiz",
@@ -633,7 +644,8 @@
       "foto, vídeo, design, roteiro e música no repertório",
       "mora no Espírito Santo"
     ],
-    "dica": "pode puxar meu crachá ✦"
+    "dica": "pode puxar ✦ dois cliques vira",
+    "verso": "the delulu labs · acesso total · filmmaker · foto · social media · design"
   },
   "depoimentos": {
     "titulo": "o que o povo fala",
@@ -784,55 +796,161 @@
     "email_rotulo": "ou copia meu e-mail"
   },
   "fada": {
-    "nome": "a fada madrinha",
-    "pergunta": "e aí, meu bem, o que você quer negociar agora?",
+    "nome": "Lulu",
+    "pergunta": "E aí, meu bem, o que você quer fazer agora?",
     "falas": {
-      "inicio": "oi, meu bem! eu sou a fada madrinha do delulu. rola a tela devagarinho que eu te mostro tudo.",
-      "keynote": "esse aqui é o Harley. bonito, né? é ele que faz a mágica.",
-      "servicos": "aqui ó! clica no que você precisa que abre tudinho.",
-      "eventos": "festa! arrasta os vídeos pro lado com o dedo.",
-      "fotos": "quanta foto, gente. passa o mouse que elas param pra você ver.",
-      "pacotes": "quer saber o valor? clica aqui que eu te ajudo a montar o orçamento.",
-      "trabalhos": "filtra aqui pelo que te interessa, amore.",
-      "como": "quatro passinhos e pronto. até eu entendi.",
-      "trofeus": "sala de troféus! clica num deles e vê o que acontece.",
-      "sobre": "puxa o crachá dele! pode puxar, ele não morde.",
-      "insta": "segue ele lá, vai. é de graça.",
-      "fora": "o Harley também estuda e trabalha. é muita coisa, né?",
-      "faq": "dúvida? tá tudo aqui. se não tiver, me chama.",
-      "contato": "é aqui, meu bem! um clique e você cai no whats dele."
+      "boas_vindas": "Ai, meu bem, chegou! Eu sou a Lulu, a fada madrinha do delulu labs. Vou te mostrar tudinho, confia na madrinha.",
+      "boas_vindas_2": "É só ir rolando a tela devagar. Onde tiver coisa boa, eu aponto com a varinha.",
+      "keynote": "Olha ele aí! Esse é o Harley. É ele que filma, fotografa e cria as marcas. Eu só dou o brilho.",
+      "servicos": "Ai menino, aqui é o coração do site. Clica no cartão do que você precisa.",
+      "servicos_2": "Dentro de cada um tem as fotos, o que vem no serviço e o botão pra pedir orçamento. Fácil assim.",
+      "sala_eventos": "Festa! Aqui é foto e vídeo do seu evento, do sim até a pista.",
+      "sala_social": "Social media! O Harley arruma teu perfil, planeja e posta. Você só aprova, amore.",
+      "sala_marca": "Logo e identidade. Marca de verdade, nada de modelo pronto da internet, tá?",
+      "sala_design": "Convite, flyer e motion. Aquele convite que chega no grupo da família e todo mundo comenta.",
+      "sala_fotografia": "Fotografia publicitária! Olha quanta foto passando. Clica em uma pra ver grandona.",
+      "eventos": "Aqui é festa, meu bem. Ele fica em média quatro horas e entrega as fotos, um vídeo emocional e um vídeo de momentos.",
+      "eventos_2": "Arrasta os vídeos pro lado com o dedo. Prepara o lencinho.",
+      "pacotes": "Pacotes! O valor ele passa no whats, rapidinho. Clica em quero saber o valor que eu te ajudo.",
+      "orcamento_abre": "Bibidi-bobidi-orçamento! Responde aqui rapidinho que eu monto a mensagem pra você.",
+      "orcamento_fim": "Prontinho! Agora é só mandar no whats. Ele responde rapidinho, viu?",
+      "trabalhos": "Coisas que ele já fez. Filtra aqui em cima pelo que te interessa.",
+      "trabalhos_2": "Clica em qualquer foto pra ver grande. Pode fuxicar, é pra isso mesmo.",
+      "como": "Como funciona: são quatro passinhos e pronto. Até eu entendi, e olha que eu sou fada.",
+      "trofeus": "Sala de troféus! Clica num deles... vai, clica!",
+      "trofeu_clicou": "Aaah, explodiu! É chique assim mesmo.",
+      "sobre": "Esse é o crachá dele. Pode puxar, pode balançar, ele não morde.",
+      "depoimentos": "Aqui é o que o povo fala dele. Eu não pago ninguém pra falar bem, juro.",
+      "insta": "Segue ele lá! No profissional saem os trabalhos. No pessoal, o caos.",
+      "insta_2": "E esse botão salva o contato dele no seu celular. Prático, né?",
+      "fora": "O Harley também estuda e trabalha. Eu cansei só de ler.",
+      "faq": "Ficou com dúvida? Tá tudo aqui. Clica na pergunta que abre.",
+      "contato": "É aqui, meu bem! Um clique e você cai no whats dele.",
+      "menu": "E aí, meu bem, o que você quer fazer agora?",
+      "parado": "Tá aí ainda? Se precisar de mim, é só clicar."
     },
     "alvos": {
       "servicos": ".cartao",
-      "eventos": "[data-reel=\"1\"]",
-      "fotos": ".parede",
+      "servicos_2": ".cartao.aberto .cartao__ver",
+      "eventos_2": "[data-reel=\"1\"]",
       "pacotes": ".pac .btn",
       "trabalhos": ".filtros button:nth-child(2)",
+      "trabalhos_2": ".peca",
       "trofeus": ".trof",
       "sobre": ".cracha",
-      "insta": ".ig .btn",
+      "depoimentos": ".tweet",
+      "insta": ".ig__perfil .btn",
+      "insta_2": "[data-vcard]",
       "faq": ".faq summary",
       "contato": ".fecho .btn"
     },
     "opcoes": [
       {
         "rotulo": "me ajuda a montar um orçamento",
-        "acao": "orcamento"
+        "acao": "orcamento",
+        "resposta": "orcamento_abre"
       },
       {
         "rotulo": "quero ver os trabalhos",
-        "acao": "ir:#trabalhos"
+        "acao": "ir:#trabalhos",
+        "resposta": "trabalhos"
       },
       {
         "rotulo": "quero ver os pacotes",
-        "acao": "ir:#pacotes"
+        "acao": "ir:#pacotes",
+        "resposta": "pacotes"
+      },
+      {
+        "rotulo": "quero ver os serviços",
+        "acao": "ir:#servicos",
+        "resposta": "servicos"
       },
       {
         "rotulo": "só quero falar com o Harley",
-        "acao": "whats"
+        "acao": "whats",
+        "resposta": "contato"
       }
     ],
-    "audios": {}
+    "audios": {
+      "boas_vindas": "",
+      "boas_vindas_2": "",
+      "keynote": "",
+      "servicos": "",
+      "servicos_2": "",
+      "sala_eventos": "",
+      "sala_social": "",
+      "sala_marca": "",
+      "sala_design": "",
+      "sala_fotografia": "",
+      "eventos": "",
+      "eventos_2": "",
+      "pacotes": "",
+      "orcamento_abre": "",
+      "orcamento_fim": "",
+      "trabalhos": "",
+      "trabalhos_2": "",
+      "como": "",
+      "trofeus": "",
+      "trofeu_clicou": "",
+      "sobre": "",
+      "depoimentos": "",
+      "insta": "",
+      "insta_2": "",
+      "fora": "",
+      "faq": "",
+      "contato": "",
+      "menu": "",
+      "parado": ""
+    },
+    "sequencias": {
+      "inicio": [
+        "boas_vindas",
+        "boas_vindas_2"
+      ],
+      "keynote": [
+        "keynote"
+      ],
+      "servicos": [
+        "servicos",
+        "servicos_2"
+      ],
+      "eventos": [
+        "eventos",
+        "eventos_2"
+      ],
+      "pacotes": [
+        "pacotes"
+      ],
+      "trabalhos": [
+        "trabalhos",
+        "trabalhos_2"
+      ],
+      "como": [
+        "como"
+      ],
+      "trofeus": [
+        "trofeus"
+      ],
+      "sobre": [
+        "sobre"
+      ],
+      "depoimentos": [
+        "depoimentos"
+      ],
+      "insta": [
+        "insta",
+        "insta_2"
+      ],
+      "fora": [
+        "fora"
+      ],
+      "faq": [
+        "faq"
+      ],
+      "contato": [
+        "contato"
+      ]
+    }
   },
   "rodape": {
     "lab": "pode arrastar e arremessar as fadas",
@@ -840,14 +958,14 @@
     "creditos": "sons: Freesound (CC0)"
   },
   "musica": {
-    "titulo": "[preencher: nome da música]",
-    "artista": "[preencher: artista]",
-    "link": "[preencher: link do Spotify ou Apple Music]",
-    "rotulo": "tocando no labs"
+    "titulo": "a playlist do Harley",
+    "artista": "o que tá tocando no labs",
+    "link": "[preencher: link da playlist no Spotify]",
+    "rotulo": "tocando agora"
   },
   "fotos": {
     "titulo": "fotografia publicitária",
-    "sub": "um tantão de foto. passa o mouse que elas param.",
+    "sub": "um tantão de foto. passa o mouse que elas param, clica pra ver grande.",
     "itens": [
       {
         "src": "media/foto-rembrandt.webp",
@@ -889,7 +1007,7 @@
   },
   "insta": {
     "titulo": "me segue lá",
-    "sub": "o profissional é onde sai os trabalhos. o pessoal é onde sai o caos.",
+    "sub": "o profissional é onde saem os trabalhos. o pessoal é onde sai o caos.",
     "perfis": [
       {
         "tipo": "profissional",
@@ -904,7 +1022,9 @@
           "",
           "",
           ""
-        ]
+        ],
+        "chamada": "aqui saem meus trabalhos, todo dia",
+        "feed": ""
       },
       {
         "tipo": "pessoal",
@@ -919,7 +1039,9 @@
           "",
           "",
           ""
-        ]
+        ],
+        "chamada": "aqui é o caos. segue se tiver coragem",
+        "feed": ""
       }
     ],
     "salvar": "salvar meu contato no celular"

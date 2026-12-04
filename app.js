@@ -190,6 +190,12 @@ function ocioso() {
 }
 
 /* ================= RENDER ================= */
+// parede de fotos que se mexe (usada dentro do serviço de fotografia)
+function parede() {
+  const FO = C.fotos; const metade = Math.ceil(FO.itens.length / 2); const filas = [FO.itens.slice(0, metade), FO.itens.slice(metade)];
+  const fotoP = (x, i) => `<figure class="parede__foto" ${x.src && !vazio(x.src) ? `data-luz-foto="${i}"` : ''}>${im(`fotos.itens.${i}.src`, x.legenda)}${t(`fotos.itens.${i}.legenda`, 'span', 'etq')}</figure>`;
+  return `<div class="parede">${filas.map((f, k) => { const base = k ? metade : 0; const um = f.map((x, j) => fotoP(x, base + j)).join(''); const copia = um.replace(/data-k="[^"]*"/g, '').replace(/data-img="[^"]*"/g, ''); return `<div class="parede__fila" style="--dur:${45 + k * 12}s">${um}${copia}${copia}</div>`; }).join('')}</div>`;
+}
 const cab = (n, a, b, tit, sub) => `<header class="cab" data-cab><span class="etq"><span>${n} — ${a}</span><span>${b}</span></span>${t(tit, 'h2')}${sub ? t(sub, 'p') : '<p></p>'}</header>`;
 function render() {
   document.title = C.meta.titulo;
@@ -204,7 +210,7 @@ function render() {
       <div class="kn kn--nome">${t('keynote.nome', 'span', 'kn__nome')}</div>
       <div class="kn__verbos">${K.verbos.map((v, i) => t(`keynote.verbos.${i}`, 'span', 'kn__verbo')).join('')}</div>
       <div class="kn kn--fim"><p class="kn__fim">${t('keynote.fecho_antes')} <mark>${t('keynote.fecho_marca')}</mark></p></div>
-      <div class="kn__grao" aria-hidden="true"></div><div class="kn__luz" aria-hidden="true"></div>
+      <div class="kn__raios" aria-hidden="true"></div><div class="kn__grao" aria-hidden="true"></div><div class="kn__luz" aria-hidden="true"></div>
       ${t('keynote.legenda', 'span', 'kn__legenda etq')}
     </div>`;
 
@@ -232,67 +238,66 @@ function render() {
     <div class="kit">${t('eventos.kit_titulo', 'h3')}<ol>${E.kit.map((k, i) => `<li style="--k:${i}">${t(`eventos.kit.${i}.item`, 'b')}${t(`eventos.kit.${i}.pra`)}</li>`).join('')}</ol></div>
     <div class="story__fim"><a class="btn" data-whats data-msg="${esc(msgEv)}" href="#contato"><i></i>quero foto e vídeo no meu evento</a></div>`;
 
-  // fotografia publicitária (parede que se mexe)
-  const FO = C.fotos; const metade = Math.ceil(FO.itens.length / 2); const filas = [FO.itens.slice(0, metade), FO.itens.slice(metade)];
-  const fotoP = (x, i) => `<figure class="parede__foto" ${x.src && !vazio(x.src) ? `data-luz-foto="${i}"` : ''}>${im(`fotos.itens.${i}.src`, x.legenda)}${t(`fotos.itens.${i}.legenda`, 'span', 'etq')}</figure>`;
-  $('.fotos').innerHTML = `<header class="cab" data-cab style="padding:0 var(--m)"><span class="etq"><span>03 — fotografia publicitária</span><span>no celular ou com câmera alugada</span></span>${t('fotos.titulo', 'h2')}${t('fotos.sub', 'p')}</header>
-    <div class="parede">${filas.map((f, k) => { const base = k ? metade : 0; const um = f.map((x, j) => fotoP(x, base + j)).join(''); return `<div class="parede__fila" style="--dur:${50 + k * 14}s">${um}${um.replace(/data-k="[^"]*"/g, '').replace(/data-img="[^"]*"/g, '')}${um.replace(/data-k="[^"]*"/g, '').replace(/data-img="[^"]*"/g, '')}</div>`; }).join('')}</div>
-    <div class="fotos__fim"><button type="button" class="btn" data-orcamento data-servico="fotografia publicitária"><i></i>quero um ensaio</button></div>`;
-
   // pacotes
   const P = C.pacotes; const bichos = ['fada-verde', 'sol-roxo', 'fada-rosa', 'sol-amarelo']; const cores = ['#00FF01', '#C8B8FF', '#FFE45C', '#FF9ED8'];
-  $('.pacotes').innerHTML = `${cab('04', 'pacotes', 'o valor sai no whats', 'pacotes.titulo', 'pacotes.sub')}
+  $('.pacotes').innerHTML = `${cab('03', 'pacotes', 'o valor sai no whats', 'pacotes.titulo', 'pacotes.sub')}
+    <div class="pac__agenda">${!vazio(P.agenda) ? `<span class="pac__ponto"></span>${t('pacotes.agenda')}` : t('pacotes.agenda')}</div>
     <div class="pacs">${P.itens.map((p, i) => `<article class="pac" data-surge style="--d:${i}">
       <div class="pac__foto">${p.foto && !vazio(p.foto) ? `<img src="${esc(p.foto)}" alt="" loading="lazy" data-img="pacotes.itens.${i}.foto">` : `<div class="pac__cor" style="background:${cores[i % 4]}" data-img="pacotes.itens.${i}.foto"><img src="media/logo/${bichos[i % 4]}.webp" alt=""></div>`}${p.selo && !vazio(p.selo) ? `<span class="pac__selo">${t(`pacotes.itens.${i}.selo`)}</span>` : ''}</div>
-      ${t(`pacotes.itens.${i}.nome`, 'h3')}${t(`pacotes.itens.${i}.meta`, 'p', 'pac__meta')}
+      ${t(`pacotes.itens.${i}.nome`, 'h3')}${t(`pacotes.itens.${i}.meta`, 'p', 'pac__meta')}${p.ideal ? `<p class="pac__ideal"><b>ideal pra</b> ${t(`pacotes.itens.${i}.ideal`)}</p>` : ''}
       <ul>${p.inclui.map((x, j) => `<li>${t(`pacotes.itens.${i}.inclui.${j}`)}</li>`).join('')}</ul>
-      <button type="button" class="btn" data-orcamento data-servico="${esc(['foto e vídeo de evento', 'social media', 'logo e identidade', 'convite, flyer ou motion'][i] || '')}"><i></i>${esc(p.botao || 'quero saber o valor')}</button></article>`).join('')}</div>`;
+      <button type="button" class="btn" data-orcamento data-servico="${esc(['foto e vídeo de evento', 'social media', 'logo e identidade', 'convite, flyer ou motion'][i] || '')}"><i></i>${esc(p.botao || 'quero saber o valor')}</button></article>`).join('')}</div>
+    <ul class="confianca">${(P.confianca || []).map((c, i) => `<li style="--k:${i}">${t(`pacotes.confianca.${i}`)}</li>`).join('')}</ul>`;
 
   // trabalhos (mosaico estilo pinterest)
   const T = C.trabalhos;
-  $('.trabalhos').innerHTML = `${cab('05', 'trabalhos', `${T.itens.length} peças`, 'trabalhos.titulo', 'trabalhos.sub')}
+  $('.trabalhos').innerHTML = `${cab('04', 'trabalhos', `${T.itens.length} peças`, 'trabalhos.titulo', 'trabalhos.sub')}
     <div class="filtros" role="group" aria-label="Filtrar trabalhos">${T.filtros.map((f, i) => `<button type="button" data-filtro="${f.id}" aria-pressed="${i === 0}">${esc(f.nome)}<sup>${f.id === 'tudo' ? T.itens.length : T.itens.filter((x) => x.tipo === f.id).length}</sup></button>`).join('')}</div>
     <div class="mosaico">${T.itens.map((x, i) => `<button type="button" class="peca" data-i="${i}" data-tipo="${x.tipo}" data-formato="${x.formato || ''}" aria-label="Ver ${esc(x.titulo)}">${im(`trabalhos.itens.${i}.src`, x.titulo)}<span class="peca__leg">${esc(x.titulo)}</span></button>`).join('')}</div>`;
 
   // como funciona
   const cs = ['var(--lilas)', 'var(--verde)', 'var(--rosa)', 'var(--amarelo)'];
-  $('.como').innerHTML = `${cab('06', 'processo', 'sem mistério', 'processo.titulo')}
+  $('.como').innerHTML = `${cab('05', 'processo', 'sem mistério', 'processo.titulo')}
     <div class="passos">${C.processo.passos.map((p, i) => `<article class="passo" style="--i:${i};--c:${cs[i % 4]}"><span class="passo__n">${String(i + 1).padStart(2, '0')}</span>${t(`processo.passos.${i}.titulo`, 'h3')}${t(`processo.passos.${i}.texto`, 'p')}</article>`).join('')}</div>`;
 
   // troféus
   const TR = C.trofeus;
-  $('.trofeus').innerHTML = `${cab('07', 'prêmios e destaques', 'clica pra explodir', 'trofeus.titulo', 'trofeus.sub')}
+  $('.trofeus').innerHTML = `${cab('06', 'prêmios e destaques', 'clica pra explodir', 'trofeus.titulo', 'trofeus.sub')}
     <div class="trofs">${TR.itens.map((x, i) => `<div class="trof" role="button" tabindex="0" aria-pressed="false" data-trof="${i}" style="--c:${esc(x.cor)}" data-surge>
-      <div class="trof__f">${x.foto && !vazio(x.foto) ? `<div class="trof__foto"><img src="${esc(x.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>` : ''}<span class="etq">${t(`trofeus.itens.${i}.ano`)}</span><img class="trof__taca" src="media/logo/${['sol-amarelo', 'estrela-03', 'sol-roxo', 'estrela-07', 'fada-verde'][i % 5]}.webp" alt=""><div>${t(`trofeus.itens.${i}.titulo`, 'b')}<br><span class="trof__abre">toca pra abrir ✦</span></div></div>
-      <div class="trof__v">${t(`trofeus.itens.${i}.onde`, 'span', 'etq')}<div>${t(`trofeus.itens.${i}.titulo`, 'b')}${t(`trofeus.itens.${i}.texto`, 'p')}</div>${x.foto && !vazio(x.foto) ? `<div class="trof__mini"><img src="${esc(x.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>` : ''}${x.link && !vazio(x.link) ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">ver matéria ↗</a>` : '<span></span>'}</div></div>`).join('')}</div>`;
+      <div class="trof__f">${x.foto && !vazio(x.foto) ? `<div class="trof__foto"><img src="${esc(x.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>` : ''}<span class="etq">${t(`trofeus.itens.${i}.ano`)}</span><img class="trof__taca" src="media/logo/${['sol-amarelo', 'estrela-03', 'sol-roxo', 'estrela-07', 'fada-verde'][i % 5]}.webp" alt=""><div>${t(`trofeus.itens.${i}.titulo`, 'b')}<br><span class="trof__abre">toca pra abrir a matéria ✦</span></div></div>
+      <div class="trof__v">${t(`trofeus.itens.${i}.onde`, 'span', 'etq')}<div>${t(`trofeus.itens.${i}.titulo`, 'b')}${t(`trofeus.itens.${i}.texto`, 'p')}</div>${x.link && !vazio(x.link) ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">ver matéria ↗</a>` : '<span></span>'}</div></div>`).join('')}</div>`;
 
   // sobre: conheça seu futuro ___ + crachá pendurado
   const SO = C.sobre;
   $('.sobre').innerHTML = `<div class="cracha-area" data-surge><svg class="cordao" aria-hidden="true"><path d="" fill="none" stroke="#0F0F10" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div class="cracha" role="img" aria-label="Crachá do Harley Luiz"><div class="cracha__furo"></div><div class="cracha__topo"><img src="media/logo/logo-completo.webp" alt=""><span class="etq">nº 001</span></div>
-        <div class="cracha__foto">${im('sobre.foto', 'Harley Luiz')}</div>${t('sobre.nome', 'b')}${t('sobre.cargo', 'span', 'cracha__cargo')}${t('sobre.acesso', 'span', 'cracha__acesso')}</div>
+      <div class="cracha" role="img" aria-label="Crachá do Harley Luiz"><div class="cracha__gira">
+        <div class="cracha__face"><div class="cracha__furo"></div><div class="cracha__topo"><img src="media/logo/logo-completo.webp" alt=""><span class="etq">nº 001</span></div>
+          <div class="cracha__foto">${im('sobre.foto', 'Harley Luiz')}</div>${t('sobre.nome', 'b')}${t('sobre.cargo', 'span', 'cracha__cargo')}${t('sobre.acesso', 'span', 'cracha__acesso')}<i class="cracha__brilho"></i></div>
+        <div class="cracha__face cracha__verso"><div class="cracha__furo"></div><img src="media/logo/logo-completo.webp" alt="" class="cracha__logo-v"><div class="cracha__codigo" aria-hidden="true">${Array.from({ length: 49 }, (_, k) => `<i style="opacity:${((k * 37) % 7) > 2 ? 1 : 0}"></i>`).join('')}</div>${t('sobre.verso', 'span', 'cracha__txt-v')}<i class="cracha__brilho"></i></div>
+      </div></div>
       ${t('sobre.dica', 'span', 'etq cracha__dica')}</div>
-    <div data-surge style="--d:2"><span class="etq" style="color:var(--cinza)">08 — sobre</span>
+    <div data-surge style="--d:2"><span class="etq" style="color:var(--cinza)">07 — sobre</span>
       <h2 class="futuro">${t('sobre.antes')} <span class="futuro__troca">${SO.papeis.map((p, i) => `<span class="${i === 0 ? 'on' : ''}">${esc(p)}</span>`).join('')}</span></h2>${t('sobre.texto', 'p')}
       <ul class="sobre__lista">${SO.linhas.map((l, i) => `<li>${t(`sobre.linhas.${i}`)}</li>`).join('')}</ul>
       <a class="btn" data-whats href="#contato" style="margin-top:26px"><i></i>falar com o Harley</a></div>`;
 
   // depoimentos
   const tw = C.depoimentos.itens.map((d, i) => `<article class="tweet"><div class="tweet__quem"><div class="tweet__foto">${d.foto && !vazio(d.foto) ? `<img src="${esc(d.foto)}" alt="" data-img="depoimentos.itens.${i}.foto">` : `<span data-img="depoimentos.itens.${i}.foto" style="display:block;width:100%;height:100%"></span>`}</div><div>${t(`depoimentos.itens.${i}.nome`, 'b')}${t(`depoimentos.itens.${i}.arroba`, 'small')}</div></div>${t(`depoimentos.itens.${i}.texto`, 'p')}</article>`).join('');
-  $('.depo').innerHTML = `${cab('09', 'depoimentos', 'passa o mouse pra parar', 'depoimentos.titulo', 'depoimentos.sub')}<div class="tweets">${tw}${tw.replace(/data-k="[^"]*"/g, '')}</div>`;
+  $('.depo').innerHTML = `${cab('08', 'depoimentos', 'passa o mouse pra parar', 'depoimentos.titulo', 'depoimentos.sub')}<div class="tweets">${tw}${tw.replace(/data-k="[^"]*"/g, '')}</div>`;
 
   // instagram
   const IG = C.insta;
-  $('.ig').innerHTML = `${cab('10', 'instagram', 'segue lá', 'insta.titulo', 'insta.sub')}
+  $('.ig').innerHTML = `${cab('09', 'instagram', 'segue lá', 'insta.titulo', 'insta.sub')}
     <div class="ig__perfis">${IG.perfis.map((g, i) => { const link = C.contato[g.link_chave]; return `<article class="ig__perfil" data-surge style="--d:${i}">
       <div class="ig__topo"><div class="ig__avatar"><img src="${i ? esc(C.sobre.foto) : 'media/logo/fada-rosa.webp'}" alt=""></div><div>${t(`insta.perfis.${i}.arroba`, 'b')}${t(`insta.perfis.${i}.bio`, 'small')}</div>${t(`insta.perfis.${i}.tipo`, 'span', 'ig__tipo')}</div>
-      <div class="ig__grade">${g.posts.map((src, j) => src && !vazio(src) ? `<img src="${esc(src)}" alt="" loading="lazy" data-img="insta.perfis.${i}.posts.${j}">` : `<div class="ph" data-img="insta.perfis.${i}.posts.${j}"><span>post</span></div>`).join('')}</div>
+      ${t(`insta.perfis.${i}.chamada`, 'p', 'ig__chamada')}
+      <div class="ig__grade" data-feed="${esc(g.feed || '')}" data-perfil="${i}">${g.posts.map((src, j) => src && !vazio(src) ? `<img src="${esc(src)}" alt="" loading="lazy" data-img="insta.perfis.${i}.posts.${j}">` : `<div class="ph" data-img="insta.perfis.${i}.posts.${j}"><span>post</span></div>`).join('')}</div>
       <a class="btn ${i ? 'btn--linha' : ''}" ${link && !vazio(link) ? `href="${esc(link)}" target="_blank" rel="noopener"` : 'href="#insta" data-sem-link'}><i></i>seguir ${esc(g.tipo)}</a></article>`; }).join('')}</div>
     <div class="ig__salvar"><button type="button" class="btn btn--linha" data-vcard><span>${esc(IG.salvar)}</span> ✦</button></div>`;
 
   // fora das câmeras
   const F = C.faculdade, O = C.fora;
-  $('.fora').innerHTML = `${cab('11', 'fora das câmeras', 'campanhas · trabalho · fucape', 'fora.titulo', 'fora.texto')}
+  $('.fora').innerHTML = `${cab('10', 'fora das câmeras', 'campanhas · trabalho · fucape', 'fora.titulo', 'fora.texto')}
     <div class="abas" role="tablist">${O.abas.map((a, i) => `<button type="button" role="tab" data-aba="${a.id}" aria-selected="${i === 0}">${esc(a.nome)}</button>`).join('')}</div>
     <div class="painel" data-painel="campanhas">${t('faculdade.texto', 'p', 'painel__txt')}
       <div class="indice" style="padding:0;margin-top:24px">${F.cases.map((c, i) => `<div class="caso" data-caso="${i}">
@@ -308,15 +313,29 @@ function render() {
     <div class="painel" data-painel="extras" hidden><div class="extras">${O.extras.itens.map((x, i) => `<article class="extra">${t(`fora.extras.itens.${i}.titulo`, 'b')}${t(`fora.extras.itens.${i}.texto`, 'p')}${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">ver ↗</a>` : ''}</article>`).join('')}</div></div>`;
   if (!$('.previa')) document.body.insertAdjacentHTML('beforeend', '<div class="previa" aria-hidden="true"><img alt=""></div>');
 
-  $('.faq').innerHTML = `<div><span class="etq" style="color:var(--cinza)">12 — dúvidas</span>${t('faq_titulo', 'h2')}</div><div>${C.faq.map((f, i) => `<details><summary>${t(`faq.${i}.p`)}</summary>${t(`faq.${i}.r`, 'p')}</details>`).join('')}</div>`;
+  $('.faq').innerHTML = `<div><span class="etq" style="color:var(--cinza)">11 — dúvidas</span>${t('faq_titulo', 'h2')}</div><div>${C.faq.map((f, i) => `<details><summary>${t(`faq.${i}.p`)}</summary>${t(`faq.${i}.r`, 'p')}</details>`).join('')}</div>`;
 
   $('.fecho').innerHTML = `<h2 data-k="fecho.titulo">${esc(C.fecho.titulo)}</h2>${t('fecho.texto', 'p')}
     <a class="btn" data-whats href="#contato"><i></i>${t('fecho.cta')}</a>
     <div class="fecho__mais"><button type="button" data-copiar>${t('fecho.email_rotulo')}</button>${['instagram', 'tiktok', 'linkedin'].filter((k) => !vazio(C.contato[k])).map((k) => `<a href="${esc(C.contato[k])}" target="_blank" rel="noopener">${k} ↗</a>`).join('')}</div>`;
   $$('[data-k]', $('.rodape')).forEach((el) => { el.textContent = pegar(el.dataset.k); });
 
+  feeds();
   if (!editor.ativo) partirTitulos();
   ligarWhats(); surgir(); reels.ligar(); cracha.ligar(); ilha.musica(); editor.marcar();
+}
+// feed do instagram automático (Behold.so ou qualquer JSON com posts)
+const feedCache = {};
+async function feeds() {
+  for (const g of $$('.ig__grade[data-feed]')) {
+    const url = g.dataset.feed; if (!url || vazio(url)) continue;
+    try {
+      const d = feedCache[url] || (feedCache[url] = await fetch(url).then((r) => r.json()));
+      const posts = (Array.isArray(d) ? d : d.posts || d.data || []).slice(0, 6);
+      if (!posts.length) continue;
+      g.innerHTML = posts.map((x) => { const img = x.sizes?.medium?.mediaUrl || x.thumbnailUrl || x.thumbnail_url || x.mediaUrl || x.media_url; const link = x.permalink || '#'; return `<a href="${esc(link)}" target="_blank" rel="noopener" class="ig__post"><img src="${esc(img)}" alt="" loading="lazy"></a>`; }).join('');
+    } catch {}
+  }
 }
 // títulos entram palavra por palavra (fora do modo edição)
 function partirTitulos() {
@@ -366,18 +385,18 @@ function abrirSala(id, ev, historico = true) {
       ${t(`servicos.${i}.frase`, 'p', 'sala__frase')}
       <h3 data-entra>pra quem é</h3><ul class="chips" data-entra>${s.para.map((p, j) => `<li>${t(`servicos.${i}.para.${j}`)}</li>`).join('')}</ul>
       <h3 data-entra>o que você recebe</h3><ol class="lista" data-entra>${s.recebe.map((p, j) => `<li>${t(`servicos.${i}.recebe.${j}`)}</li>`).join('')}</ol>
-      <a class="btn" data-whats data-msg="${esc(s.msg)}" href="#contato" data-entra><i></i>pedir orçamento de ${esc(s.nome)}</a>
-    </div><div class="sala__galeria">${s.galeria.map((g, j) => `<figure data-entra style="transition-delay:${120 + j * 70}ms">${g.src && !vazio(g.src) ? `<button type="button" data-luz-sala="${j}"><img src="${esc(g.src)}" alt="${esc(g.legenda)}" loading="lazy" data-img="servicos.${i}.galeria.${j}.src"></button>` : `<button type="button" tabindex="-1">${im(`servicos.${i}.galeria.${j}.src`, g.legenda)}</button>`}<figcaption>${t(`servicos.${i}.galeria.${j}.legenda`)}</figcaption></figure>`).join('')}</div></div>`;
+      <div class="sala__btns" data-entra><button type="button" class="btn" data-orcamento data-servico="${esc(s.nome)}"><i></i>quero saber o valor</button><a class="btn btn--linha" data-whats data-msg="${esc(s.msg)}" href="#contato">falar no whats</a></div>
+    </div>${s.id === 'fotografia' ? `<div class="sala__parede" data-entra>${parede()}</div>` : ''}<div class="sala__galeria"${s.id === 'fotografia' ? ' hidden' : ''}>${s.galeria.map((g, j) => `<figure data-entra style="transition-delay:${120 + j * 70}ms">${g.src && !vazio(g.src) ? `<button type="button" data-luz-sala="${j}"><img src="${esc(g.src)}" alt="${esc(g.legenda)}" loading="lazy" data-img="servicos.${i}.galeria.${j}.src"></button>` : `<button type="button" tabindex="-1">${im(`servicos.${i}.galeria.${j}.src`, g.legenda)}</button>`}<figcaption>${t(`servicos.${i}.galeria.${j}.legenda`)}</figcaption></figure>`).join('')}</div></div>`;
   sala.hidden = false; sala.classList.remove('fechando'); sala.scrollTop = 0;
   requestAnimationFrame(() => requestAnimationFrame(() => sala.classList.add('abrindo')));
   lenis?.stop(); document.documentElement.style.overflow = 'hidden';
-  salaAberta = id; ligarWhats(); editor.marcar(); som.tocar('abre', { vol: .55 }); som.tocar('magia', { vol: .3 }); guia.esconder();
+  salaAberta = id; ligarWhats(); editor.marcar(); som.tocar('abre', { vol: .55 }); som.tocar('magia', { vol: .3 }); guia.esconder(); setTimeout(() => guia.chave('sala_' + id, { alvo: id === 'fotografia' ? '.sala__parede' : '.sala__btns .btn' }), 900);
   $('[data-fechar]', sala).focus({ preventScroll: true });
   if (historico) history.pushState({ sala: id }, '', '#' + id);
 }
 function fecharSala(historico = true) {
   if (!salaAberta) return; const sala = $('#sala');
-  sala.classList.add('fechando'); sala.classList.remove('abrindo'); salaAberta = null; som.tocar('vento', { vol: .45 });
+  sala.classList.add('fechando'); sala.classList.remove('abrindo'); setTimeout(() => sala.classList.remove('sala--materia'), 520); salaAberta = null; som.tocar('vento', { vol: .45 });
   setTimeout(() => { sala.hidden = true; sala.classList.remove('fechando'); }, 520);
   lenis?.start(); document.documentElement.style.overflow = '';
   foco?.focus?.({ preventScroll: true });
@@ -599,6 +618,7 @@ const keynote = (() => {
     if (fimIn > .6 && !avisos.fim) { avisos.fim = 1; som.tocar('brilho', { vol: .5 }); }
     // 6. luz vazando e legenda
     q('.kn__luz').style.transform = `translateX(${(-60 + p * 160).toFixed(1)}%) rotate(18deg)`; q('.kn__luz').style.opacity = (seg(p, .15, .3) * (1 - seg(p, .85, 1)) * .7).toFixed(3);
+    q('.kn__raios').style.opacity = (seg(p, .14, .3) * (1 - seg(p, .7, .85)) * .9).toFixed(3); q('.kn__raios').style.rotate = `${(p * 40 - 10).toFixed(1)}deg`;
     const lg = q('.kn__legenda'); if (lg) lg.style.opacity = suave(seg(p, .3, .4)) * (1 - suave(seg(p, .74, .8)));
   }
   return { atualizar };
@@ -611,7 +631,18 @@ function explodir(el) {
   som.tocar('boom', { vol: .55, gap: 0 }); som.tocar('confete', { vol: .7, gap: 0 }); setTimeout(() => som.tocar('parabens', { vol: .4 }), 120);
   if (!RM) document.body.animate([{ translate: '0 0' }, { translate: '-4px 3px' }, { translate: '4px -2px' }, { translate: '-2px 1px' }, { translate: '0 0' }], { duration: 380 });
 }
-document.addEventListener('click', (e) => { const tr = e.target.closest('.trof'); if (!tr || e.target.closest('a') || (editor.ativo && e.target.closest('[data-k]'))) return; const v = !tr.classList.contains('virado'); tr.classList.toggle('virado', v); tr.setAttribute('aria-pressed', v); if (v) explodir(tr); else som.tocar('vento', { vol: .4 }); });
+document.addEventListener('click', (e) => { const tr = e.target.closest('.trof'); if (!tr || e.target.closest('a') || (editor.ativo && e.target.closest('[data-k]'))) return; const v = !tr.classList.contains('virado'); tr.classList.toggle('virado', v); tr.setAttribute('aria-pressed', v); if (v) { explodir(tr); guia.chave('trofeu_clicou'); setTimeout(() => abrirMateria(+tr.dataset.trof, e), 750); } else som.tocar('vento', { vol: .4 }); });
+function abrirMateria(i, ev) {
+  const x = C.trofeus.itens[i]; const sala = $('#sala'); foco = document.activeElement;
+  sala.style.setProperty('--x', (ev?.clientX ?? innerWidth / 2) + 'px'); sala.style.setProperty('--y', (ev?.clientY ?? innerHeight / 2) + 'px');
+  $('.sala__dentro', sala).innerHTML = `<div class="sala__topo"><span class="etq">${esc(x.ano)} — ${esc(x.onde)}</span><button type="button" class="sala__fechar" data-fechar>fechar ✕</button></div>
+    <article class="materia" style="--c:${esc(x.cor)}"><div class="materia__foto" data-entra>${x.foto && !vazio(x.foto) ? `<img src="${esc(x.foto)}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',innerHTML:'<span>[foto da matéria]</span>'}))">` : '<div class="ph"><span>[foto da matéria]</span></div>'}</div>
+      <div class="materia__txt" data-entra><span class="materia__selo">✦ ${esc(x.onde)}</span><h2 id="sala-t">${t(`trofeus.itens.${i}.titulo`)}</h2>${t(`trofeus.itens.${i}.texto`, 'p')}${x.link && !vazio(x.link) ? `<a class="btn" href="${esc(x.link)}" target="_blank" rel="noopener"><i></i>ler a matéria completa ↗</a>` : ''}</div></article>`;
+  sala.hidden = false; sala.classList.remove('fechando'); sala.classList.add('sala--materia'); sala.scrollTop = 0;
+  requestAnimationFrame(() => requestAnimationFrame(() => sala.classList.add('abrindo')));
+  lenis?.stop(); document.documentElement.style.overflow = 'hidden'; salaAberta = 'materia'; som.tocar('abre', { vol: .5 });
+  history.pushState({ sala: 'materia' }, '', '#trofeus'); editor.marcar();
+}
 document.addEventListener('keydown', (e) => { const tr = e.target.closest?.('.trof'); if (tr && (e.key === 'Enter' || e.key === ' ') && !e.target.isContentEditable) { e.preventDefault(); tr.click(); } });
 
 /* ================= FADA MADRINHA: voa pela tela, aponta com a varinha e guia ================= */
@@ -655,14 +686,14 @@ const guia = (() => {
     const prox = () => { if (alvoEl || menuAberto) { passeando = false; return; } if (i < pts.length) { voar(...pts[i++]); setTimeout(prox, 1400); } else { voar(casa().x, casa().y); passeando = false; } }; prox(); som.tocar('voo', { vol: .2 }); }
   function apontar(el, ms = 6500) { if (!el) return; alvoEl = el; ate = performance.now() + ms; raiz.classList.add('apontando'); holo.classList.add('on'); }
   function soltar() { alvoEl = null; raiz.classList.remove('apontando'); holo.classList.remove('on'); const c = casa(); voar(c.x, c.y); }
-  function mostrar(txt, { fica = false, chave = null } = {}) {
+  function mostrar(txt, { fica = false, chave: k = null } = {}) {
     if (!document.body.classList.contains('guia')) return;
     ultimaFala = performance.now();
     balao.hidden = false; clearTimeout(timer); clearInterval(digitando);
     som.tocar('fala', { vol: .45 }); som.tocar('fada', { vol: .25 });
-    falarAlto(txt, chave);
+    falarAlto(txt, k);
     if (RM) fala.textContent = txt; else { let i = 0; fala.innerHTML = '<span class="cursor"></span>'; digitando = setInterval(() => { i += 2; fala.innerHTML = esc(txt.slice(0, i)) + (i < txt.length ? '<span class="cursor"></span>' : ''); if (i >= txt.length) clearInterval(digitando); }, 26); }
-    if (!fica) timer = setTimeout(esconder, Math.max(6500, txt.length * 85));
+    if (!fica) timer = setTimeout(esconder, duracao(txt) + 1800);
   }
   function falarAlto(txt, chave) {
     audio?.pause(); voz.calar(); if (!som.ligado) return;
@@ -671,15 +702,28 @@ const guia = (() => {
     else voz.falar(txt);
   }
   function esconder() { if (menuAberto) return; balao.hidden = true; }
-  function falar(secao) {
-    if (ditas.has(secao) || menuAberto) return; const txt = C.fada?.falas?.[secao]; if (!txt || vazio(txt)) return; ditas.add(secao);
-    const sel = C.fada.alvos?.[secao]; const sec = $(`[data-fala="${secao}"]`); const el = sel ? $(sel, sec || document) : null;
-    if (el) apontar(el); mostrar(txt, { chave: secao });
+  let fila = [], filaT = null;
+  function duracao(txt) { return Math.max(4200, txt.length * 68); }
+  function chave(k, { alvo, escopo } = {}) {
+    const txt = C.fada?.falas?.[k]; if (!txt || vazio(txt)) return 0;
+    const sel = alvo || C.fada.alvos?.[k]; const el = sel ? $(sel, escopo || document) : null;
+    if (el) apontar(el, duracao(txt) + 800); else soltar();
+    mostrar(txt, { chave: k }); return duracao(txt);
   }
+  function tocarFila() { clearTimeout(filaT); const k = fila.shift(); if (!k) return; const d = chave(k.k, { escopo: k.escopo }); if (fila.length) filaT = setTimeout(tocarFila, d + 400); }
+  function falar(secao) {
+    if (ditas.has(secao) || menuAberto) return; ditas.add(secao);
+    const seq = C.fada?.sequencias?.[secao] || [secao]; const escopo = $(`[data-fala="${secao}"]`);
+    fila = seq.map((k) => ({ k, escopo })); tocarFila();
+  }
+  // "tá aí ainda?" depois de um tempo sem mexer
+  let quieto = performance.now(), avisouParado = 0;
+  ['pointermove', 'scroll', 'keydown', 'touchstart'].forEach((ev) => addEventListener(ev, () => (quieto = performance.now()), { passive: true }));
+  setInterval(() => { const agora = performance.now(); if (document.body.classList.contains('guia') && !menuAberto && balao.hidden && agora - quieto > 45000 && agora - avisouParado > 120000) { avisouParado = agora; const c = casa(); voar(c.x + 30, c.y - 40); chave('parado'); } }, 5000);
   function menu() {
     menuAberto = true; ops.hidden = false; soltar();
     ops.innerHTML = C.fada.opcoes.map((o, i) => `<button type="button" data-op="${i}">${esc(o.rotulo)}</button>`).join('');
-    const c = casa(); voar(c.x + 10, c.y - 30); mostrar(C.fada.pergunta, { fica: true, chave: 'pergunta' });
+    const c = casa(); voar(c.x + 10, c.y - 30); clearTimeout(filaT); fila = []; mostrar(C.fada.falas.menu || C.fada.pergunta, { fica: true, chave: 'menu' });
   }
   function fechar() { menuAberto = false; ops.hidden = true; balao.hidden = true; voz.calar(); audio?.pause(); }
   corpo.addEventListener('click', (e) => { const r = corpo.getBoundingClientRect(); faiscas.soltar(r.left + r.width / 2, r.top + r.height / 3, 20, 1.3); som.tocar('fada', { vol: .5 }); corpo.animate([{ scale: '1' }, { scale: '1.2' }, { scale: '1' }], { duration: 500, easing: 'cubic-bezier(.34,1.56,.64,1)' }); menuAberto ? fechar() : menu(); });
@@ -688,6 +732,7 @@ const guia = (() => {
   ops.addEventListener('click', (e) => {
     const b = e.target.closest('[data-op]'); if (!b) return; const o = C.fada.opcoes[+b.dataset.op]; const [tipo, alvo] = o.acao.split(':');
     fechar(); som.tocar('magia', { vol: .5 });
+    if (o.resposta && tipo !== 'orcamento') setTimeout(() => chave(o.resposta), 900);
     if (tipo === 'orcamento') orcamento.abrir();
     if (tipo === 'whats') { const url = whats(); if (url) open(url, '_blank', 'noopener'); else { aviso('o número do whats ainda não foi preenchido'); ir('#contato'); } }
     if (tipo === 'ir') ir(alvo);
@@ -695,7 +740,7 @@ const guia = (() => {
   addEventListener('resize', () => { if (!alvoEl) { const c = casa(); voar(c.x, c.y); } });
   const obsF = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) falar(e.target.dataset.fala); }), { threshold: .3 });
   requestAnimationFrame(laco);
-  return { falar, ligar: () => $$('[data-fala]').forEach((s) => obsF.observe(s)), esconder: () => { fechar(); soltar(); }, dizer: (txt) => mostrar(txt), apontar };
+  return { falar, chave, ligar: () => $$('[data-fala]').forEach((s) => obsF.observe(s)), esconder: () => { clearTimeout(filaT); fila = []; fechar(); soltar(); }, dizer: (txt) => mostrar(txt), apontar };
 })();
 function ir(alvo) { const el = $(alvo); if (!el) return; lenis ? lenis.scrollTo(el, { offset: -80 }) : el.scrollIntoView({ behavior: 'smooth' }); }
 
@@ -703,7 +748,7 @@ function ir(alvo) { const el = $(alvo); if (!el) return; lenis ? lenis.scrollTo(
 const orcamento = (() => {
   const caixa = $('.orc__caixa'), dlg = $('#orc'); let passo = 0, resp = {};
   const perguntas = () => C.orcamento.perguntas.filter((q) => !(q.id === 'horas' && resp.servico && !/evento/.test(resp.servico)) && !(q.id === 'evento' && resp.servico && /social|logo|fotografia/.test(resp.servico)));
-  function abrir(pre = {}) { resp = { ...pre }; passo = pre.servico ? 1 : 0; dlg.hidden = false; lenis?.stop(); desenhar(); som.tocar('abre', { vol: .5 }); guia.esconder(); }
+  function abrir(pre = {}) { resp = { ...pre }; passo = pre.servico ? 1 : 0; dlg.hidden = false; lenis?.stop(); desenhar(); som.tocar('abre', { vol: .5 }); guia.esconder(); setTimeout(() => guia.chave('orcamento_abre', { alvo: '.orc__caixa h3' }), 500); }
   function fechar() { dlg.hidden = true; if (!salaAberta) lenis?.start(); }
   function mensagem() {
     const L = [`Oi Harley! ✨ Vim pelo site do the delulu labs e queria um orçamento.`, ``, `*Pedido de orçamento*`];
@@ -713,6 +758,7 @@ const orcamento = (() => {
   }
   function desenhar() {
     const qs = perguntas(); const fim = passo >= qs.length; const q = qs[passo];
+    if (fim) setTimeout(() => guia.chave('orcamento_fim', { alvo: '[data-orc="enviar"]' }), 400);
     const pct = Math.round((passo / qs.length) * 100);
     caixa.innerHTML = `<button type="button" class="orc__x" data-orc="fechar" aria-label="Fechar">✕</button>
       <span class="etq" style="color:var(--cinza)">${fim ? 'tudo certo' : `pergunta ${passo + 1} de ${qs.length}`}</span>
@@ -776,9 +822,10 @@ const ilha = (() => {
 
 /* ================= CRACHÁ PENDURADO (corda com física) ================= */
 const cracha = (() => {
-  let area, card, svg, path, pts = [], N = 9, L = 22, vivo = false, arr = null, ang = 0, va = 0, solto = false;
+  let area, card, gira, svg, path, pts = [], N = 9, L = 22, vivo = false, arr = null, ang = 0, va = 0, solto = false, ry = 0, vry = 0, alvoY = 0, rx = 0;
   function ligar() {
-    area = $('.cracha-area'); if (!area) return; card = $('.cracha', area); svg = $('.cordao', area); path = $('path', svg);
+    area = $('.cracha-area'); if (!area) return; card = $('.cracha', area); gira = $('.cracha__gira', card); svg = $('.cordao', area); path = $('path', svg);
+    card.addEventListener('dblclick', () => { alvoY = alvoY ? 0 : 180; som.tocar('vento', { vol: .4 }); });
     const ax = area.clientWidth / 2; pts = Array.from({ length: N }, (_, i) => ({ x: ax, y: -320 + i * L, ox: ax, oy: -320 + i * L }));
     solto = false;
     if (!area.dataset.ok) {
@@ -799,6 +846,9 @@ const cracha = (() => {
     const u = pts[N - 1], pu = pts[N - 2]; const alvo = Math.atan2(u.x - pu.x, u.y - pu.y) * -180 / Math.PI;
     va += (alvo - ang) * .12; va *= .8; ang += va;
     card.style.transform = `translate(${(u.x - card.offsetWidth / 2).toFixed(1)}px, ${u.y.toFixed(1)}px) rotate(${ang.toFixed(2)}deg)`;
+    const vx = u.x - u.ox; vry += vx * .9 + (alvoY - ry) * .025; vry *= .9; ry += vry; rx += ((u.y - u.oy) * -1.6 - rx) * .15;
+    gira.style.transform = `rotateY(${ry.toFixed(2)}deg) rotateX(${clamp(rx, -25, 25).toFixed(2)}deg)`;
+    const luz = ((ry % 360) + 360) % 360; card.style.setProperty('--brilho', `${(50 + Math.sin(luz * Math.PI / 180) * 60).toFixed(1)}%`);
     path.setAttribute('d', 'M' + pts.map((q) => `${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(' L'));
     requestAnimationFrame(laco);
   }
@@ -836,8 +886,20 @@ if (!TOQUE && !RM) {
   (function seg() { cx += (x - cx) * .22; cy += (y - cy) * .22; c.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(seg); })();
 }
 
+/* ---------- estudo de luz: lanterna nas seções escuras + brilho nos cartões ---------- */
+if (!TOQUE && !RM) {
+  const BRILHA = '.pac__foto, .trof__f, .ig__perfil, .tweet, .parede__foto';
+  document.addEventListener('pointermove', (e) => {
+    const s = e.target.closest?.('.escuro, .keynote__palco'); if (s) { const r = s.getBoundingClientRect(); s.style.setProperty('--lx', (e.clientX - r.left).toFixed(0) + 'px'); s.style.setProperty('--ly', (e.clientY - r.top).toFixed(0) + 'px'); }
+    const c = e.target.closest?.(BRILHA); if (!c) return; const r = c.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.style.setProperty('--gx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+    if (c.matches('.pac__foto, .ig__perfil, .tweet')) c.style.setProperty('--tilt', `perspective(900px) rotateX(${((.5 - y) * 8).toFixed(2)}deg) rotateY(${((x - .5) * 10).toFixed(2)}deg)`);
+  });
+  document.addEventListener('pointerout', (e) => { const c = e.target.closest?.('.pac__foto, .ig__perfil, .tweet'); if (c && !c.contains(e.relatedTarget)) c.style.removeProperty('--tilt'); });
+}
+
 /* ---------- "conheça seu futuro ___" ---------- */
-setInterval(() => { if (editor.ativo || RM) return; const box = $('.futuro__troca'); if (!box) return; const ss = $$('span', box); const i = ss.findIndex((x) => x.classList.contains('on')); ss.forEach((x) => x.classList.remove('sai')); ss[i]?.classList.replace('on', 'sai'); ss[(i + 1) % ss.length]?.classList.add('on'); const r = box.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) som.tocar('tique', { vol: .25, rate: 1.3 }); }, 2200);
+setInterval(() => { if (editor.ativo || RM) return; const box = $('.futuro__troca'); if (!box) return; const ss = $$('span', box); const i = ss.findIndex((x) => x.classList.contains('on')); ss.forEach((x) => x.classList.remove('sai')); ss[i]?.classList.replace('on', 'sai'); ss[(i + 1) % ss.length]?.classList.add('on'); }, 2200);
 
 /* ================= INÍCIO ================= */
 async function iniciar() {

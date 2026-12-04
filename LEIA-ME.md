@@ -1,4 +1,4 @@
-# the delulu labs — site (v5)
+# the delulu labs — site (v6)
 
 Site estático (HTML, CSS e JS puro), publicado pelo GitHub Pages: https://luhar2205.github.io/deluluuu/
 
@@ -13,7 +13,8 @@ Site estático (HTML, CSS e JS puro), publicado pelo GitHub Pages: https://luhar
 Em **Listas e dados → Música**, cola o link da música do Spotify (`open.spotify.com/track/…`) ou do Apple Music. Ela aparece no menu de vidro (botão ☰ lá em cima).
 
 ## Fada madrinha
-- Falas e pra onde ela aponta: **Listas e dados → Fadinha guia** (`falas` e `alvos`).
+- Ela se chama Lulu. Falas, ordem (`sequencias`) e pra onde ela aponta (`alvos`): **Listas e dados → Fadinha guia**.
+- Feed do Instagram automático: conecta o perfil num serviço de feed (ex.: Behold.so), copia a URL do feed JSON e cola em **Instagram → perfis → feed**.
 - Voz: lista das falas em `media/voz/FALAS.md`. Gera no VoiceStudio/ElevenLabs, sobe os mp3 e preenche `audios`. Sem áudio, ela usa a voz do aparelho.
 - Atenção: os pesos padrão do VoiceStudio (OmniVoice) são de uso não comercial (CC-BY-NC). Pra usar no site de trabalho, escolhe no Model Manager um modelo com licença comercial, ou usa ElevenLabs.
 

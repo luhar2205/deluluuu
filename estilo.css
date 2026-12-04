@@ -716,3 +716,61 @@ body.guia .madrinha { opacity: 1; }
 @media (max-width: 560px) { .ilha__pe { flex-direction: column; } }
 .cracha__dica { top: 6px; bottom: auto; left: auto; right: 0; translate: none; }
 .madrinha__balao, .madrinha.balao-esq .madrinha__balao { right: auto; }
+
+/* ======================= v6 ======================= */
+.madrinha { z-index: 72; } .holofote { z-index: 71; } .luz { z-index: 80; } .orc { z-index: 66; }
+/* luz: lanterna nas seções escuras */
+.escuro { position: relative; isolation: isolate; }
+.escuro::after, .keynote__palco::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 4; background: radial-gradient(520px circle at var(--lx, -999px) var(--ly, -999px), rgba(255,255,255,.08), rgba(200,184,255,.03) 35%, transparent 65%); mix-blend-mode: screen; }
+/* brilho que segue o dedo/mouse nos cartões */
+.pac__foto, .trof__f, .ig__perfil, .tweet, .parede__foto { position: relative; }
+.pac__foto::after, .trof__f::after, .ig__perfil::after, .tweet::after, .parede__foto::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.42), rgba(255,255,255,0) 42%); mix-blend-mode: overlay; opacity: 0; transition: opacity .35s; }
+.pac__foto:hover::after, .trof:hover .trof__f::after, .ig__perfil:hover::after, .tweet:hover::after, .parede__foto:hover::after { opacity: 1; }
+.pac__foto, .ig__perfil, .tweet { transform: var(--tilt, none); transition: transform .25s var(--ease); }
+/* raios de luz na apresentação */
+.kn__raios { position: absolute; left: -30%; top: -60%; width: 160%; height: 160%; z-index: 1; pointer-events: none; opacity: 0; background: repeating-conic-gradient(from 200deg at 15% 10%, rgba(255,240,200,.0) 0deg 6deg, rgba(255,235,190,.16) 8deg 10deg, rgba(255,240,200,0) 13deg 18deg); filter: blur(14px); mix-blend-mode: screen; transform-origin: 15% 10%; }
+/* neon do logo */
+.palco .pc[data-id="delulu"] img { animation: neon 3.4s ease-in-out infinite; }
+@keyframes neon { 50% { filter: drop-shadow(0 0 14px rgba(0,255,1,.45)) drop-shadow(0 0 2px rgba(0,255,1,.6)); } }
+
+/* serviço de fotografia: parede dentro do painel */
+.sala__parede { overflow: hidden; border-radius: 24px; background: #0F0F10; padding: 10px 0; }
+.sala__parede .parede { transform: rotate(-3deg) scale(1.1); padding: 30px 0; }
+.sala__parede .parede__foto { width: clamp(170px, 18vw, 260px); }
+.sala__btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 32px; } .sala__btns .btn { margin: 0; }
+
+/* pacotes: agenda + confiança */
+.pac__agenda { padding: 0 var(--m); margin: -18px 0 26px; display: flex; align-items: center; gap: 10px; font: 600 15px var(--txt); }
+.pac__ponto { width: 10px; height: 10px; border-radius: 50%; background: #ff4d4d; box-shadow: 0 0 0 0 rgba(255,77,77,.6); animation: pulso 1.6s infinite; }
+.pac__ideal { font-size: 14px; color: var(--cinza); } .pac__ideal b { color: var(--tinta); font-weight: 700; }
+.confianca { list-style: none; margin: 34px var(--m) 0; padding: 18px 0 0; border-top: 1px solid var(--linha); display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.confianca li { display: flex; align-items: center; gap: 10px; font: 600 16px var(--txt); animation: pecaEntra .8s var(--ease) both; animation-delay: calc(var(--k) * 90ms); }
+.confianca li::before { content: '✓'; width: 26px; height: 26px; border-radius: 50%; background: var(--verde); display: grid; place-items: center; font-size: 13px; }
+
+/* matéria do troféu */
+.sala--materia { background: #0F0F10; color: var(--papel); }
+.sala--materia .sala__topo { background: #0F0F10; border-color: rgba(255,255,255,.14); }
+.sala--materia .sala__fechar { box-shadow: inset 0 0 0 1.5px var(--papel); }
+.materia { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(20px, 4vw, 56px); align-items: center; }
+.materia__foto { border-radius: 26px; overflow: hidden; aspect-ratio: 4 / 3; background: #1B1B1D; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 40px 80px -30px var(--c); }
+.materia__foto img, .materia__foto .ph { width: 100%; height: 100%; object-fit: cover; }
+.materia__selo { display: inline-block; background: var(--c); color: var(--tinta); border-radius: 99px; padding: 8px 14px; font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+.materia h2 { font: 700 clamp(38px, 5vw, 80px)/.92 var(--tit); font-stretch: 80%; letter-spacing: -.035em; margin: 18px 0 14px; color: var(--papel); }
+.materia p { font-size: clamp(17px, 1.5vw, 21px); color: #d8d7d1; }
+.materia .btn { margin-top: 26px; }
+@media (max-width: 900px) { .materia { grid-template-columns: 1fr; } }
+
+/* crachá 3D */
+.cracha { background: none; box-shadow: none; padding: 0; perspective: 900px; }
+.cracha__gira { position: relative; transform-style: preserve-3d; }
+.cracha__face { background: #fff; border-radius: 22px; padding: 16px 16px 18px; display: grid; gap: 10px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.4), 0 0 0 1px rgba(15,15,16,.08); backface-visibility: hidden; -webkit-backface-visibility: hidden; position: relative; overflow: hidden; }
+.cracha__verso { position: absolute; inset: 0; transform: rotateY(180deg); background: var(--tinta); color: var(--papel); align-content: space-between; justify-items: center; text-align: center; }
+.cracha__logo-v { width: 160px; margin-top: 20px; }
+.cracha__codigo { display: grid; grid-template-columns: repeat(7, 14px); gap: 3px; padding: 10px; background: #fff; border-radius: 10px; }
+.cracha__codigo i { width: 14px; height: 14px; background: var(--tinta); border-radius: 2px; }
+.cracha__txt-v { font: 500 11px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: #b5b4ae; padding: 0 10px 6px; }
+.cracha__brilho { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent calc(var(--brilho, 50%) - 25%), rgba(255,255,255,.55) var(--brilho, 50%), rgba(200,184,255,.25) calc(var(--brilho, 50%) + 8%), transparent calc(var(--brilho, 50%) + 25%)); mix-blend-mode: soft-light; }
+
+/* instagram com feed */
+.ig__chamada { font: 600 17px var(--txt); }
+.ig__post { display: block; aspect-ratio: 1; overflow: hidden; } .ig__post img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--ease); } .ig__post:hover img { scale: 1.08; }
