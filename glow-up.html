@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Portfólio de Harley Luiz. Storymaker de eventos, fotografia, identidade visual e conteúdo.">
+<title>The Delulu Labs — Harley Luiz</title>
+<link rel="stylesheet" href="https://luhar2205.github.io/deluluuu/fonts/fonts.css">
+<style>
+:root{--ink:#19151d;--paper:#fbfaf6;--lav:#e9e1ff;--lime:#d8ff52;--line:#25202932;--font:"Bricolage Grotesque",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--font)}button,input,textarea,select{font:inherit}button{color:inherit}button,a{touch-action:manipulation}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #7650d6;outline-offset:4px}img{display:block;max-width:100%}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:.96;letter-spacing:-.065em}.wrap{width:min(1360px,calc(100% - 96px));margin:auto}.skip{position:absolute;top:-90px;left:12px;z-index:10;background:white;padding:12px}.skip:focus{top:10px}.mast{background:var(--lav);border-bottom:1px solid var(--line)}.bar{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.wordmark{font-size:22px;font-weight:850;letter-spacing:-.08em}.wordmark span{color:#754ab8}.nav{display:flex;gap:26px;font-size:14px;font-weight:650}.nav a:hover,.textlink:hover{text-decoration:underline}.pill{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:13px 21px;border-radius:100px;background:var(--ink);color:white;border:1px solid var(--ink);font-weight:700;cursor:pointer}.pill:hover{background:#413650}.pill.light{background:transparent;color:var(--ink);border-color:var(--line)}.pill.light:hover{background:#ffffff80}.pill.lime{background:var(--lime);color:var(--ink)}.hero{background:var(--lav);overflow:hidden;position:relative}.hero .wrap{display:grid;grid-template-columns:1.07fr .93fr;align-items:center;gap:30px;min-height:660px;padding:72px 0 76px}.eyebrow{font:700 11px/1.4 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}.hero h1{font-size:clamp(65px,8.6vw,145px);margin:22px 0 24px}.hero h1 span{display:block;color:#6946a6}.hero p:not(.eyebrow){max-width:390px;font-size:clamp(16px,1.5vw,21px)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.hero-copy{animation:up .7s both}.stage{height:450px;position:relative;isolation:isolate;background-color:#d3c3fa;background-image:linear-gradient(#4f367322 1px,transparent 1px),linear-gradient(90deg,#4f367322 1px,transparent 1px);background-size:27px 27px;border:1px solid #70539866;border-radius:49% 49% 19px 19px;overflow:hidden}.stage:before,.stage:after{content:"";position:absolute;inset:11% 10%;border:1px solid #56358166;border-radius:50%;transform:rotate(-22deg)}.stage:after{inset:17% 4%;transform:rotate(22deg)}.orbit{position:absolute;inset:0;z-index:1;animation:stage-in .95s cubic-bezier(.21,.8,.22,1) both}.logo{position:absolute;width:82%;top:27%;left:9%;filter:drop-shadow(0 6px 0 #15101925)}.spec{position:absolute;bottom:14px;left:16px;right:16px;display:flex;justify-content:space-between;font:700 10px ui-monospace,monospace}.spark{position:absolute;font-size:47px;color:#59328a;line-height:1}.spark.one{top:17%;right:15%}.spark.two{bottom:17%;left:13%;color:#fff}.band{border-block:1px solid var(--ink);background:var(--lime)}.band .wrap{display:flex;justify-content:space-between;gap:16px;padding:14px 0}.section{padding:96px 0}.heading{display:flex;justify-content:space-between;gap:22px;align-items:end;margin-bottom:38px}.heading h2,.feature h2,.about h2,.contact h2{font-size:clamp(48px,7.4vw,106px);margin-top:12px}.heading>p{max-width:280px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.piece{display:block;background:transparent;border:0;text-align:left;padding:0;cursor:pointer;min-width:0}.tile{display:grid;place-items:center;aspect-ratio:1.2;background:var(--lav);border-radius:16px;overflow:hidden}.tile img{width:100%;height:100%;min-height:0;object-fit:cover;transition:transform .38s}.piece:hover img{transform:scale(1.045)}.tile .eyebrow{padding:16px;text-align:center}.caption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 3px 0}.caption strong{font-size:20px;line-height:1.05}.caption small{color:#5c5064}.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.filter{border:1px solid var(--line);border-radius:100px;background:transparent;padding:7px 14px;cursor:pointer}.filter[aria-pressed=true]{background:var(--ink);color:white}.feature{background:#201a27;color:#faf5ff}.feature .wrap{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.feature h2{font-size:clamp(48px,6.8vw,92px);margin-bottom:22px}.feature p{max-width:430px}.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.reel{aspect-ratio:9/16;border-radius:15px;background:#4f3c64;display:grid;place-items:center;overflow:hidden;text-align:center}.reel:nth-child(2){background:#65517a}.reel:nth-child(3){background:#514060}.reel video{width:100%;height:100%;object-fit:cover}.service-list,.case-list{border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line)}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:21px 0;font-size:clamp(19px,3vw,37px);font-weight:750;letter-spacing:-.045em}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-weight:400}details[open]>summary:after{content:"−"}details p{margin-bottom:9px}.detail{padding-bottom:25px;max-width:660px}.detail img{margin-top:15px;border-radius:12px;max-height:380px}.textlink{font-weight:750;text-decoration:underline;text-underline-offset:4px}.about{background:var(--lav)}.about .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(24px,7vw,100px);align-items:center}.portrait{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px}.about p:not(.eyebrow){margin-top:20px;max-width:520px;font-size:20px}.contact{background:var(--lime)}.contact p{margin-top:18px;max-width:530px}.footer{padding:22px 0}.footer .wrap{display:flex;justify-content:space-between;gap:12px}.footbtn{border:0;background:none;text-decoration:underline;cursor:pointer}dialog{width:min(850px,calc(100% - 24px));max-height:90vh;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#190f25bb}.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}.dialoghead h2{font-size:30px}.close,.arrow{border:1px solid var(--line);background:transparent;border-radius:100px;min-width:44px;min-height:44px;cursor:pointer}.zoom{width:100%;max-height:62vh;object-fit:contain;background:var(--lav);border-radius:10px}.zoomempty{min-height:170px;display:grid;place-items:center;background:var(--lav)}.dialogfoot{display:flex;align-items:center;justify-content:space-between;margin-top:12px}textarea{width:100%;min-height:45vh;background:white;border:1px solid var(--line);border-radius:8px;padding:10px;font:13px ui-monospace,monospace}.status{min-height:24px;margin:8px 0}.note{font-size:14px;margin-bottom:12px}.gallery-status{margin:0 0 12px}.gallery-status:empty{display:none}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes stage-in{from{opacity:0;transform:rotate(-11deg) scale(.86)}to{opacity:1;transform:none}}
+@media(max-width:900px){.wrap{width:calc(100% - 48px)}.hero .wrap{min-height:540px}.stage{height:360px}.section{padding:70px 0}.nav{gap:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.wrap{width:calc(100% - 32px)}.nav{display:none}.bar{min-height:62px}.bar .pill{padding:8px 13px}.hero .wrap,.feature .wrap,.about .wrap{grid-template-columns:1fr;gap:24px}.hero .wrap{padding:38px 0 24px}.hero h1{font-size:clamp(51px,13.8vw,86px);margin:15px 0}.stage{height:285px}.section{padding:54px 0}.heading{display:block;margin-bottom:24px}.heading>p{margin-top:12px}.grid{gap:16px 10px}.caption{display:block}.caption small{display:block}.band .wrap{flex-wrap:wrap;justify-content:flex-start;gap:5px 15px}.portrait{max-width:300px}.actions{margin-top:18px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<a class="skip" href="#principal">Pular para o conteúdo</a>
+<header class="mast"><div class="wrap bar">
+<a href="#principal" class="wordmark">the delulu<span> labs.</span></a>
+<nav class="nav" aria-label="Seções"><a href="#trabalhos">Trabalhos</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a></nav>
+<a class="pill" href="#contato">Orçamento ↗</a>
+</div></header>
+<main id="principal">
+<section class="hero"><div class="wrap">
+<div class="hero-copy"><p class="eyebrow">Harley Luiz · Estúdio criativo</p><h1>Olha isso<span>de novo.</span></h1><p>Oi, eu sou o Harley. Faço cobertura de eventos, fotografia e design pra marcas e pessoas que têm algo pra mostrar.</p><div class="actions"><a class="pill" href="#trabalhos">Ver trabalhos ↓</a><a class="pill light" href="#servicos">Como posso ajudar</a></div></div>
+<div class="stage"><div class="orbit"><span class="spark one" aria-hidden="true">✧</span><span class="spark two" aria-hidden="true">✦</span><img class="logo" src="https://luhar2205.github.io/deluluuu/media/logo/logo-completo.webp" width="1200" height="553" alt="The Delulu Labs, com fadas, estrelas e um morcego"></div><div class="spec" aria-hidden="true"><span>THE DELULU LABS</span><span>VILA VELHA · ES</span></div></div>
+</div></section>
+<div class="band"><div class="wrap eyebrow"><a href="#storymaker">Storymaker ↘</a><a href="#trabalhos" data-jump="fotografia">Fotografia ↘</a><a href="#trabalhos" data-jump="identidade">Identidade visual ↘</a><a href="#servicos">Redes sociais ↘</a></div></div>
+<section class="section" id="trabalhos"><div class="wrap"><div class="heading"><div><p class="eyebrow">Portfólio</p><h2>Trabalhos.</h2></div><p>Ensaios, marcas e peças de comunicação. Toque em um trabalho pra ver de perto.</p></div><div class="filters" id="filters" aria-label="Filtrar trabalhos"></div><p id="gallery-status" class="gallery-status" aria-live="polite"></p><div class="grid" id="grid"></div></div></section>
+<section class="section feature" id="storymaker"><div class="wrap"><div><p class="eyebrow">Storymaker de eventos</p><h2>Você curte.<br>Eu registro.</h2><p id="story-text"></p><div class="actions"><a class="pill lime" href="#contato" data-brief="storymaker">Orçar cobertura ↗</a></div></div><div class="reels" id="reels"></div></div></section>
+<section class="section" id="servicos"><div class="wrap"><div class="heading"><div><p class="eyebrow">Serviços</p><h2>O que você precisa?</h2></div><p>Escolha um serviço pra ver o que está incluso e pedir orçamento.</p></div><div class="service-list" id="services"></div></div></section>
+<section class="section about" id="sobre"><div class="wrap"><img class="portrait" id="portrait" alt="Harley Luiz" loading="lazy"><div><p class="eyebrow">Quem faz o Delulu</p><h2>Prazer, Harley.</h2><p id="about-text"></p></div></div></section>
+<section class="section" id="faculdade"><div class="wrap"><div class="heading"><div><p class="eyebrow">Publicidade e Propaganda · UVV</p><h2>Da faculdade.</h2></div><p>Projetos de campanha, identidade e editorial, com os créditos de cada colaboração.</p></div><div class="case-list" id="cases"></div></div></section>
+<section class="section contact" id="contato"><div class="wrap"><p class="eyebrow">Orçamentos</p><h2>Bora fazer?</h2><p>Me conta o que você tem em mente. Pra eventos, manda também a data e a cidade.</p><div id="contact-links" class="actions"></div></div></section>
+</main>
+<footer class="footer"><div class="wrap"><span>The Delulu Labs · Harley Luiz</span><button class="footbtn" id="edit-open">Editar portfólio</button></div></footer>
+<dialog id="viewer" aria-labelledby="view-title"><div class="dialoghead"><h2 id="view-title"></h2><form method="dialog"><button class="close" aria-label="Fechar visualização">×</button></form></div><div id="view-media"></div><div class="dialogfoot"><button class="arrow" id="previous" aria-label="Trabalho anterior">←</button><span id="view-count" aria-live="polite"></span><button class="arrow" id="next" aria-label="Próximo trabalho">→</button></div></dialog>
+<dialog id="editor" aria-labelledby="edit-title"><div class="dialoghead"><h2 id="edit-title">Editar portfólio</h2><form method="dialog"><button class="close" aria-label="Fechar editor">×</button></form></div><p class="note">Edite os dados abaixo. O rascunho fica neste navegador. Para publicar, baixe o content.json e substitua o arquivo no GitHub.</p><textarea id="draft" aria-label="Conteúdo do portfólio em JSON" spellcheck="false"></textarea><p class="status" id="edit-status" role="status"></p><div class="actions"><button class="pill" id="save">Prévia local</button><button class="pill light" id="download">Baixar content.json</button><button class="pill light" id="reset">Voltar ao publicado</button></div></dialog>
+<script type="application/json" id="initial-data">{
+  "meta": {
+    "titulo": "the delulu labs · Harley Luiz — storymaker, fotografia, logo e redes sociais",
+    "descricao": "Storymaker de eventos, fotografia, identidade visual e redes sociais. Fotos e vídeos ilimitados do seu evento, prontos pra postar."
+  },
+  "contato": {
+    "whatsapp": "[preencher: DDD + número, só números. ex.: 27999999999]",
+    "email": "[preencher: seu e-mail]",
+    "instagram": "[preencher: link do instagram]",
+    "tiktok": "[preencher: link do tiktok]",
+    "msg_padrao": "Oi Harley! Vim pelo site e queria um orçamento :)"
+  },
+  "hero": {
+    "canto1": "the delulu labs — portfólio",
+    "canto2": "harley luiz",
+    "oi": "oi, tudo bem? eu sou o harley.",
+    "sub": "storymaker, fotógrafo e designer. eu registro o seu evento e cuido da sua marca.",
+    "cta1": "quero um orçamento",
+    "cta2": "ver trabalhos"
+  },
+  "manifesto": {
+    "antes": "seu evento e sua marca com cara de",
+    "marca": "postável.",
+    "texto": "você aproveita a festa ou toca o seu negócio. eu fico com a câmera, a ideia e o capricho. no final chega tudo pronto: bonito, organizado e do jeito que você imaginou (ou um pouquinho mais delulu)."
+  },
+  "letreiro": ["storymaker de eventos", "casamento", "aniversário", "fotografia", "logo", "brand book", "post e carrossel", "calendário de conteúdo"],
+  "servicos_titulo": "do que você tá precisando?",
+  "servicos_sub": "escolhe aí que eu te mostro tudo de uma vez.",
+  "servicos": [
+    {
+      "id": "storymaker",
+      "nome": "storymaker de eventos",
+      "frase": "seu evento contado em story, em tempo real.",
+      "cor": "#00FF01",
+      "capa": "",
+      "para": ["casamento", "aniversário de 60", "festa infantil", "15 anos", "evento de empresa"],
+      "recebe": ["fotos e vídeos ilimitados do evento", "conteúdo vertical, pronto pra story e reels", "eu levo todo o equipamento", "entrega em [preencher: prazo]"],
+      "galeria": [
+        { "src": "", "legenda": "[casamento]" },
+        { "src": "", "legenda": "[aniversário de 60 anos]" },
+        { "src": "", "legenda": "[festa infantil]" },
+        { "src": "", "legenda": "[bastidor do evento]" }
+      ],
+      "msg": "Oi Harley! Quero um orçamento de storymaker pro meu evento. Data: / Local: / Tipo de evento:"
+    },
+    {
+      "id": "fotografia",
+      "nome": "fotografia",
+      "frase": "ensaio, produto e foto publicitária com direção de verdade.",
+      "cor": "#C8B8FF",
+      "capa": "media/foto-rembrandt.webp",
+      "para": ["ensaio pessoal", "foto de produto", "foto pra campanha", "retrato pra perfil profissional"],
+      "recebe": ["direção de pose e de cena", "fotos tratadas em alta", "versões pra feed e story", "[preencher: quantidade de fotos]"],
+      "galeria": [
+        { "src": "media/foto-rembrandt.webp", "legenda": "retrato · Rembrandt Aulas" },
+        { "src": "media/foto-photopets.webp", "legenda": "ensaio · Photopets" },
+        { "src": "media/foto-ebla.webp", "legenda": "produto · Ebla" },
+        { "src": "", "legenda": "[novo ensaio]" }
+      ],
+      "msg": "Oi Harley! Quero um orçamento de fotografia. É pra:"
+    },
+    {
+      "id": "identidade",
+      "nome": "logo e identidade visual",
+      "frase": "marca com cara de marca, e não de modelo pronto.",
+      "cor": "#FF9ED8",
+      "capa": "media/brasa.webp",
+      "para": ["negócio começando", "empresa querendo se renovar", "profissional autônomo"],
+      "recebe": ["logo e variações", "cores e fontes da marca", "brand book (o manual da marca)", "aplicações: cartão, redes, fachada…"],
+      "galeria": [
+        { "src": "media/brasa.webp", "legenda": "Brasa & Beef" },
+        { "src": "media/orion.webp", "legenda": "Orion" },
+        { "src": "media/levve.webp", "legenda": "Levve" },
+        { "src": "", "legenda": "[brand book]" }
+      ],
+      "msg": "Oi Harley! Quero um orçamento de logo / identidade visual pro meu negócio:"
+    },
+    {
+      "id": "redes",
+      "nome": "redes sociais",
+      "frase": "post, carrossel e calendário pra sua marca parar de sumir do feed.",
+      "cor": "#FFE45C",
+      "capa": "",
+      "para": ["loja", "clínica", "restaurante", "empresa sem tempo pra postar"],
+      "recebe": ["planejamento de conteúdo", "calendário de posts", "posts e carrosséis desenhados", "[preencher: legenda? stories? quantos posts por mês?]"],
+      "galeria": [
+        { "src": "", "legenda": "[post]" },
+        { "src": "", "legenda": "[carrossel]" },
+        { "src": "", "legenda": "[calendário de conteúdo]" },
+        { "src": "", "legenda": "[feed organizado]" }
+      ],
+      "msg": "Oi Harley! Quero um orçamento de redes sociais pra minha empresa:"
+    }
+  ],
+  "story": {
+    "etiqueta": "storymaker",
+    "titulo": "você curte a festa. eu fico com o celular na mão.",
+    "texto": "eu vou no seu evento, registro tudo do jeitinho que acontece e te entrego um pack de fotos e vídeos ilimitados, prontos pra postar e mandar no grupo da família.",
+    "eventos_titulo": "já fiz",
+    "eventos": ["casamento", "aniversário de 60 anos", "festa infantil"],
+    "pack": [
+      { "n": "∞", "t": "fotos" },
+      { "n": "∞", "t": "vídeos" },
+      { "n": "9:16", "t": "pronto pro story" },
+      { "n": "[?]", "t": "[preencher: prazo de entrega]" }
+    ],
+    "kit_titulo": "o que vai na mochila",
+    "kit": [
+      { "item": "iPhone 17", "pra": "grava e fotografa tudo" },
+      { "item": "bastão de LED", "pra": "luz bonita até na pista" },
+      { "item": "microfone", "pra": "áudio limpo nos votos e discursos" },
+      { "item": "tripé", "pra": "imagem firme, sem tremedeira" },
+      { "item": "ring light", "pra": "rosto iluminado nos retratos" }
+    ],
+    "reels_titulo": "arrasta pro lado",
+    "reels": [
+      { "video": "", "capa": "", "legenda": "[casamento]" },
+      { "video": "", "capa": "", "legenda": "[aniversário de 60]" },
+      { "video": "", "capa": "", "legenda": "[festa infantil]" },
+      { "video": "", "capa": "", "legenda": "[entrada dos noivos]" },
+      { "video": "", "capa": "", "legenda": "[bolo e parabéns]" },
+      { "video": "", "capa": "", "legenda": "[pista]" },
+      { "video": "", "capa": "", "legenda": "[bastidores]" }
+    ]
+  },
+  "trabalhos": {
+    "titulo": "coisas que eu já fiz",
+    "sub": "clica pra ver grande.",
+    "filtros": [
+      { "id": "tudo", "nome": "tudo" },
+      { "id": "storymaker", "nome": "eventos" },
+      { "id": "fotografia", "nome": "fotografia" },
+      { "id": "identidade", "nome": "logo e identidade" },
+      { "id": "redes", "nome": "redes sociais" }
+    ],
+    "itens": [
+      { "src": "media/foto-rembrandt.webp", "titulo": "Rembrandt Aulas", "tipo": "fotografia", "formato": "alto" },
+      { "src": "media/brasa.webp", "titulo": "Brasa & Beef", "tipo": "identidade", "formato": "largo" },
+      { "src": "", "titulo": "[casamento]", "tipo": "storymaker", "formato": "alto" },
+      { "src": "media/foto-ebla.webp", "titulo": "Ebla", "tipo": "fotografia", "formato": "quadrado" },
+      { "src": "media/orion.webp", "titulo": "Orion", "tipo": "identidade", "formato": "quadrado" },
+      { "src": "", "titulo": "[post pra rede social]", "tipo": "redes", "formato": "alto" },
+      { "src": "media/foto-photopets.webp", "titulo": "Photopets", "tipo": "fotografia", "formato": "largo" },
+      { "src": "media/levve.webp", "titulo": "Levve", "tipo": "identidade", "formato": "quadrado" },
+      { "src": "", "titulo": "[aniversário de 60]", "tipo": "storymaker", "formato": "quadrado" },
+      { "src": "", "titulo": "[carrossel]", "tipo": "redes", "formato": "largo" },
+      { "src": "", "titulo": "[festa infantil]", "tipo": "storymaker", "formato": "largo" },
+      { "src": "media/coisas-naturais.webp", "titulo": "Coisas Naturais", "tipo": "identidade", "formato": "alto" }
+    ]
+  },
+  "processo": {
+    "titulo": "como funciona",
+    "passos": [
+      { "titulo": "me chama no whats", "texto": "me conta o que você precisa, a data e onde vai ser. pode mandar áudio, eu entendo tudo." },
+      { "titulo": "a gente alinha", "texto": "eu te mando a proposta com o valor e tudo que tá incluso, bem explicadinho." },
+      { "titulo": "eu faço acontecer", "texto": "no dia você só aproveita. câmera, luz, ideia e correria ficam comigo." },
+      { "titulo": "chega pronto", "texto": "você recebe tudo organizado, em alta, pronto pra postar." }
+    ]
+  },
+  "sobre": {
+    "titulo": "prazer, harley",
+    "foto": "media/harley.webp",
+    "legenda": "fig. 01 — harley luiz, responsável pelo laboratório",
+    "texto": "estudo publicidade e propaganda na UVV, fotografo, filmo e desenho marca. o delulu labs é onde eu junto tudo isso. delulu porque eu acredito que ideia meio doida dá certo quando tem alguém cuidando direitinho dela.",
+    "fatos": [
+      "publicidade e propaganda · UVV",
+      "1º lugar no Concurso Criativo Maely 2026 (com Danilo Costa)",
+      "foto, vídeo, design e música no repertório",
+      "[preencher: outra conquista ou número]"
+    ]
+  },
+  "depoimentos": {
+    "titulo": "o que o povo fala",
+    "sub": "depoimento de verdade, de quem já contratou.",
+    "itens": [
+      { "nome": "[nome do cliente]", "arroba": "[@perfil]", "texto": "[cola aqui o depoimento real de um cliente]", "foto": "" },
+      { "nome": "[nome do cliente]", "arroba": "[@perfil]", "texto": "[cola aqui o depoimento real de um cliente]", "foto": "" },
+      { "nome": "[nome do cliente]", "arroba": "[@perfil]", "texto": "[cola aqui o depoimento real de um cliente]", "foto": "" },
+      { "nome": "[nome do cliente]", "arroba": "[@perfil]", "texto": "[cola aqui o depoimento real de um cliente]", "foto": "" }
+    ]
+  },
+  "faculdade": {
+    "titulo": "da faculdade",
+    "texto": "projetos de publicidade que eu fiz na UVV, quase sempre em grupo. tudo foi feito a várias mãos, então os créditos tão aí em cada um.",
+    "cases": [
+      {
+        "titulo": "LeCard · Toda hora tem LeCard",
+        "tag": "campanha OOH · Concurso Criativo Maely 2026",
+        "texto": "campanha de mídia exterior pro cartão de benefícios LeCard, mostrando que tem uma hora certa pra cada benefício.",
+        "resultado": "1º lugar no concurso e viagem pro OOH Summit 2027, em São Paulo",
+        "equipe": "Harley Luiz e Danilo Costa dos Santos",
+        "capa": "media/lecard-premio.webp",
+        "imagens": ["media/lecard-civil.webp", "media/lecard-menina.webp"]
+      },
+      {
+        "titulo": "Rádio Cidade 97.7",
+        "tag": "identidade visual e campanha · projeto da faculdade",
+        "texto": "identidade, personagem (a Cida, DJ Malu) e peças pra Rádio Cidade.",
+        "resultado": "identidade vencedora da turma",
+        "equipe": "[preencher: equipe]",
+        "capa": "media/radio-1.webp",
+        "imagens": ["media/radio-2.webp", "media/radio-4.webp", "media/radio-5.webp"]
+      },
+      {
+        "titulo": "Grindr · Fala a nossa língua",
+        "tag": "campanha · projeto da faculdade",
+        "texto": "[preencher: o que foi a campanha em uma frase]",
+        "resultado": "[preencher: resultado]",
+        "equipe": "[preencher: equipe] · site da apresentação feito pelo Danilo Costa",
+        "capa": "media/grindr-capa.webp",
+        "imagens": ["media/grindr-numeros.webp", "media/grindr-quadros.webp"]
+      },
+      {
+        "titulo": "delulu · cartas na mesa",
+        "tag": "projeto editorial · Processos Digitais",
+        "texto": "revista-portfólio em formato de tarô, com personagens e conceito do Keven Macedo e cartas compostas com ajuda de IA.",
+        "resultado": "revista impressa + versão 3D navegável",
+        "equipe": "Harley Luiz · ilustrações de Keven Macedo",
+        "capa": "",
+        "imagens": []
+      }
+    ],
+    "sites_titulo": "sites dos projetos",
+    "sites": [
+      { "nome": "revista delulu", "url": "https://luhar2205.github.io/dwwddw/", "credito": "site e revista feitos por mim" },
+      { "nome": "Grindr", "url": "https://skaladanilo-gif.github.io/apresentacao/", "credito": "site feito pelo Danilo Costa pra apresentação do grupo" },
+      { "nome": "Rádio Cidade", "url": "", "credito": "site feito em dupla com o Danilo Costa" }
+    ]
+  },
+  "faq_titulo": "perguntas que todo mundo faz",
+  "faq": [
+    { "p": "quanto custa?", "r": "depende do evento ou do projeto. [preencher: valores a partir de R$…]. me chama no whats que eu te mando a proposta certinha." },
+    { "p": "é ilimitado mesmo?", "r": "sim! no storymaker o pack é de fotos e vídeos ilimitados. [preencher: quantas horas você fica no evento]" },
+    { "p": "em quanto tempo eu recebo?", "r": "[preencher: prazo de entrega de cada serviço]" },
+    { "p": "você atende onde?", "r": "[preencher: cidades e região que você atende]. se for mais longe, a gente combina o deslocamento." },
+    { "p": "eu não sei direito o que eu quero. e agora?", "r": "relaxa, é normal. me conta a ideia, mesmo bagunçada, que eu te ajudo a organizar." }
+  ],
+  "fecho": {
+    "titulo": "bora?",
+    "texto": "me chama, me conta a ideia e a gente faz acontecer.",
+    "cta": "chamar no whats",
+    "email_rotulo": "ou copia meu e-mail"
+  },
+  "rodape": {
+    "lab": "pode arrastar e arremessar as fadas",
+    "texto": "the delulu labs · harley luiz · 2026"
+  }
+}
+</script>
+<script>
+const website = new URL("https://luhar2205.github.io/deluluuu/");
+const byId = id => document.getElementById(id);
+const initial = JSON.parse(byId("initial-data").textContent);
+const key = "delulu-glow-up-draft-v1";
+let published = initial, data = initial, filter = "tudo", visible = [], current = 0, brief = "";
+const viewer = byId("viewer"), editor = byId("editor");
+const clean = value => typeof value === "string" && !value.trim().startsWith("[") ? value.trim() : "";
+const title = value => typeof value === "string" ? value.replace(/^\[|\]$/g, "") : "";
+const list = input => Array.isArray(input) ? input.filter(item => item && typeof item === "object") : [];
+function url(value) {
+  if (!clean(value)) return "";
+  try { const parsed = new URL(value, website); return ["https:", "http:"].includes(parsed.protocol) ? parsed.href : ""; }
+  catch { return ""; }
+}
+function el(tag, content, cls) {
+  const node = document.createElement(tag);
+  if (content) node.textContent = content;
+  if (cls) node.className = cls;
+  return node;
+}
+function link(label, href, cls, blank = false) {
+  const node = el("a", label, cls);
+  node.href = href;
+  if (blank) { node.target = "_blank"; node.rel = "noopener noreferrer"; }
+  return node;
+}
+function image(src, alt, cls) {
+  const node = el("img", "", cls);
+  node.src = src; node.alt = alt; node.loading = "lazy";
+  return node;
+}
+function composeContact() {
+  const info = data.contato || {};
+  const contact = byId("contact-links");
+  const digits = clean(info.whatsapp).replace(/\D/g, "");
+  const digitsWithCountry = digits.length === 10 || digits.length === 11 ? "55" + digits : digits;
+  const msg = clean(list(data.servicos).find(service => service.id === brief)?.msg) || clean(info.msg_padrao) || "Oi Harley! Quero pedir um orçamento.";
+  contact.replaceChildren();
+  if (/^55\d{10,11}$/.test(digitsWithCountry)) contact.append(link("Chamar no WhatsApp ↗", "https://wa.me/" + digitsWithCountry + "?text=" + encodeURIComponent(msg), "pill", true));
+  const email = clean(info.email);
+  if (/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(email)) contact.append(link("Enviar e-mail ↗", "mailto:" + email + "?body=" + encodeURIComponent(msg), "pill"));
+  for (const [id, label] of [["instagram","Instagram ↗"],["tiktok","TikTok ↗"]]) {
+    const href = url(info[id]);
+    if (href) contact.append(link(label, href, "pill light", true));
+  }
+  if (!contact.children.length) contact.append(el("p", "O canal de orçamento ainda está sendo configurado."));
+}
+function openPiece(index) {
+  current = index;
+  showPiece();
+  if (!viewer.open) viewer.showModal();
+}
+function showPiece() {
+  const item = visible[current];
+  if (!item) return;
+  const name = title(item.titulo), source = url(item.src);
+  byId("view-title").textContent = name;
+  byId("view-media").replaceChildren(source ? image(source, name, "zoom") : el("div", "Imagem em preparação", "zoomempty"));
+  byId("view-count").textContent = (current + 1) + " / " + visible.length;
+  byId("previous").disabled = byId("next").disabled = visible.length < 2;
+}
+function movePiece(delta) {
+  if (visible.length < 2) return;
+  current = (current + delta + visible.length) % visible.length;
+  showPiece();
+}
+function gallery() {
+  const filters = list(data.trabalhos?.filtros);
+  const buttons = byId("filters");
+  buttons.replaceChildren();
+  for (const item of filters) {
+    const button = el("button", item.nome, "filter");
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(item.id === filter));
+    button.onclick = () => {
+      filter = item.id;
+      gallery();
+      buttons.children[filters.indexOf(item)]?.focus();
+    };
+    buttons.append(button);
+  }
+  const works = list(data.trabalhos?.itens);
+  visible = works.filter(item => filter === "tudo" ? Boolean(url(item.src)) : item.tipo === filter);
+  const grid = byId("grid");
+  grid.replaceChildren();
+  byId("gallery-status").textContent = visible.length ? "" : "Novos trabalhos chegando.";
+  visible.forEach((item, index) => {
+    const name = title(item.titulo), category = filters.find(entry => entry.id === item.tipo)?.nome;
+    const button = el("button", "", "piece");
+    button.type = "button";
+    button.setAttribute("aria-label", "Ampliar " + name);
+    const tile = el("span", "", "tile"), caption = el("span", "", "caption"), source = url(item.src);
+    tile.append(source ? image(source, "") : el("span", "Imagem em preparação", "eyebrow"));
+    caption.append(el("strong", name), el("small", category));
+    button.append(tile, caption);
+    button.onclick = () => openPiece(index);
+    grid.append(button);
+  });
+}
+function render() {
+  gallery();
+  composeContact();
+  byId("story-text").textContent = clean(data.story?.texto);
+  const portrait = byId("portrait");
+  const photo = url(data.sobre?.foto);
+  portrait.hidden = !photo;
+  if (photo) portrait.src = photo;
+  byId("about-text").textContent = clean(data.sobre?.texto);
+  byId("reels").replaceChildren(...list(data.story?.reels).slice(0,3).map(item => {
+    const card = el("div", "", "reel");
+    const source = url(item.video);
+    if (source) {
+      const video = el("video");
+      video.controls = true; video.playsInline = true; video.preload = "none"; video.src = source;
+      video.setAttribute("aria-label", title(item.legenda));
+      const poster = url(item.capa); if (poster) video.poster = poster;
+      card.append(video);
+    } else {
+      card.append(el("span", title(item.legenda), "eyebrow"));
+    }
+    return card;
+  }));
+  byId("services").replaceChildren(...list(data.servicos).map(service => {
+    const detail = el("details"), body = el("div", "", "detail"), bullets = el("ul");
+    for (const value of Array.isArray(service.recebe) ? service.recebe : []) {
+      const line = clean(value);
+      if (line && !line.includes("[preencher")) bullets.append(el("li", line));
+    }
+    const cta = link("Pedir orçamento ↗", "#contato", "textlink");
+    cta.dataset.brief = service.id;
+    body.append(el("p", clean(service.frase)), bullets, cta);
+    detail.append(el("summary", service.nome), body);
+    return detail;
+  }));
+  const siteNames = ["", "Rádio Cidade", "Grindr", "revista delulu"];
+  byId("cases").replaceChildren(...list(data.faculdade?.cases).map((item,index) => {
+    const detail = el("details"), body = el("div", "", "detail");
+    for (const value of [item.tag,item.texto,item.resultado,item.equipe]) {
+      const text = typeof value === "string" ? value.replace(/\[preencher[^\]]*\]\s*(?:·\s*)?/g, "").trim() : "";
+      if (text) body.append(el("p", text));
+    }
+    const site = list(data.faculdade?.sites).find(entry => entry.nome === siteNames[index]);
+    if (clean(site?.credito)) body.append(el("p", site.credito));
+    const href = url(site?.url);
+    if (href) body.append(link("Abrir site do projeto ↗", href, "textlink", true));
+    const cover = url(item.capa);
+    if (cover) body.append(image(cover, item.titulo));
+    detail.append(el("summary", item.titulo), body);
+    return detail;
+  }));
+}
+function draftValue() {
+  const parsed = JSON.parse(byId("draft").value);
+  if (!parsed || !Array.isArray(parsed.trabalhos?.itens) || !Array.isArray(parsed.trabalhos?.filtros) || !Array.isArray(parsed.servicos)) throw new Error("Mantenha as listas de trabalhos, filtros e serviços.");
+  return parsed;
+}
+function syncEditor() {
+  byId("draft").value = JSON.stringify(data,null,2);
+  byId("edit-status").textContent = "";
+  if (!editor.open) editor.showModal();
+}
+byId("edit-open").onclick = syncEditor;
+byId("previous").onclick = () => movePiece(-1);
+byId("next").onclick = () => movePiece(1);
+viewer.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft") movePiece(-1);
+  if (event.key === "ArrowRight") movePiece(1);
+});
+for (const dialog of [viewer, editor]) dialog.addEventListener("click", event => {
+  if (event.target !== dialog) return;
+  const rect = dialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+});
+document.addEventListener("click", event => {
+  const target = event.target.closest("[data-jump],[data-brief]");
+  if (!target) return;
+  if (target.dataset.jump) { filter = target.dataset.jump; gallery(); }
+  if (target.dataset.brief) { brief = target.dataset.brief; composeContact(); }
+});
+byId("save").onclick = () => {
+  try {
+    const candidate = draftValue();
+    localStorage.setItem(key, JSON.stringify(candidate));
+    data = candidate; filter = "tudo"; render();
+    byId("edit-status").textContent = "Rascunho salvo neste navegador.";
+  } catch (error) { byId("edit-status").textContent = "Erro ao salvar. " + error.message; }
+};
+byId("download").onclick = () => {
+  try {
+    const file = new Blob([JSON.stringify(draftValue(),null,2) + "\n"], {type:"application/json"});
+    const href = URL.createObjectURL(file);
+    const download = link("Download", href);
+    download.download = "content.json"; download.click();
+    setTimeout(() => URL.revokeObjectURL(href), 30000);
+    byId("edit-status").textContent = "Arquivo preparado para publicação.";
+  } catch (error) { byId("edit-status").textContent = "Erro no conteúdo. " + error.message; }
+};
+byId("reset").onclick = () => {
+  try { localStorage.removeItem(key); } catch {}
+  data = published; filter = "tudo"; render(); syncEditor();
+};
+function applyPublished() {
+  data = published;
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (saved?.trabalhos?.itens) data = saved;
+  } catch {}
+  render();
+}
+applyPublished();
+if (location.hash === "#editar") syncEditor();
+if (location.origin === website.origin) fetch(new URL("content.json",website))
+  .then(response => response.ok ? response.json() : null)
+  .then(content => { if (content?.trabalhos?.itens) { published = content; if (!editor.open) applyPublished(); } })
+  .catch(() => {});
+</script>
+</html>
