@@ -1038,41 +1038,103 @@
         },
         {
           "nome": "Fucape Jr.",
-          "tipo": "identidade visual + brand persona · empresa júnior",
+          "tipo": "rebranding + identidade + brand persona · empresa júnior",
           "cor": "#C40C0C",
-          "texto": "quando fui diretor de marketing da Fucape Jr., criei a marca da empresa júnior: logo com o mapa do Espírito Santo ao fundo, a versão reduzida \"fu jr.\" com os três pontos vermelhos, o negativo e a brand persona.",
+          "texto": "\"rebranding? na real, re-boot.\" a Fucape Jr. voltou depois de uma pausa e eu redesenhei a marca inteira quando fui diretor de marketing: logo, variações, paleta, tipografia, grafismos, crachás, bandeira, uniforme, pitch, funil e a persona. o mapa do Espírito Santo fala de território e pertencimento; as reticências em degradê do vermelho ao vinho falam de continuidade e crescimento.",
           "cores": [
-            "#C40C0C",
-            "#F81212",
-            "#B90000",
-            "#02111B",
-            "#D4D9DE"
+            "#C6100E",
+            "#030E18",
+            "#FBFAFA"
           ],
           "itens": [
             {
-              "src": "media/v11/marca/fucape-oficial.webp",
-              "legenda": "logo oficial",
-              "ar": "1600/1000",
-              "col": 8
+              "src": "media/v11/marca/fucape-idv-3.webp",
+              "legenda": "a marca",
+              "ar": "16/9",
+              "col": 12
             },
             {
-              "src": "media/v11/marca/fucape-reduzida.webp",
-              "legenda": "versão reduzida",
-              "ar": "1/1",
-              "col": 4
-            },
-            {
-              "src": "media/v11/marca/fucape-negativo.webp",
-              "legenda": "negativo",
-              "ar": "1600/1000",
+              "src": "media/v11/marca/fucape-idv-5.webp",
+              "legenda": "cores",
+              "ar": "16/9",
               "col": 6
             },
             {
-              "src": "media/v11/marca/fucape-nome.webp",
-              "legenda": "só o nome",
-              "ar": "1600/1000",
+              "src": "media/v11/marca/fucape-idv-6.webp",
+              "legenda": "tipografia",
+              "ar": "16/9",
+              "col": 6
+            },
+            {
+              "src": "media/v11/marca/fucape-idv-7.webp",
+              "legenda": "variações",
+              "ar": "16/9",
+              "col": 6
+            },
+            {
+              "src": "media/v11/marca/fucape-idv-8.webp",
+              "legenda": "mapa: território",
+              "ar": "16/9",
+              "col": 6
+            },
+            {
+              "src": "media/v11/marca/fucape-idv-9.webp",
+              "legenda": "reticências: crescimento",
+              "ar": "16/9",
+              "col": 6
+            },
+            {
+              "src": "media/v11/marca/fucape-idv-4.webp",
+              "legenda": "re-boot: crachás",
+              "ar": "16/9",
+              "col": 6
+            },
+            {
+              "src": "media/v11/marca/fucape-idv-10.webp",
+              "legenda": "bandeira",
+              "ar": "16/9",
+              "col": 6
+            },
+            {
+              "src": "media/v11/marca/fucape-idv-12.webp",
+              "legenda": "pitch e uniforme",
+              "ar": "16/9",
+              "col": 6
+            },
+            {
+              "src": "media/v11/marca/fucape-idv-14.webp",
+              "legenda": "diferenciais e oferta",
+              "ar": "16/9",
+              "col": 6
+            },
+            {
+              "src": "media/v11/marca/fucape-idv-17.webp",
+              "legenda": "ICP: quem é o cliente",
+              "ar": "16/9",
+              "col": 6
+            },
+            {
+              "src": "media/v11/marca/fucape-idv-1.webp",
+              "legenda": "portfólio de serviços",
+              "ar": "16/9",
+              "col": 6
+            },
+            {
+              "src": "media/v11/marca/fucape-idv-18.webp",
+              "legenda": "persona: Flora, 25 anos",
+              "ar": "16/9",
               "col": 6
             }
+          ],
+          "tipos": [
+            "Quache",
+            "Montserrat"
+          ],
+          "fiz": [
+            "rebranding",
+            "identidade visual",
+            "brand persona",
+            "pitch e funil"
           ]
         },
         {
@@ -1850,7 +1912,7 @@
         "tipo": "marca"
       },
       {
-        "src": "media/v11/marca/fucape-oficial.webp",
+        "src": "media/v11/marca/fucape-idv-3.webp",
         "titulo": "Fucape Jr.",
         "tipo": "marca"
       },
