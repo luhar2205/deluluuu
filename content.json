@@ -367,6 +367,11 @@
             }
           ]
         }
+      ],
+      "mini": [
+        "media/enviados/mxa0viok-1-img-6485.webp",
+        "media/v10/eventos/bodas-3.webp",
+        "media/v9/eventos/minnie-2.webp"
       ]
     },
     {
@@ -795,6 +800,11 @@
             }
           ]
         }
+      ],
+      "mini": [
+        "media/portfolio/social/inpack-grade.webp",
+        "media/portfolio/social/radio-grade.webp",
+        "media/v10/social/inpack-06.webp"
       ]
     },
     {
@@ -1228,6 +1238,11 @@
             }
           ]
         }
+      ],
+      "mini": [
+        "media/v10/marca/brasa-bb-1.webp",
+        "media/v11/marca/fucape-idv-12.webp",
+        "media/v10/marca/orion-bb-1.webp"
       ]
     },
     {
@@ -1485,6 +1500,11 @@
             }
           ]
         }
+      ],
+      "mini": [
+        "media/v10/campanha/lecard-1.webp",
+        "media/v10/design/cais-1.webp",
+        "media/v9/design/convite-emanuelle.webp"
       ]
     },
     {
@@ -1635,6 +1655,11 @@
             }
           ]
         }
+      ],
+      "mini": [
+        "media/v10/foto/beats-lata.webp",
+        "media/v10/foto/ebla-serum.webp",
+        "media/v10/foto/chips-escuro.webp"
       ]
     }
   ],
@@ -1773,7 +1798,7 @@
       },
       {
         "nome": "social media mensal",
-        "foto": "media/v10/capas/social.webp",
+        "foto": "media/portfolio/social/radio-grade.webp",
         "meta": "8 entregas por mês, publicadas por mim",
         "ideal": "empresa que quer aparecer sem ter que pensar nisso",
         "inclui": [
@@ -1790,7 +1815,7 @@
       },
       {
         "nome": "marca do zero",
-        "foto": "media/v10/capas/orion-fachada.webp",
+        "foto": "media/v10/marca/brasa-bb-1.webp",
         "meta": "logo + brand book + arquivos",
         "ideal": "quem tá abrindo ou renovando o negócio",
         "inclui": [

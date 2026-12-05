@@ -243,11 +243,12 @@ function render() {
   $('.letreiro__trilho').innerHTML = um + um + um;
 
   // serviços
-  $('.sanfona').innerHTML = C.servicos.map((s, i) => { const foto = (s.capa && !vazio(s.capa)) || (s.video && !vazio(s.video)); return `<div class="cartao${i === 0 ? ' aberto' : ''}${foto ? ' tem-foto' : ''}" role="button" tabindex="0" data-servico="${s.id}" style="--cor:${esc(s.cor)};--d:${i}" data-surge>
-      <div class="cartao__img${foto ? '' : ' sem-foto'}" data-rotulo="${s.id === 'design' ? '[vídeo de capa]' : '[foto de capa]'}">${s.video && !vazio(s.video) ? `<video src="${esc(PREVIA[s.video] || s.video)}" autoplay muted loop playsinline data-img="servicos.${i}.video" style="width:100%;height:100%;object-fit:cover"></video>` : foto ? `<img src="${esc(PREVIA[s.capa] || s.capa)}" alt="" loading="lazy" data-img="servicos.${i}.capa">` : `<span data-img="servicos.${i}.${s.id === 'design' ? 'video' : 'capa'}" style="position:absolute;inset:0"></span>`}</div>
-      <span class="cartao__n">${String(i + 1).padStart(2, '0')}</span>
-      ${t(`servicos.${i}.nome`, 'h3', 'cartao__nome')}${t(`servicos.${i}.frase`, 'p', 'cartao__frase')}
-      <span class="cartao__ver">ver tudo →</span></div>`; }).join('');
+  $('.sanfona').classList.add('sanfona--indice');
+  $('.sanfona').innerHTML = C.servicos.map((s, i) => `<div class="cartao srv" role="button" tabindex="0" data-servico="${s.id}" style="--cor:${esc(s.cor)};--d:${i}" data-surge>
+      <span class="srv__n">${String(i + 1).padStart(2, '0')}</span>
+      <div class="srv__txt">${t(`servicos.${i}.nome`, 'h3', 'srv__nome')}${t(`servicos.${i}.frase`, 'p', 'srv__frase')}</div>
+      <div class="srv__fotos" aria-hidden="true">${(s.mini || [s.capa]).filter(Boolean).slice(0, 3).map((src) => `<span><img src="${esc(src)}" alt="" loading="lazy"></span>`).join('')}</div>
+      <span class="srv__ir" aria-hidden="true">→</span></div>`).join('');
 
   // eventos
   const E = C.eventos; const msgEv = C.servicos.find((s) => s.id === 'eventos')?.msg || '';
@@ -278,7 +279,7 @@ function render() {
   $('.pacotes').innerHTML = `${cab('03', 'pacotes', 'o valor sai no whats', 'pacotes.titulo', 'pacotes.sub')}
     <div class="pac__agenda">${!vazio(P.agenda) ? `<span class="pac__ponto"></span>${t('pacotes.agenda')}` : t('pacotes.agenda')}</div>
     <div class="pacs">${P.itens.map((p, i) => `<article class="pac" data-surge style="--d:${i};--pc:${esc(p.cor || cores[i % 4])}">
-      <div class="pac__foto${p.num ? ' pac__foto--duo' : ''}">${p.num ? `<span class="pac__num" aria-hidden="true">${esc(p.num)}</span>` : ''}${p.foto && !vazio(p.foto) ? `<img src="${esc(p.foto)}" alt="" loading="lazy" data-img="pacotes.itens.${i}.foto">` : `<div class="pac__cor" style="background:${cores[i % 4]}" data-img="pacotes.itens.${i}.foto"><img src="media/logo/${bichos[i % 4]}.webp" alt=""></div>`}${p.selo && !vazio(p.selo) ? `<span class="pac__selo">${t(`pacotes.itens.${i}.selo`)}</span>` : ''}</div>
+      ${p.num ? `<div class="pac__topo"><span class="pac__num" aria-hidden="true">${esc(p.num)}</span></div>` : ''}<div class="pac__foto">${p.foto && !vazio(p.foto) ? `<img src="${esc(p.foto)}" alt="" loading="lazy" data-img="pacotes.itens.${i}.foto">` : `<div class="pac__cor" style="background:${cores[i % 4]}" data-img="pacotes.itens.${i}.foto"><img src="media/logo/${bichos[i % 4]}.webp" alt=""></div>`}${p.selo && !vazio(p.selo) ? `<span class="pac__selo">${t(`pacotes.itens.${i}.selo`)}</span>` : ''}</div>
       ${t(`pacotes.itens.${i}.nome`, 'h3')}${t(`pacotes.itens.${i}.meta`, 'p', 'pac__meta')}${p.ideal ? `<p class="pac__ideal"><b>ideal pra</b> ${t(`pacotes.itens.${i}.ideal`)}</p>` : ''}
       <ul>${p.inclui.map((x, j) => `<li>${t(`pacotes.itens.${i}.inclui.${j}`)}</li>`).join('')}</ul>
       <button type="button" class="btn" data-orcamento data-servico="${esc(p.servico || '')}"><i></i>${esc(p.botao || 'pedir orçamento')}</button></article>`).join('')}</div>
