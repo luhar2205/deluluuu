@@ -21,17 +21,19 @@ Em **Listas e dados → Música**, cola o link da música do Spotify (`open.spot
 ## Orçamento → WhatsApp (+ planilha/CRM opcional)
 O botão "quero saber o valor" abre um passo a passo que monta a mensagem e abre o WhatsApp.
 Pra cada pedido também cair numa planilha do Google:
-1. Cria uma planilha no Google Sheets → **Extensões → Apps Script** → cola:
+1. Abre a planilha **Delulu · pedidos** → **Extensões → Apps Script** → apaga tudo e cola:
 ```js
 function doPost(e) {
   const d = JSON.parse(e.postData.contents);
   const aba = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  if (aba.getLastRow() === 0) aba.appendRow(['quando','nome','servico','evento','data','local','horas','detalhes','status']);
-  aba.appendRow([d.quando, d.nome, d.servico, d.evento, d.data, d.local, d.horas, d.obs, 'novo']);
+  // código | nome | @ ou whats | serviço | data do evento | cidade | valor | status | último contato | canal | detalhes
+  aba.appendRow([d.codigo, d.nome || '', '', d.servico || '', d.data || '', d.cidade || '', '',
+    'novo', new Date(d.quando), d.canal || '',
+    [d.evento, d.horario, d.horas, d.locais, d.obs].filter(Boolean).join(' · ')]);
   return ContentService.createTextOutput('ok');
 }
 ```
-2. **Implantar → Nova implantação → App da Web**, executar como você, acesso "Qualquer pessoa" → copia a URL.
+2. **Implantar → Nova implantação → App da Web**. Executar como: **eu**. Quem pode acessar: **qualquer pessoa**. Copia a URL que termina em `/exec`.
 3. Cola a URL em **Listas e dados → Contato → crm_webhook**.
 
 ## Sons
