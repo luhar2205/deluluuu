@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>painel de orçamentos · the delulu labs</title>
+<link rel="icon" href="media/logo/fada-rosa.webp">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --papel: #F3F2EE; --tinta: #0F0F10; --verde: #00FF01; --cinza: #6B6A66; --linha: rgba(15,15,16,.14); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 16px/1.45 'Bricolage', system-ui, sans-serif; padding: 18px 14px 90px; }
+  main { max-width: 980px; margin: 0 auto; display: grid; gap: 16px; }
+  h1 { font: 800 clamp(32px, 6vw, 56px)/.95 'Bricolage'; font-stretch: 80%; letter-spacing: -.035em; margin: 0; display: flex; gap: 10px; align-items: center; }
+  h1 img { width: 120px; }
+  h2 { font: 700 20px 'Bricolage'; margin: 0; }
+  .card { background: #fff; border-radius: 20px; padding: 16px; box-shadow: 0 0 0 1px var(--linha); display: grid; gap: 12px; }
+  .etq { font: 500 11px 'Geist Mono', monospace; text-transform: uppercase; letter-spacing: .06em; color: var(--cinza); }
+  input, select, textarea { font: inherit; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--tinta); background: #fff; width: 100%; }
+  textarea { min-height: 120px; resize: vertical; }
+  button { font: 600 15px 'Bricolage'; padding: 11px 16px; border-radius: 99px; border: 0; background: var(--tinta); color: var(--papel); cursor: pointer; }
+  button.linha { background: none; color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+  button.verde { background: var(--verde); color: var(--tinta); }
+  button.mini { padding: 6px 10px; font-size: 13px; }
+  .lin { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  label { display: grid; gap: 4px; font-size: 13px; color: var(--cinza); }
+  .abas { display: flex; gap: 6px; flex-wrap: wrap; }
+  .abas button[aria-selected="true"] { background: var(--verde); color: var(--tinta); }
+  .abas button[aria-selected="false"] { background: #fff; color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--linha); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  td, th { padding: 9px 6px; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: top; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.total td { font: 800 22px 'Bricolage'; border: 0; }
+  .grande { font: 800 clamp(40px, 8vw, 64px)/1 'Bricolage'; font-stretch: 80%; letter-spacing: -.03em; }
+  .resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .resumo div { background: var(--papel); border-radius: 14px; padding: 12px; }
+  .resumo b { display: block; font: 800 26px 'Bricolage'; }
+  .st { font: 600 12px 'Geist Mono', monospace; padding: 4px 8px; border-radius: 99px; background: var(--papel); }
+  .st.fechado { background: var(--verde); } .st.perdido { background: #ffd2d2; } .st.negociando { background: #fff2a8; }
+  pre { white-space: pre-wrap; background: var(--papel); border-radius: 14px; padding: 12px; margin: 0; font: 400 15px/1.5 'Bricolage'; }
+  #aviso { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; background: var(--tinta); color: #fff; padding: 12px 18px; border-radius: 99px; opacity: 0; transition: .3s; pointer-events: none; z-index: 9; }
+  #aviso.on { opacity: 1; }
+  #portao { position: fixed; inset: 0; background: var(--papel); display: grid; place-items: center; z-index: 10; }
+  #portao form { display: grid; gap: 10px; width: min(320px, 90vw); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="portao"><form><h2>painel do Harley</h2><input type="password" inputmode="numeric" placeholder="senha" required autofocus><button>entrar</button></form></div>
+<main>
+  <h1><img src="media/logo/logo-completo.webp" alt="">painel</h1>
+  <p class="etq">tudo aqui fica salvo só neste navegador. nenhum valor aparece no site.</p>
+  <div class="abas" role="tablist"><button data-aba="novo" aria-selected="true">novo orçamento</button><button data-aba="pedidos" aria-selected="false">pedidos</button><button data-aba="precos" aria-selected="false">meus preços</button></div>
+
+  <section data-painel="novo" class="card">
+    <h2>1. cola a mensagem que chegou no whats</h2>
+    <textarea id="colar" placeholder="cola aqui a mensagem com o *Pedido DL-…*"></textarea>
+    <div class="lin"><button id="ler" class="verde">ler pedido</button><button id="limpar" class="linha">começar do zero</button></div>
+    <h2>2. confere e ajusta</h2>
+    <div class="grade">
+      <label>código<input id="f-codigo"></label>
+      <label>nome<input id="f-nome"></label>
+      <label>serviço<select id="f-servico"></select></label>
+      <label>evento<input id="f-evento"></label>
+      <label>data<input id="f-data"></label>
+      <label>horário<input id="f-horario"></label>
+      <label>cobertura (horas)<select id="f-horas"><option value="2">2 horas</option><option value="4" selected>4 horas</option></select></label>
+      <label>horas extras<input id="f-extra" type="number" min="0" value="0"></label>
+      <label>cidade<select id="f-cidade"></select></label>
+      <label>dois locais?<select id="f-locais"><option value="0">não</option><option value="1">sim</option></select></label>
+      <label>pagamento<select id="f-pag"><option value="pix">Pix ou dinheiro</option><option value="cartao">cartão (com taxa)</option></select></label>
+      <label>desconto (R$)<input id="f-desc" type="number" min="0" value="0"></label>
+    </div>
+    <div><span class="etq">adicionais</span><div id="adds" class="grade" style="margin-top:6px"></div><button id="add" class="linha mini" style="margin-top:8px">+ adicional (ex.: convite, gravação extra)</button></div>
+    <h2>3. valor</h2>
+    <table id="conta"></table>
+    <div class="lin"><button id="copiar" class="verde">copiar resposta pro cliente</button><button id="salvar">salvar pedido</button></div>
+    <pre id="resposta"></pre>
+  </section>
+
+  <section data-painel="pedidos" class="card" hidden>
+    <div class="resumo" id="resumo"></div>
+    <table id="lista"></table>
+    <div class="lin"><button id="csv" class="linha">baixar planilha (CSV)</button></div>
+  </section>
+
+  <section data-painel="precos" class="card" hidden>
+    <p>Esses são os valores de partida. Muda à vontade: o painel recalcula tudo na hora.</p>
+    <div id="precos" class="grade"></div>
+    <div class="lin"><button id="restaurar" class="linha">voltar pros valores sugeridos</button></div>
+  </section>
+</main>
+<div id="aviso"></div>
+<script>
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const SENHA = '15028022d1dfe1b8f067ac5d47398fedff3ba7fe4de703d3bf683b3959cf7f20';
+const KP = 'delulu-precos-v1', KL = 'delulu-pedidos-v1';
+const SUGERIDO = {
+  'evento 2 horas': 280, 'evento 4 horas': 450, 'hora extra': 80,
+  'Uber ida e volta · Cariacica': 30, 'Uber ida e volta · Vitória': 40, 'Uber ida e volta · Vila Velha': 40, 'Uber ida e volta · Serra': 60, 'Uber ida e volta · Viana': 40, 'Uber ida e volta · Guarapari': 120,
+  'segundo local (igreja + festa)': 20, 'taxa do cartão (%)': 5, 'sinal (%)': 25,
+  'social media mensal (8 entregas)': 450, 'setup do perfil + visita de gravação': 300,
+  'logo + brand book': 450, 'convite ou flyer': 120, 'convite interativo (site)': 250, 'fotografia publicitária (base)': 300,
+};
+const SERVICOS = { 'foto e vídeo de evento': 'evento', 'social media': 'social media mensal (8 entregas)', 'logo e identidade': 'logo + brand book', 'convite, flyer ou motion': 'convite ou flyer', 'fotografia publicitária': 'fotografia publicitária (base)', 'ainda não sei, me ajuda': '' };
+const CIDADES = ['Cariacica', 'Vitória', 'Vila Velha', 'Serra', 'Viana', 'Guarapari', 'outra cidade'];
+let P = { ...SUGERIDO, ...JSON.parse(localStorage.getItem(KP) || '{}') };
+let adds = [];
+const brl = (v) => (Math.round(v * 100) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const aviso = (m) => { const a = $('#aviso'); a.textContent = m; a.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('on'), 2400); };
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// senha (mesma do modo edição)
+async function hash(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('delulu:' + t)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
+if (sessionStorage.getItem('delulu-ed') === '1') $('#portao').hidden = true;
+$('#portao form').onsubmit = async (e) => { e.preventDefault(); const i = $('#portao input'); if (await hash(i.value) === SENHA) { sessionStorage.setItem('delulu-ed', '1'); $('#portao').hidden = true; } else { i.value = ''; aviso('senha errada'); } };
+
+$('#f-servico').innerHTML = Object.keys(SERVICOS).map((s) => `<option>${s}</option>`).join('');
+$('#f-cidade').innerHTML = CIDADES.map((c) => `<option>${c}</option>`).join('');
+
+function ler() {
+  const t = $('#colar').value; const pega = (r) => (t.match(new RegExp('•\\s*' + r + ':\\s*(.+)', 'i')) || [])[1]?.trim() || '';
+  $('#f-codigo').value = (t.match(/DL-[A-Z0-9]+/) || [''])[0];
+  $('#f-nome').value = pega('Nome'); $('#f-evento').value = pega('Evento'); $('#f-data').value = pega('Data'); $('#f-horario').value = pega('Horário');
+  const serv = pega('Serviço'); if (serv) $('#f-servico').value = Object.keys(SERVICOS).find((s) => s === serv.toLowerCase()) || 'ainda não sei, me ajuda';
+  const cob = pega('Cobertura'); $('#f-horas').value = /2/.test(cob) ? '2' : '4'; $('#f-extra').value = /mais de 4/.test(cob) ? 1 : 0;
+  const cid = pega('Cidade'); $('#f-cidade').value = CIDADES.find((c) => c.toLowerCase() === cid.toLowerCase()) || (cid ? 'outra cidade' : 'Cariacica');
+  $('#f-locais').value = /dois|não/i.test(pega('Locais')) ? '1' : '0';
+  calcular(); aviso('pedido lido ✦ confere os campos');
+}
+function itens() {
+  const serv = $('#f-servico').value, L = [];
+  if (serv === 'foto e vídeo de evento') {
+    const h = $('#f-horas').value; L.push([`cobertura de ${h} horas`, P[`evento ${h} horas`]]);
+    const ex = +$('#f-extra').value || 0; if (ex) L.push([`${ex} hora(s) extra`, ex * P['hora extra']]);
+  } else if (SERVICOS[serv]) L.push([serv, P[SERVICOS[serv]]]);
+  const cid = $('#f-cidade').value; if (cid !== 'outra cidade' && P[`Uber ida e volta · ${cid}`] != null && (serv === 'foto e vídeo de evento' || serv === 'fotografia publicitária')) L.push([`deslocamento · ${cid}`, P[`Uber ida e volta · ${cid}`]]);
+  if ($('#f-locais').value === '1') L.push(['segundo local', P['segundo local (igreja + festa)']]);
+  adds.forEach((a) => a.nome && L.push([a.nome, +a.valor || 0]));
+  return L;
+}
+function calcular() {
+  const L = itens(); let sub = L.reduce((s, [, v]) => s + v, 0); const desc = +$('#f-desc').value || 0; sub -= desc;
+  const taxa = $('#f-pag').value === 'cartao' ? sub * P['taxa do cartão (%)'] / 100 : 0; const total = sub + taxa; const sinal = total * P['sinal (%)'] / 100;
+  const outra = $('#f-cidade').value === 'outra cidade';
+  $('#conta').innerHTML = L.map(([n, v]) => `<tr><td>${esc(n)}</td><td class="num">${brl(v)}</td></tr>`).join('') + (desc ? `<tr><td>desconto</td><td class="num">− ${brl(desc)}</td></tr>` : '') + (taxa ? `<tr><td>taxa do cartão</td><td class="num">${brl(taxa)}</td></tr>` : '') + (outra ? '<tr><td colspan="2"><b>outra cidade:</b> soma o deslocamento num adicional</td></tr>' : '') + `<tr class="total"><td>total</td><td class="num">${brl(total)}</td></tr><tr><td>sinal (${P['sinal (%)']}%) pra reservar</td><td class="num">${brl(sinal)}</td></tr><tr><td>restante no dia</td><td class="num">${brl(total - sinal)}</td></tr>`;
+  $('#resposta').textContent = resposta(L, total, sinal);
+  return { total, sinal };
+}
+function resposta(L, total, sinal) {
+  const nome = $('#f-nome').value || ''; const serv = $('#f-servico').value; const ev = serv === 'foto e vídeo de evento';
+  return [`Oi${nome ? ' ' + nome : ''}! ✨ Aqui é o Harley, do the delulu labs.`, '', `*Orçamento ${$('#f-codigo').value || ''}*`, ...L.map(([n, v]) => `• ${n}: ${brl(v)}`), `*Total: ${brl(total)}*`, '',
+    ev ? 'Você recebe as fotos selecionadas e tratadas (no fim da festa ou até a manhã seguinte) e dois vídeos de até 1 min, em até 2 dias, tudo no Google Drive.' : null,
+    `Pra reservar ${ev ? 'a data' : 'e começar'}: sinal de ${P['sinal (%)']}% (${brl(sinal)}) no Pix. O resto pode ser no Pix, dinheiro ou cartão.`, 'Te mando o contrato assim que confirmar. Bora? 💚'].filter((x) => x !== null).join('\n');
+}
+function desenharAdds() { $('#adds').innerHTML = adds.map((a, i) => `<label>adicional<input data-a="${i}" data-c="nome" value="${esc(a.nome)}" placeholder="nome"></label><label>valor<input data-a="${i}" data-c="valor" type="number" value="${esc(a.valor)}"></label>`).join(''); }
+$('#adds').addEventListener('input', (e) => { const i = e.target.dataset.a; if (i == null) return; adds[i][e.target.dataset.c] = e.target.value; calcular(); });
+$('#add').onclick = () => { adds.push({ nome: '', valor: '' }); desenharAdds(); };
+$('#ler').onclick = ler;
+$('#limpar').onclick = () => { $('#colar').value = ''; $$('[data-painel="novo"] input').forEach((i) => (i.value = i.type === 'number' ? 0 : '')); adds = []; desenharAdds(); calcular(); };
+$$('[data-painel="novo"] input, [data-painel="novo"] select').forEach((el) => el.addEventListener('input', calcular));
+$('#copiar').onclick = async () => { try { await navigator.clipboard.writeText($('#resposta').textContent); aviso('resposta copiada ✦ cola no whats'); } catch { aviso('não deu pra copiar'); } };
+
+// pedidos
+const pedidos = () => JSON.parse(localStorage.getItem(KL) || '[]');
+const guardarPedidos = (l) => localStorage.setItem(KL, JSON.stringify(l));
+$('#salvar').onclick = () => {
+  const { total, sinal } = calcular(); const l = pedidos(); const cod = $('#f-codigo').value || 'DL-' + Date.now().toString(36).slice(-5).toUpperCase();
+  const p = { codigo: cod, nome: $('#f-nome').value, servico: $('#f-servico').value, data: $('#f-data').value, cidade: $('#f-cidade').value, total, sinal, status: 'negociando', quando: new Date().toISOString(), itens: itens(), msg: $('#colar').value };
+  const i = l.findIndex((x) => x.codigo === cod); if (i >= 0) { p.status = l[i].status; l[i] = p; } else l.unshift(p); guardarPedidos(l); aviso('pedido salvo'); desenharLista();
+};
+function desenharLista() {
+  const l = pedidos(); const soma = (st) => l.filter((x) => x.status === st).reduce((s, x) => s + x.total, 0);
+  $('#resumo').innerHTML = `<div><span class="etq">pedidos</span><b>${l.length}</b></div><div><span class="etq">fechados</span><b>${brl(soma('fechado'))}</b></div><div><span class="etq">negociando</span><b>${brl(soma('negociando'))}</b></div><div><span class="etq">taxa de fechamento</span><b>${l.length ? Math.round(l.filter((x) => x.status === 'fechado').length / l.length * 100) : 0}%</b></div>`;
+  $('#lista').innerHTML = '<tr><th>pedido</th><th>serviço</th><th>data · cidade</th><th class="num">total</th><th>status</th><th></th></tr>' + l.map((x, i) => `<tr><td><b>${esc(x.codigo)}</b><br>${esc(x.nome)}</td><td>${esc(x.servico)}</td><td>${esc(x.data)}<br>${esc(x.cidade)}</td><td class="num">${brl(x.total)}</td><td><select data-st="${i}">${['novo', 'negociando', 'fechado', 'perdido'].map((s) => `<option ${s === x.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td><td><button class="linha mini" data-abre="${i}">abrir</button> <button class="linha mini" data-apaga="${i}">✕</button></td></tr>`).join('');
+}
+$('#lista').addEventListener('change', (e) => { const i = e.target.dataset.st; if (i == null) return; const l = pedidos(); l[i].status = e.target.value; guardarPedidos(l); desenharLista(); });
+$('#lista').addEventListener('click', (e) => {
+  const a = e.target.dataset.abre, d = e.target.dataset.apaga; const l = pedidos();
+  if (d != null && confirm(`apagar o pedido ${l[d].codigo}?`)) { l.splice(d, 1); guardarPedidos(l); desenharLista(); }
+  if (a != null) { $('#colar').value = l[a].msg || ''; if (l[a].msg) ler(); $('#f-codigo').value = l[a].codigo; trocarAba('novo'); }
+});
+$('#csv').onclick = () => {
+  const l = pedidos(); const linhas = [['codigo', 'nome', 'servico', 'data', 'cidade', 'total', 'sinal', 'status', 'quando'], ...l.map((x) => [x.codigo, x.nome, x.servico, x.data, x.cidade, x.total.toFixed(2).replace('.', ','), x.sinal.toFixed(2).replace('.', ','), x.status, x.quando])];
+  const csv = linhas.map((r) => r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(';')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = 'pedidos-delulu-labs.csv'; a.click();
+};
+
+// preços
+function desenharPrecos() { $('#precos').innerHTML = Object.entries(P).map(([k, v]) => `<label>${esc(k)}<input type="number" data-p="${esc(k)}" value="${v}"></label>`).join(''); }
+$('#precos').addEventListener('input', (e) => { const k = e.target.dataset.p; if (!k) return; P[k] = +e.target.value || 0; localStorage.setItem(KP, JSON.stringify(P)); calcular(); });
+$('#restaurar').onclick = () => { if (!confirm('voltar todos os preços pros sugeridos?')) return; P = { ...SUGERIDO }; localStorage.removeItem(KP); desenharPrecos(); calcular(); };
+
+function trocarAba(id) { $$('[data-aba]').forEach((b) => b.setAttribute('aria-selected', b.dataset.aba === id)); $$('[data-painel]').forEach((p) => (p.hidden = p.dataset.painel !== id)); if (id === 'pedidos') desenharLista(); }
+$$('[data-aba]').forEach((b) => (b.onclick = () => trocarAba(b.dataset.aba)));
+desenharPrecos(); desenharAdds(); calcular();
+</script>
+</body>
+</html>

@@ -807,3 +807,9 @@ body.guia .madrinha { opacity: 1; }
 .musica span a { color: var(--verde); }
 .musica.pede-toque .musica__embed { position: relative; box-shadow: 0 0 0 3px var(--verde); animation: holofote 1.4s ease-in-out infinite; }
 .musica.pede-toque .musica__embed::before { content: 'toca no ▶ do vídeo pra soltar o som (o celular pede esse toque)'; display: block; padding: 8px 10px; background: var(--verde); color: var(--tinta); font: 600 13px var(--txt); text-align: center; }
+.pacs { grid-template-columns: repeat(5, 1fr); gap: 18px; }
+@media (max-width: 1200px) { .pacs { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 800px) { .pacs { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .pacs { grid-template-columns: 1fr; } }
+.orc__aviso { background: #fff2a8; border-radius: 14px; padding: 12px 14px; font-weight: 600; }
+.orc input[type="date"] { min-height: 56px; }

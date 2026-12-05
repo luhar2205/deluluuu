@@ -255,7 +255,7 @@ function render() {
       <div class="pac__foto">${p.foto && !vazio(p.foto) ? `<img src="${esc(p.foto)}" alt="" loading="lazy" data-img="pacotes.itens.${i}.foto">` : `<div class="pac__cor" style="background:${cores[i % 4]}" data-img="pacotes.itens.${i}.foto"><img src="media/logo/${bichos[i % 4]}.webp" alt=""></div>`}${p.selo && !vazio(p.selo) ? `<span class="pac__selo">${t(`pacotes.itens.${i}.selo`)}</span>` : ''}</div>
       ${t(`pacotes.itens.${i}.nome`, 'h3')}${t(`pacotes.itens.${i}.meta`, 'p', 'pac__meta')}${p.ideal ? `<p class="pac__ideal"><b>ideal pra</b> ${t(`pacotes.itens.${i}.ideal`)}</p>` : ''}
       <ul>${p.inclui.map((x, j) => `<li>${t(`pacotes.itens.${i}.inclui.${j}`)}</li>`).join('')}</ul>
-      <button type="button" class="btn" data-orcamento data-servico="${esc(['foto e vídeo de evento', 'social media', 'logo e identidade', 'convite, flyer ou motion'][i] || '')}"><i></i>${esc(p.botao || 'quero saber o valor')}</button></article>`).join('')}</div>
+      <button type="button" class="btn" data-orcamento data-servico="${esc(p.servico || '')}"><i></i>${esc(p.botao || 'pedir orçamento')}</button></article>`).join('')}</div>
     <ul class="confianca">${(P.confianca || []).map((c, i) => `<li style="--k:${i}">${t(`pacotes.confianca.${i}`)}</li>`).join('')}</ul>`;
 
   // trabalhos (mosaico estilo pinterest)
@@ -292,6 +292,7 @@ function render() {
 
   // depoimentos
   const tw = C.depoimentos.itens.map((d, i) => `<article class="tweet"><div class="tweet__quem"><div class="tweet__foto">${d.foto && !vazio(d.foto) ? `<img src="${esc(d.foto)}" alt="" data-img="depoimentos.itens.${i}.foto">` : `<span data-img="depoimentos.itens.${i}.foto" style="display:block;width:100%;height:100%"></span>`}</div><div>${t(`depoimentos.itens.${i}.nome`, 'b')}${t(`depoimentos.itens.${i}.arroba`, 'small')}</div></div>${t(`depoimentos.itens.${i}.texto`, 'p')}</article>`).join('');
+  $('.depo').hidden = !!C.depoimentos.oculto && !editor.ativo;
   $('.depo').innerHTML = `${cab('08', 'depoimentos', 'passa o mouse pra parar', 'depoimentos.titulo', 'depoimentos.sub')}<div class="tweets">${tw}${tw.replace(/data-k="[^"]*"/g, '')}</div>`;
 
   // instagram
@@ -394,7 +395,7 @@ function abrirSala(id, ev, historico = true) {
       ${t(`servicos.${i}.frase`, 'p', 'sala__frase')}
       <h3 data-entra>pra quem é</h3><ul class="chips" data-entra>${s.para.map((p, j) => `<li>${t(`servicos.${i}.para.${j}`)}</li>`).join('')}</ul>
       <h3 data-entra>o que você recebe</h3><ol class="lista" data-entra>${s.recebe.map((p, j) => `<li>${t(`servicos.${i}.recebe.${j}`)}</li>`).join('')}</ol>
-      <div class="sala__btns" data-entra><button type="button" class="btn" data-orcamento data-servico="${esc(s.nome)}"><i></i>quero saber o valor</button><a class="btn btn--linha" data-whats data-msg="${esc(s.msg)}" href="#contato">falar no whats</a></div>
+      <div class="sala__btns" data-entra><button type="button" class="btn" data-orcamento data-servico="${esc(s.nome)}"><i></i>${s.id === 'eventos' ? 'consultar minha data' : 'pedir orçamento'}</button><a class="btn btn--linha" data-whats data-msg="${esc(s.msg)}" href="#contato">falar no whats</a></div>
     </div>${s.id === 'fotografia' ? `<div class="sala__parede" data-entra>${parede()}</div>` : ''}<div class="sala__galeria"${s.id === 'fotografia' ? ' hidden' : ''}>${s.galeria.map((g, j) => `<figure data-entra style="transition-delay:${120 + j * 70}ms">${g.src && !vazio(g.src) ? `<button type="button" data-luz-sala="${j}"><img src="${esc(g.src)}" alt="${esc(g.legenda)}" loading="lazy" data-img="servicos.${i}.galeria.${j}.src"></button>` : `<button type="button" tabindex="-1">${im(`servicos.${i}.galeria.${j}.src`, g.legenda)}</button>`}<figcaption>${t(`servicos.${i}.galeria.${j}.legenda`)}</figcaption></figure>`).join('')}</div></div>`;
   sala.hidden = false; sala.classList.remove('fechando'); sala.scrollTop = 0;
   requestAnimationFrame(() => requestAnimationFrame(() => sala.classList.add('abrindo')));
@@ -559,7 +560,7 @@ function rolagem() {
   function aoRolar() {
     const y = scrollY, H = innerHeight; $('.previa')?.classList.remove('mostra');
     keynote.atualizar();
-    let s = 'inicio'; secoes().forEach((x) => { if (x.getBoundingClientRect().top < H * .45) s = x.dataset.fala; }); ilha.secao(s);
+    let s = 'inicio'; secoes().forEach((x) => { if (!x.hidden && x.getBoundingClientRect().top < H * .45) s = x.dataset.fala; }); ilha.secao(s);
     const sob = document.elementFromPoint(innerWidth / 2, 40); document.body.classList.toggle('escuro-ativo', !!sob?.closest?.('.escuro, .keynote'));
     const p = clamp(y / H, 0, 1);
     if (!RM) { palco.style.transform = `translateY(${(-p * 90).toFixed(1)}px) scale(${(1 - p * .14).toFixed(3)})`; palco.style.opacity = (1 - p * .7).toFixed(3); }
@@ -720,6 +721,8 @@ const guia = (() => {
   function falarAlto(txt, chave) {
     audio?.pause(); voz.calar(); if (!som.ligado) return;
     const arq = chave && C.fada?.audios?.[chave];
+    const temGravadas = Object.values(C.fada?.audios || {}).some((x) => x && !vazio(x));
+    if (!(arq && !vazio(arq)) && temGravadas) return; // sem gravação dessa fala: só a legenda, nada de voz robótica
     if (arq && !vazio(arq)) { audio = new Audio(arq); audio.onplay = () => som.abaixar(.03); audio.onended = () => som.abaixar(.09); audio.play().catch(() => voz.falar(txt)); }
     else voz.falar(txt);
   }
@@ -732,6 +735,7 @@ const guia = (() => {
   const quieta = () => localStorage.getItem(QUIETA) === '1';
   const unicas = new Set(); // falas de evento: uma vez por visita
   function chave(k, { alvo, escopo, sempre = false } = {}) {
+    if (/^orcamento_/.test(k) && innerWidth < 760) return 0; // no celular o balão cobriria o botão do whats
     if (!sempre && /^(sala_|trofeu_|orcamento_|parado)/.test(k)) { if (unicas.has(k) || quieta()) return 0; unicas.add(k); }
     const txt = C.fada?.falas?.[k]; if (!txt || vazio(txt)) return 0;
     const sel = alvo || C.fada.alvos?.[k]; const el = sel ? $(sel, escopo || document) : null;
@@ -783,13 +787,18 @@ function ir(alvo) { const el = $(alvo); if (!el) return; lenis ? lenis.scrollTo(
 /* ================= ORÇAMENTO GUIADO → WHATSAPP (+ planilha opcional) ================= */
 const orcamento = (() => {
   const caixa = $('.orc__caixa'), dlg = $('#orc'); let passo = 0, resp = {};
-  const perguntas = () => C.orcamento.perguntas.filter((q) => !(q.id === 'horas' && resp.servico && !/evento/.test(resp.servico)) && !(q.id === 'evento' && resp.servico && /social|logo|fotografia/.test(resp.servico)));
-  function abrir(pre = {}) { resp = { ...pre }; passo = pre.servico ? 1 : 0; dlg.hidden = false; lenis?.stop(); desenhar(); som.tocar('abre', { vol: .5 }); guia.esconder(); setTimeout(() => guia.chave('orcamento_abre', { alvo: '.orc__caixa h3' }), 500); }
+  const ehEvento = () => /evento/.test(resp.servico || '');
+  const perguntas = () => C.orcamento.perguntas.filter((q) => q.so !== 'evento' || ehEvento());
+  const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  const dataBonita = (v) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); if (!m) return v; const d = new Date(+m[1], +m[2] - 1, +m[3]); return `${m[3]}/${m[2]}/${m[1]} (${DIAS[d.getDay()]})`; };
+  const diaUtil = (v) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); if (!m) return false; const d = new Date(+m[1], +m[2] - 1, +m[3]).getDay(); return d > 0 && d < 6; };
+  let codigo = '';
+  function abrir(pre = {}) { resp = { ...pre }; passo = pre.servico ? 1 : 0; codigo = 'DL-' + Date.now().toString(36).slice(-5).toUpperCase(); dlg.hidden = false; lenis?.stop(); desenhar(); som.tocar('abre', { vol: .5 }); guia.esconder(); setTimeout(() => guia.chave('orcamento_abre', { alvo: '.orc__caixa h3' }), 500); }
   function fechar() { dlg.hidden = true; if (!salaAberta) lenis?.start(); }
   function mensagem() {
-    const L = [`Oi Harley! ✨ Vim pelo site do the delulu labs e queria um orçamento.`, ``, `*Pedido de orçamento*`];
-    const rot = { servico: 'Serviço', evento: 'Evento/projeto', data: 'Data', local: 'Local', horas: 'Duração', nome: 'Nome', obs: 'Detalhes' };
-    Object.entries(rot).forEach(([k, r]) => { if (resp[k]) L.push(`• ${r}: ${resp[k]}`); });
+    const L = [`Oi Harley! ✨ Vim pelo site do the delulu labs e queria um orçamento.`, ``, `*Pedido ${codigo}*`];
+    const rot = { servico: 'Serviço', evento: 'Evento', data: 'Data', horario: 'Horário', horas: 'Cobertura', cidade: 'Cidade', locais: 'Locais', nome: 'Nome', obs: 'Detalhes' };
+    Object.entries(rot).forEach(([k, r]) => { if (resp[k]) L.push(`• ${r}: ${k === 'data' ? dataBonita(resp[k]) : resp[k]}`); });
     L.push('', 'Fico no aguardo! 💚'); return L.join('\n');
   }
   function desenhar() {
@@ -800,11 +809,13 @@ const orcamento = (() => {
       <span class="etq" style="color:var(--cinza)">${fim ? 'tudo certo' : `pergunta ${passo + 1} de ${qs.length}`}</span>
       <div class="orc__barra"><i style="width:${fim ? 100 : pct}%"></i></div>
       ${passo === 0 && !fim ? `<p id="orc-t" style="font:700 15px var(--tit);color:var(--cinza)">${esc(C.orcamento.sub)}</p>` : ''}
-      ${fim ? `<h3 id="orc-t">${esc(C.orcamento.fim)}</h3><pre>${esc(mensagem())}</pre>
-        <div class="orc__nav"><button type="button" class="btn btn--linha" data-orc="volta">← voltar</button><button type="button" class="btn btn--whats" data-orc="enviar"><i></i>mandar no whats</button></div>`
+      ${fim ? `<h3 id="orc-t">${esc(C.orcamento.fim)}</h3>${ehEvento() && diaUtil(resp.data) && resp.horario !== 'noite' ? `<p class="orc__aviso">${esc(C.orcamento.aviso_dia || '')}</p>` : ''}<pre>${esc(mensagem())}</pre>
+        <p style="font-size:14px;color:var(--cinza)">vai abrir o WhatsApp com essa mensagem pronta. é só tocar em enviar.</p>
+        <div class="orc__nav"><button type="button" class="btn btn--linha" data-orc="volta">← voltar</button><button type="button" class="btn btn--whats" data-orc="enviar"><i></i>enviar no whats</button></div>`
       : `<h3>${esc(q.p)}</h3>${q.tipo === 'opcoes' ? `<div class="orc__ops">${q.opcoes.map((o) => `<button type="button" data-opc="${esc(o)}">${esc(o)}</button>`).join('')}</div>`
+        : q.tipo === 'data' ? `<input type="date" data-campo value="${esc(resp[q.id] || '')}" min="${new Date().toISOString().slice(0, 10)}"><p style="font-size:14px;color:var(--cinza)">${esc(q.dica || '')}</p>`
         : `<input type="text" data-campo placeholder="${esc(q.dica || '')}" value="${esc(resp[q.id] || '')}" enterkeyhint="next">`}
-        <div class="orc__nav">${passo > 0 ? '<button type="button" class="btn btn--linha" data-orc="volta">← voltar</button>' : '<span></span>'}${q.tipo === 'texto' ? `<button type="button" class="btn" data-orc="prox"><i></i>${q.id === 'obs' ? 'ver resumo' : 'próximo'}</button>` : ''}</div>`}`;
+        <div class="orc__nav">${passo > 0 ? '<button type="button" class="btn btn--linha" data-orc="volta">← voltar</button>' : '<span></span>'}${q.tipo !== 'opcoes' ? `<button type="button" class="btn" data-orc="prox"><i></i>${q.id === 'obs' ? 'ver resumo' : q.tipo === 'data' && !resp[q.id] ? 'próximo (ou pular)' : 'próximo'}</button>` : ''}</div>`}`;
     const i = $('[data-campo]', caixa); i?.focus();
     i?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); proximo(); } });
   }
