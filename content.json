@@ -6,13 +6,12 @@
   "contato": {
     "whatsapp": "[preencher: DDD + número, só números. ex.: 27999999999]",
     "email": "[preencher: seu e-mail]",
-    "instagram": "https://instagram.com/thedelululabs",
+    "instagram": "[preencher: link do insta profissional (delulu labs)]",
     "tiktok": "[preencher: link do tiktok]",
     "linkedin": "[preencher: link do linkedin]",
     "msg_padrao": "Oi Harley! Vim pelo site e queria um orçamento :)",
-    "instagram_pessoal": "https://instagram.com/harleycomh",
-    "crm_webhook": "",
-    "direct": "https://ig.me/m/thedelululabs"
+    "instagram_pessoal": "[preencher: link do insta pessoal]",
+    "crm_webhook": "https://script.google.com/macros/s/AKfycbxWDiSMRVzxtA687cl0R4dllZCTc4bSq_XV4S5eBv7-ORkubBMOFPWMkpOIfobdKxH_yw/exec"
   },
   "portao": {
     "titulo": "the delulu labs",
@@ -785,7 +784,7 @@
   "faq": [
     {
       "p": "quanto custa?",
-      "r": "depende da cidade, da data e de quanto tempo de cobertura. responde o orçamento aqui no site e eu te passo o valor certinho no direct ou no whats."
+      "r": "depende da cidade, da data e de quanto tempo de cobertura. responde o orçamento aqui no site e eu te passo o valor certinho no whats."
     },
     {
       "p": "quando eu recebo as fotos e os vídeos?",
@@ -1034,7 +1033,7 @@
     "perfis": [
       {
         "tipo": "profissional",
-        "arroba": "@thedelululabs",
+        "arroba": "[@delululabs]",
         "nome": "the delulu labs",
         "bio": "filmmaker, foto, social media e design ✦",
         "link_chave": "instagram",
@@ -1051,7 +1050,7 @@
       },
       {
         "tipo": "pessoal",
-        "arroba": "@harleycomh",
+        "arroba": "[@seuinsta]",
         "nome": "Harley Luiz",
         "bio": "[preencher: bio do pessoal]",
         "link_chave": "instagram_pessoal",
@@ -1168,7 +1167,7 @@
         "dica": "opcional: tema, número de convidados, referências..."
       }
     ],
-    "fim": "prontinho! escolhe por onde mandar.",
+    "fim": "prontinho! agora é só enviar no whats.",
     "aviso_dia": "nos dias de semana eu só consigo cobrir eventos à noite. manda mesmo assim que a gente vê!"
   }
 }
