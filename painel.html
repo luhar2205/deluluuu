@@ -96,13 +96,13 @@
 <script>
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const SENHA = '15028022d1dfe1b8f067ac5d47398fedff3ba7fe4de703d3bf683b3959cf7f20';
-const KP = 'delulu-precos-v1', KL = 'delulu-pedidos-v1';
+const KP = 'delulu-precos-v2', KL = 'delulu-pedidos-v1';
 const SUGERIDO = {
-  'evento 2 horas': 280, 'evento 4 horas': 450, 'hora extra': 80,
-  'Uber ida e volta · Cariacica': 30, 'Uber ida e volta · Vitória': 40, 'Uber ida e volta · Vila Velha': 40, 'Uber ida e volta · Serra': 60, 'Uber ida e volta · Viana': 40, 'Uber ida e volta · Guarapari': 120,
+  'evento 2 horas': 180, 'evento 4 horas': 380, 'hora extra': 60,
+  'Uber ida e volta · Cariacica': 0, 'Uber ida e volta · Vitória': 20, 'Uber ida e volta · Vila Velha': 20, 'Uber ida e volta · Serra': 30, 'Uber ida e volta · Viana': 20, 'Uber ida e volta · Guarapari': 55,
   'segundo local (igreja + festa)': 20, 'taxa do cartão (%)': 5, 'sinal (%)': 25,
-  'social media mensal (8 entregas)': 450, 'setup do perfil + visita de gravação': 300,
-  'logo + brand book': 450, 'convite ou flyer': 120, 'convite interativo (site)': 250, 'fotografia publicitária (base)': 300,
+  'social media mensal (8 entregas)': 400, 'setup do perfil + visita de gravação': 150,
+  'logo + brand book': 450, 'convite ou flyer': 80, 'convite interativo (site)': 200, 'fotografia publicitária (base)': 250,
 };
 const SERVICOS = { 'foto e vídeo de evento': 'evento', 'social media': 'social media mensal (8 entregas)', 'logo e identidade': 'logo + brand book', 'convite, flyer ou motion': 'convite ou flyer', 'fotografia publicitária': 'fotografia publicitária (base)', 'ainda não sei, me ajuda': '' };
 const CIDADES = ['Cariacica', 'Vitória', 'Vila Velha', 'Serra', 'Viana', 'Guarapari', 'outra cidade'];
