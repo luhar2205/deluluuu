@@ -54,7 +54,14 @@ export function ligar(api) {
     if (!localStorage.getItem(TOKEN)) { pedirToken(); return; }
     if (publicando) { clearTimeout(pubT); pubT = setTimeout(publicar, 1500); return; }
     publicando = true; status('publicando…');
-    try { await subirArquivo('content.json', b64(JSON.stringify(api.C(), null, 2)), 'Atualiza conteúdo pelo modo edição'); localStorage.removeItem(api.RASCUNHO); status('publicado ✓ o site atualiza em ~1 minuto'); api.aviso('publicado no site ✦'); }
+    try {
+      // pega a versão mais nova do GitHub e põe só as tuas mudanças por cima (não apaga o que mudou por fora)
+      const atualGh = await gh('content.json?ref=main');
+      const remoto = atualGh ? JSON.parse(decodeURIComponent(escape(atob(atualGh.content.replace(/\n/g, ''))))) : api.C();
+      const final = api.mesclar(remoto, api.base(), api.C());
+      await gh('content.json', 'PUT', { message: 'Atualiza conteúdo pelo modo edição', content: b64(JSON.stringify(final, null, 2)), branch: 'main', ...(atualGh?.sha ? { sha: atualGh.sha } : {}) });
+      api.setC(final); api.setBase(structuredClone(final)); api.render();
+      localStorage.removeItem(api.RASCUNHO); status('publicado ✓ o site atualiza em ~1 minuto'); api.aviso('publicado no site ✦'); }
     catch (e) { status('não publicou: ' + e.message); api.aviso('não deu pra publicar. confere o token do GitHub'); }
     publicando = false;
   }

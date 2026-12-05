@@ -1,7 +1,7 @@
 {
   "meta": {
-    "titulo": "the delulu labs · Harley Luiz — filmmaker, fotografia, social media e design",
-    "descricao": "Foto e vídeo de evento, social media, logo, convites, flyers e fotografia publicitária. Harley Luiz · the delulu labs."
+    "titulo": "the delulu labs · foto e vídeo de evento, social media e design na Grande Vitória (ES)",
+    "descricao": "Harley Luiz fotografa e filma festas, casamentos e 15 anos na Grande Vitória, e cria social media, logo e convites. Orçamento em 1 minuto, resposta no direct ou no whats."
   },
   "contato": {
     "whatsapp": "27988847354",
@@ -11,7 +11,9 @@
     "linkedin": "https://www.linkedin.com/in/harley-luiz-125561343/",
     "msg_padrao": "Oi Harley! Vim pelo site e queria um orçamento :)",
     "instagram_pessoal": "https://www.instagram.com/harleycomh/",
-    "crm_webhook": "https://script.google.com/macros/s/AKfycbzH0N_tvcoMRwYztuGSxMqX5pz9BU-7Vm1NR4aXWT81wj5vnUIynvgV9lQnXgmo0LWYrA/exec"
+    "crm_webhook": "https://script.google.com/macros/s/AKfycbzH0N_tvcoMRwYztuGSxMqX5pz9BU-7Vm1NR4aXWT81wj5vnUIynvgV9lQnXgmo0LWYrA/exec",
+    "direct": "https://ig.me/m/thedelululabs",
+    "clarity": ""
   },
   "portao": {
     "titulo": "the delulu labs",
@@ -51,12 +53,12 @@
     "fotografia"
   ],
   "servicos_titulo": "do que você tá precisando?",
-  "servicos_sub": "toca no que você precisa: lá dentro tem o que vem, como funciona e o botão do orçamento.",
+  "servicos_sub": "toca no que você precisa. lá dentro: o que você recebe, como funciona e o orçamento em 1 minuto.",
   "servicos": [
     {
       "id": "eventos",
       "nome": "foto e vídeo de evento",
-      "frase": "eu fotografo e filmo seu evento. você recebe as fotos e dois vídeos prontos pra postar.",
+      "frase": "você aproveita a festa. eu entrego as fotos até a manhã seguinte e dois vídeos prontos pra postar.",
       "cor": "#00FF01",
       "capa": "",
       "para": [
@@ -99,7 +101,7 @@
     {
       "id": "social",
       "nome": "social media",
-      "frase": "eu planejo, crio as peças, escrevo as legendas e publico. você aprova antes de ir ao ar.",
+      "frase": "teu instagram andando sem você pensar nisso: eu planejo, crio, escrevo e publico. você só aprova.",
       "cor": "#C8B8FF",
       "capa": "",
       "para": [
@@ -140,7 +142,7 @@
     {
       "id": "marca",
       "nome": "logo e identidade",
-      "frase": "do estudo ao brand book: uma marca que é sua, não modelo pronto da internet.",
+      "frase": "marca com cara de marca: estudo, 3 a 4 propostas e brand book. nada de modelo pronto da internet.",
       "cor": "#FFE45C",
       "capa": "media/brasa.webp",
       "para": [
@@ -150,11 +152,12 @@
         "profissional autônomo"
       ],
       "recebe": [
-        "conversa e moodboard com as suas referências",
+        "briefing guiado com as suas referências (leva 5 minutos)",
         "3 a 4 propostas de logo",
         "até 3 rodadas de ajuste",
+        "5 a 6 versões: colorida, P&B e aplicações",
         "brand book com cores, fontes e usos",
-        "arquivos finais pra impressão e redes"
+        "arquivos editáveis (PSD) + templates pro instagram"
       ],
       "galeria": [
         {
@@ -180,7 +183,7 @@
     {
       "id": "design",
       "nome": "convite, flyer e motion",
-      "frase": "convite digital, flyer e arte animada. chega no grupo da família e todo mundo comenta.",
+      "frase": "o convite que chega no grupo da família e todo mundo comenta. digital, interativo ou pra imprimir.",
       "cor": "#FF9ED8",
       "capa": "",
       "para": [
@@ -221,7 +224,7 @@
     {
       "id": "fotografia",
       "nome": "fotografia publicitária",
-      "frase": "ensaio, produto e campanha com direção de cena. no celular ou com câmera alugada quando o projeto pede.",
+      "frase": "foto de produto, ensaio e campanha com direção de cena. o valor sai depois de entender o projeto.",
       "cor": "#9EE6FF",
       "capa": "media/foto-rembrandt.webp",
       "para": [
@@ -360,7 +363,7 @@
   },
   "pacotes": {
     "titulo": "pacotes",
-    "sub": "o valor depende da cidade, da data e da duração. responde o orçamento e eu te passo certinho no whats.",
+    "sub": "o valor depende da cidade, da data e da duração. monta teu pedido em 1 minuto e recebe o valor no direct ou no whats.",
     "itens": [
       {
         "nome": "evento 4 horas",
@@ -440,7 +443,7 @@
     ],
     "confianca": [
       "contrato em todo trabalho",
-      "sinal de 25% reserva a data",
+      "sinal garante tua data ou tua vaga",
       "Pix, dinheiro ou cartão",
       "entrega no Google Drive"
     ],
@@ -577,20 +580,20 @@
     "titulo": "como funciona",
     "passos": [
       {
-        "titulo": "responde o orçamento",
-        "texto": "conta o que você precisa, a data e a cidade. eu monto a mensagem e você só envia no whats."
+        "titulo": "monta teu pedido",
+        "texto": "1 minutinho de perguntas aqui no site. sai uma mensagem pronta com o teu código."
       },
       {
-        "titulo": "te passo o valor",
-        "texto": "respondo com o valor, o que tá incluso e o contrato. o sinal de 25% reserva a sua data."
+        "titulo": "recebe o valor",
+        "texto": "manda no direct ou no whats. eu respondo com o que tá incluso e o valor, sem enrolação."
       },
       {
-        "titulo": "eu faço acontecer",
-        "texto": "no dia, você só aproveita. câmera, luz, microfone e ideia ficam comigo."
+        "titulo": "fecha no whats",
+        "texto": "contrato e sinal pra garantir tua data ou vaga. se for marca, você preenche um briefing rapidinho."
       },
       {
         "titulo": "chega no seu Drive",
-        "texto": "fotos no fim da festa ou na manhã seguinte. os vídeos em até 2 dias."
+        "texto": "evento: fotos até a manhã seguinte e vídeos em até 2 dias. design: arquivos finais no Drive."
       }
     ]
   },
@@ -784,7 +787,11 @@
   "faq": [
     {
       "p": "quanto custa?",
-      "r": "depende da cidade, da data e de quanto tempo de cobertura. responde o orçamento aqui no site e eu te passo o valor certinho no whats."
+      "r": "depende do serviço, da cidade e da data. monta o pedido aqui no site (1 minuto) e eu te passo o valor certinho no direct ou no whats."
+    },
+    {
+      "p": "como eu garanto minha data?",
+      "r": "evento: com 25% de sinal. o resto até o dia, no Pix, dinheiro ou cartão (no cartão entra a taxa da maquininha)."
     },
     {
       "p": "quando eu recebo as fotos e os vídeos?",
@@ -803,16 +810,20 @@
       "r": "Cariacica, Vitória, Vila Velha, Serra, Viana e Guarapari, aos sábados, domingos e à noite. outras cidades e horários, sob consulta."
     },
     {
-      "p": "como reservo minha data?",
-      "r": "com um sinal de 25%. o resto pode ser no Pix, dinheiro ou cartão (no cartão entra a taxa da maquininha)."
+      "p": "o que eu preciso mandar pra fazer minha logo?",
+      "r": "só um briefing rapidinho: o que a marca faz, a personalidade dela e umas referências (pode ser uma pasta do Pinterest). leva uns 5 minutos."
     },
     {
-      "p": "tem contrato?",
-      "r": "tem sim, em todo trabalho. tudo combinado no papel."
+      "p": "como funciona o social media?",
+      "r": "todo mês: calendário, 6 artes ou carrosséis + 2 reels, legenda e publicação. você aprova antes de ir pro ar."
     },
     {
       "p": "quantas alterações posso pedir no logo ou no convite?",
       "r": "até 3 rodadas de ajuste. eu não sou chato com isso, mas é bom pra gente não se perder."
+    },
+    {
+      "p": "tem contrato?",
+      "r": "tem sim, em todo trabalho. tudo combinado no papel."
     },
     {
       "p": "não sei direito o que eu quero. e agora?",
@@ -821,7 +832,7 @@
   ],
   "fecho": {
     "titulo": "bora?",
-    "texto": "me chama, me conta a ideia e a gente faz acontecer.",
+    "texto": "me conta a ideia, mesmo bagunçada. eu respondo rapidinho e a gente faz acontecer.",
     "cta": "chamar no whats",
     "email_rotulo": "ou copia meu e-mail"
   },
@@ -840,9 +851,9 @@
       "sala_fotografia": "Fotografia publicitária! Gente, olha quanta foto passando... Clica em uma pra ver grandona!",
       "eventos": "Aqui é festa, meu bem! Você recebe as fotos e dois vídeos: um que faz a tia chorar e outro com a energia da festa.",
       "eventos_2": "Arrasta os vídeos pro lado com o dedo... e prepara o lencinho, viu?",
-      "pacotes": "O valor? Depende da cidade e da data. Clica em consultar minha data que a madrinha monta tudo pra você.",
-      "orcamento_abre": "Bibidi... bobidi... ORÇAMENTO! Responde aqui rapidinho que eu monto a mensagem pra você enviar no whats.",
-      "orcamento_fim": "Prontinho! Agora é só tocar em enviar no whats.",
+      "pacotes": "O valor? Depende da cidade e da data. Toca no botão que a madrinha monta tudo pra você.",
+      "orcamento_abre": "Bibidi... bobidi... ORÇAMENTO! Responde rapidinho que eu monto a mensagem pra você.",
+      "orcamento_fim": "Prontinho! Agora escolhe: direct ou whats.",
       "trabalhos": "Olha só as coisas que ele já fez! Filtra aqui em cima pelo que te interessa.",
       "trabalhos_2": "Clica em qualquer foto pra ver grande. Pode fuxicar... é pra isso mesmo!",
       "como": "Como funciona? Quatro passinhos e pronto! Até eu entendi... e olha que eu sou fada.",
@@ -1033,7 +1044,7 @@
     "perfis": [
       {
         "tipo": "profissional",
-        "arroba": "[@delululabs]",
+        "arroba": "@thedelululabs",
         "nome": "the delulu labs",
         "bio": "filmmaker, foto, social media e design ✦",
         "link_chave": "instagram",
@@ -1050,7 +1061,7 @@
       },
       {
         "tipo": "pessoal",
-        "arroba": "[@seuinsta]",
+        "arroba": "@harleycomh",
         "nome": "Harley Luiz",
         "bio": "[preencher: bio do pessoal]",
         "link_chave": "instagram_pessoal",
@@ -1070,7 +1081,7 @@
   },
   "orcamento": {
     "titulo": "bora montar seu orçamento?",
-    "sub": "responde aqui que eu monto a mensagem pra você enviar no whats.",
+    "sub": "responde rapidinho e eu monto a mensagem pronta pra você mandar.",
     "perguntas": [
       {
         "id": "servico",
@@ -1101,10 +1112,62 @@
         "so": "evento"
       },
       {
+        "id": "convite",
+        "p": "que tipo de peça?",
+        "tipo": "opcoes",
+        "opcoes": [
+          "convite digital (zap e story)",
+          "convite interativo (site com link)",
+          "flyer",
+          "pra imprimir",
+          "vídeo ou motion"
+        ],
+        "so": "convite"
+      },
+      {
+        "id": "marca",
+        "p": "qual o nome da marca ou do negócio?",
+        "tipo": "texto",
+        "dica": "ex.: Doces da Bia",
+        "so": "logo|social"
+      },
+      {
+        "id": "ramo",
+        "p": "o que ela faz?",
+        "tipo": "texto",
+        "dica": "ex.: confeitaria artesanal em Cariacica",
+        "so": "logo|social"
+      },
+      {
+        "id": "situacao",
+        "p": "em que pé tá?",
+        "tipo": "opcoes",
+        "opcoes": [
+          "começando do zero",
+          "já tenho logo, quero renovar"
+        ],
+        "so": "logo"
+      },
+      {
+        "id": "perfil",
+        "p": "qual o @ do instagram?",
+        "tipo": "texto",
+        "dica": "se ainda não tem, pode pular",
+        "so": "social"
+      },
+      {
+        "id": "produto",
+        "p": "o que a gente vai fotografar?",
+        "tipo": "texto",
+        "dica": "ex.: cardápio novo, coleção de roupa, fachada",
+        "so": "publi"
+      },
+      {
         "id": "data",
         "p": "qual a data?",
         "tipo": "data",
-        "dica": "se ainda não sabe, pode pular"
+        "dica": "se ainda não sabe, pode pular",
+        "so": "evento|convite|publi"
       },
       {
         "id": "horario",
@@ -1142,7 +1205,8 @@
           "Viana",
           "Guarapari",
           "outra cidade"
-        ]
+        ],
+        "so": "evento|social|publi"
       },
       {
         "id": "locais",
@@ -1155,6 +1219,17 @@
         "so": "evento"
       },
       {
+        "id": "prazo",
+        "p": "pra quando você precisa?",
+        "tipo": "opcoes",
+        "opcoes": [
+          "sem pressa",
+          "esse mês",
+          "é urgente"
+        ],
+        "so": "logo|convite|social"
+      },
+      {
         "id": "nome",
         "p": "e qual é o seu nome?",
         "tipo": "texto",
@@ -1164,10 +1239,10 @@
         "id": "obs",
         "p": "quer contar mais alguma coisa?",
         "tipo": "texto",
-        "dica": "opcional: tema, número de convidados, referências..."
+        "dica": "opcional: tema, referências, número de convidados..."
       }
     ],
-    "fim": "prontinho! agora é só enviar no whats.",
+    "fim": "prontinho! escolhe por onde mandar.",
     "aviso_dia": "nos dias de semana eu só consigo cobrir eventos à noite. manda mesmo assim que a gente vê!"
   }
 }

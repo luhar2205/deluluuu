@@ -8,7 +8,23 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TOQUE = matchMedia('(hover: none)').matches;
-const RASCUNHO = 'delulu-rascunho-v4';
+const RASCUNHO = 'delulu-rascunho-v5';
+// rascunho guarda {base, atual}: na hora de abrir ou publicar, só o que você mudou vai por cima da versão mais nova do site
+let BASE = null;
+const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const objeto = (x) => x && typeof x === 'object' && !Array.isArray(x);
+function mesclar(remoto, base, atual) {
+  if (igual(base, atual)) return remoto === undefined ? atual : remoto;
+  if (objeto(atual) && objeto(remoto)) {
+    const r = { ...remoto };
+    new Set([...Object.keys(base || {}), ...Object.keys(atual)]).forEach((k) => {
+      if (k in atual) r[k] = mesclar(remoto[k], base?.[k], atual[k]); else if (base && k in base) delete r[k];
+    });
+    return r;
+  }
+  if (Array.isArray(atual) && Array.isArray(remoto) && Array.isArray(base) && atual.length === base.length && remoto.length === base.length) return atual.map((x, i) => mesclar(remoto[i], base[i], x));
+  return atual;
+}
 const CORES = ['#00FF01', '#C8B8FF', '#FF9ED8', '#FFE45C', '#9EE6FF'];
 
 let C = {}, MAPA = null, lenis = null;
@@ -597,7 +613,7 @@ async function abrirEditor() {
   if (editor.ativo) return;
   if (!(await pedirSenha())) { if (location.hash === '#editar') history.replaceState(null, '', location.pathname); return; }
   const { ligar } = await import('./editor.js');
-  ligar({ editor, previa: (k, u) => { PREVIA[k] = u; }, C: () => C, setC: (n) => { C = n; }, pegar, por, render: () => { render(); }, salvarRascunho: () => localStorage.setItem(RASCUNHO, JSON.stringify(C)), RASCUNHO, aviso });
+  ligar({ editor, previa: (k, u) => { PREVIA[k] = u; }, C: () => C, setC: (n) => { C = n; }, pegar, por, render: () => { render(); }, salvarRascunho: () => localStorage.setItem(RASCUNHO, JSON.stringify({ base: BASE, atual: C })), RASCUNHO, aviso, base: () => BASE, setBase: (b) => { BASE = b; }, mesclar });
   render();
 }
 addEventListener('keydown', (e) => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') { e.preventDefault(); abrirEditor(); } });
@@ -1004,9 +1020,12 @@ setInterval(() => { if (editor.ativo || RM) return; const box = $('.futuro__troc
 /* ================= INÍCIO ================= */
 async function iniciar() {
   const [c, m] = await Promise.all([fetch('content.json', { cache: 'no-cache' }).then((r) => r.json()), fetch('media/logo/mapa.json').then((r) => r.json())]);
-  C = c; MAPA = m;
-  try { const r = localStorage.getItem(RASCUNHO); if (r && location.hash === '#editar') { C = JSON.parse(r); document.documentElement.classList.add('tem-rascunho'); } } catch {}
+  C = c; MAPA = m; BASE = structuredClone(c);
+  try { const r = JSON.parse(localStorage.getItem(RASCUNHO) || 'null'); if (r?.atual && location.hash === '#editar') { C = mesclar(c, r.base, r.atual); document.documentElement.classList.add('tem-rascunho'); } } catch {}
   if (!RM) { lenis = new Lenis({ lerp: .1, smoothWheel: true }); (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now()); window.__lenis = lenis; }
+  // mapa de calor (Microsoft Clarity, grátis): só liga se tiver o ID no contato e fora do modo edição
+  const clarity = String(C.contato?.clarity || '').trim();
+  if (/^[a-z0-9]{6,}$/i.test(clarity) && location.hash !== '#editar') { window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); }; const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.clarity.ms/tag/' + clarity; document.head.appendChild(sc); }
   montarPalco(); render(); rolagem(); caixaFisica(); guia.ligar();
   $$('[data-k]', $('.portao')).forEach((el) => (el.textContent = pegar(el.dataset.k)));
   const entrar = (comSom) => { document.body.classList.remove('portao-aberto'); som.ligar(comSom); entrada(); };
