@@ -301,7 +301,7 @@ function render() {
     <div class="ig__perfis">${IG.perfis.map((g, i) => { const link = C.contato[g.link_chave]; return `<article class="ig__perfil" data-surge style="--d:${i}">
       <div class="ig__topo"><div class="ig__avatar"><img src="${i ? esc(C.sobre.foto) : 'media/logo/fada-rosa.webp'}" alt=""></div><div>${t(`insta.perfis.${i}.arroba`, 'b')}${t(`insta.perfis.${i}.bio`, 'small')}</div>${t(`insta.perfis.${i}.tipo`, 'span', 'ig__tipo')}</div>
       ${t(`insta.perfis.${i}.chamada`, 'p', 'ig__chamada')}
-      <div class="ig__grade" data-feed="${esc(g.feed || '')}" data-perfil="${i}">${g.posts.map((src, j) => src && !vazio(src) ? `<img src="${esc(src)}" alt="" loading="lazy" data-img="insta.perfis.${i}.posts.${j}">` : `<div class="ph" data-img="insta.perfis.${i}.posts.${j}"><span>post</span></div>`).join('')}</div>
+      <div class="ig__grade" data-feed="${esc(g.feed || '')}" data-perfil="${i}"${!editor.ativo && !g.feed && g.posts.every((x) => !x || vazio(x)) ? ' hidden' : ''}>${g.posts.map((src, j) => src && !vazio(src) ? `<img src="${esc(src)}" alt="" loading="lazy" data-img="insta.perfis.${i}.posts.${j}">` : `<div class="ph" data-img="insta.perfis.${i}.posts.${j}"><span>post</span></div>`).join('')}</div>
       <a class="btn ${i ? 'btn--linha' : ''}" ${link && !vazio(link) ? `href="${esc(link)}" target="_blank" rel="noopener"` : 'href="#insta" data-sem-link'}><i></i>seguir ${esc(g.tipo)}</a></article>`; }).join('')}</div>
     <div class="ig__salvar"><button type="button" class="btn btn--linha" data-vcard><span>${esc(IG.salvar)}</span> ✦</button></div>`;
 
@@ -360,7 +360,8 @@ function tituloComMarca(p, palavra) {
 function ligarWhats() {
   $$('[data-whats]').forEach((a) => {
     const url = whats(a.dataset.msg);
-    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } else { a.href = '#contato'; a.removeAttribute('target'); }
+    const ig = C.contato?.direct || C.contato?.instagram;
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } else if (ig && !vazio(ig)) { a.href = ig; a.target = '_blank'; a.rel = 'noopener'; } else { a.href = '#contato'; a.removeAttribute('target'); }
   });
 }
 document.addEventListener('click', (e) => {
