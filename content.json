@@ -11,7 +11,7 @@
     "linkedin": "https://www.linkedin.com/in/harley-luiz-125561343/",
     "msg_padrao": "Oi Harley! Vim pelo site e queria um orçamento :)",
     "instagram_pessoal": "https://www.instagram.com/harleycomh/",
-    "crm_webhook": "https://script.google.com/macros/s/AKfycbxWDiSMRVzxtA687cl0R4dllZCTc4bSq_XV4S5eBv7-ORkubBMOFPWMkpOIfobdKxH_yw/exec"
+    "crm_webhook": "https://script.google.com/macros/s/AKfycbzH0N_tvcoMRwYztuGSxMqX5pz9BU-7Vm1NR4aXWT81wj5vnUIynvgV9lQnXgmo0LWYrA/exec"
   },
   "portao": {
     "titulo": "the delulu labs",
@@ -1070,7 +1070,7 @@
   },
   "orcamento": {
     "titulo": "bora montar seu orçamento?",
-    "sub": "responde rapidinho e eu monto a mensagem pronta pra você mandar.",
+    "sub": "responde aqui que eu monto a mensagem pra você enviar no whats.",
     "perguntas": [
       {
         "id": "servico",
@@ -1101,62 +1101,10 @@
         "so": "evento"
       },
       {
-        "id": "convite",
-        "p": "que tipo de peça?",
-        "tipo": "opcoes",
-        "opcoes": [
-          "convite digital (zap e story)",
-          "convite interativo (site com link)",
-          "flyer",
-          "pra imprimir",
-          "vídeo ou motion"
-        ],
-        "so": "convite"
-      },
-      {
-        "id": "marca",
-        "p": "qual o nome da marca ou do negócio?",
-        "tipo": "texto",
-        "dica": "ex.: Doces da Bia",
-        "so": "logo|social"
-      },
-      {
-        "id": "ramo",
-        "p": "o que ela faz?",
-        "tipo": "texto",
-        "dica": "ex.: confeitaria artesanal em Cariacica",
-        "so": "logo|social"
-      },
-      {
-        "id": "situacao",
-        "p": "em que pé tá?",
-        "tipo": "opcoes",
-        "opcoes": [
-          "começando do zero",
-          "já tenho logo, quero renovar"
-        ],
-        "so": "logo"
-      },
-      {
-        "id": "perfil",
-        "p": "qual o @ do instagram?",
-        "tipo": "texto",
-        "dica": "se ainda não tem, pode pular",
-        "so": "social"
-      },
-      {
-        "id": "produto",
-        "p": "o que a gente vai fotografar?",
-        "tipo": "texto",
-        "dica": "ex.: cardápio novo, coleção de roupa, fachada",
-        "so": "publi"
-      },
-      {
         "id": "data",
         "p": "qual a data?",
         "tipo": "data",
-        "dica": "se ainda não sabe, pode pular",
-        "so": "evento|convite|publi"
+        "dica": "se ainda não sabe, pode pular"
       },
       {
         "id": "horario",
@@ -1194,8 +1142,7 @@
           "Viana",
           "Guarapari",
           "outra cidade"
-        ],
-        "so": "evento|social|publi"
+        ]
       },
       {
         "id": "locais",
@@ -1208,17 +1155,6 @@
         "so": "evento"
       },
       {
-        "id": "prazo",
-        "p": "pra quando você precisa?",
-        "tipo": "opcoes",
-        "opcoes": [
-          "sem pressa",
-          "esse mês",
-          "é urgente"
-        ],
-        "so": "logo|convite|social"
-      },
-      {
         "id": "nome",
         "p": "e qual é o seu nome?",
         "tipo": "texto",
@@ -1228,7 +1164,7 @@
         "id": "obs",
         "p": "quer contar mais alguma coisa?",
         "tipo": "texto",
-        "dica": "opcional: tema, referências, número de convidados..."
+        "dica": "opcional: tema, número de convidados, referências..."
       }
     ],
     "fim": "prontinho! agora é só enviar no whats.",
