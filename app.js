@@ -826,6 +826,10 @@ const orcamento = (() => {
     if (b.dataset.orc === 'fechar') fechar();
     if (b.dataset.orc === 'volta') { passo = Math.max(0, passo - 1); desenhar(); }
     if (b.dataset.orc === 'prox') proximo();
+    if (b.dataset.orc === 'direct' || b.dataset.orc === 'enviar') {
+      const hook = C.contato.crm_webhook;
+      if (hook && !vazio(hook)) fetch(hook, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ ...resp, codigo, canal: b.dataset.orc === 'direct' ? 'direct' : 'whats', quando: new Date().toISOString(), origem: location.href }) }).catch(() => {});
+    }
     if (b.dataset.orc === 'direct') {
       const msg = mensagem(); navigator.clipboard?.writeText(msg).catch(() => {});
       faiscas.confete(innerWidth / 2, innerHeight / 2, 70); som.tocar('parabens', { vol: .4 });
@@ -833,8 +837,7 @@ const orcamento = (() => {
       setTimeout(() => open(C.contato.direct || C.contato.instagram, '_blank', 'noopener'), 900);
     }
     if (b.dataset.orc === 'enviar') {
-      const msg = mensagem(); const hook = C.contato.crm_webhook;
-      if (hook && !vazio(hook)) fetch(hook, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ ...resp, quando: new Date().toISOString(), origem: location.href }) }).catch(() => {});
+      const msg = mensagem();
       const url = whats(msg); faiscas.confete(innerWidth / 2, innerHeight / 2, 70); som.tocar('parabens', { vol: .4 });
       if (url) open(url, '_blank', 'noopener'); else { navigator.clipboard?.writeText(msg).catch(() => {}); aviso('o whats ainda não foi preenchido. copiei a mensagem pra você'); }
     }
