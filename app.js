@@ -219,7 +219,7 @@ function ocioso() {
 function parede() {
   const FO = C.fotos; const metade = Math.ceil(FO.itens.length / 2); const filas = [FO.itens.slice(0, metade), FO.itens.slice(metade)];
   const fotoP = (x, i) => `<figure class="parede__foto" ${x.src && !vazio(x.src) ? `data-luz-foto="${i}"` : ''}>${im(`fotos.itens.${i}.src`, x.legenda)}${t(`fotos.itens.${i}.legenda`, 'span', 'etq')}</figure>`;
-  return `<div class="parede">${filas.map((f, k) => { const base = k ? metade : 0; const um = f.map((x, j) => fotoP(x, base + j)).join(''); const copia = um.replace(/data-k="[^"]*"/g, '').replace(/data-img="[^"]*"/g, ''); return `<div class="parede__fila" style="--dur:${45 + k * 12}s">${um}${copia}${copia}</div>`; }).join('')}</div>`;
+  return `<div class="parede">${filas.map((f, k) => { const base = k ? metade : 0; const um = f.map((x, j) => (!editor.ativo && (!x.src || vazio(x.src))) ? '' : fotoP(x, base + j)).join(''); const copia = um.replace(/data-k="[^"]*"/g, '').replace(/data-img="[^"]*"/g, ''); return `<div class="parede__fila" style="--dur:${45 + k * 12}s">${um}${copia}${copia}</div>`; }).join('')}</div>`;
 }
 const cab = (n, a, b, tit, sub) => `<header class="cab" data-cab><span class="etq"><span>${n} — ${a}</span><span>${b}</span></span>${t(tit, 'h2')}${sub ? t(sub, 'p') : '<p></p>'}</header>`;
 function render() {
@@ -257,7 +257,7 @@ function render() {
       ${t('eventos.texto', 'p', 'story__txt')}
       <div class="story__eventos" data-surge>${t('eventos.ja_fiz_titulo', 'span', 'etq')}<ul class="chips">${E.ja_fiz.map((e, i) => `<li>${t(`eventos.ja_fiz.${i}`)}</li>`).join('')}</ul></div>
     </div>
-    <div class="reels" tabindex="0" aria-roledescription="carrossel" aria-label="Vídeos de eventos">${E.reels.map((r, i) => `<div class="reel" data-i="${i}">${r.video && !vazio(r.video) ? `<video src="${esc(r.video)}" ${r.capa ? `poster="${esc(r.capa)}"` : ''} muted loop playsinline preload="none"></video>` : r.capa && !vazio(r.capa) ? `<img src="${esc(r.capa)}" alt="" loading="lazy" data-img="eventos.reels.${i}.capa">` : `<div class="ph" data-img="eventos.reels.${i}.capa"><span>[vídeo 9:16]</span></div>`}<div class="reel__ui"><i></i><i></i><i></i></div>${t(`eventos.reels.${i}.legenda`, 'span', 'reel__leg')}</div>`).join('')}</div>
+    <div class="reels" tabindex="0" aria-roledescription="carrossel" aria-label="Vídeos de eventos">${E.reels.map((r, i) => (!editor.ativo && vazio(r.video || '') && vazio(r.capa || '')) ? '' : `<div class="reel" data-i="${i}">${r.video && !vazio(r.video) ? `<video src="${esc(r.video)}" ${r.capa ? `poster="${esc(r.capa)}"` : ''} muted loop playsinline preload="none"></video>` : r.capa && !vazio(r.capa) ? `<img src="${esc(r.capa)}" alt="" loading="lazy" data-img="eventos.reels.${i}.capa">` : `<div class="ph" data-img="eventos.reels.${i}.capa"><span>[vídeo 9:16]</span></div>`}<div class="reel__ui"><i></i><i></i><i></i></div>${t(`eventos.reels.${i}.legenda`, 'span', 'reel__leg')}</div>`).join('')}</div>
     <div class="reels__ctrl"><button type="button" data-reel="-1" aria-label="Vídeo anterior">←</button><span class="etq">${esc(E.reels_titulo)}</span><button type="button" data-reel="1" aria-label="Próximo vídeo">→</button></div>
     <div class="pack"><div class="pack__trilho">${[0, 1].map((r) => E.pack.map((p, i) => `<div>${r ? `<b>${esc(p.n)}</b><span>${esc(p.t)}</span>` : t(`eventos.pack.${i}.n`, 'b') + t(`eventos.pack.${i}.t`)}</div>`).join('')).join('')}</div></div>
     <div class="kit">${t('eventos.kit_titulo', 'h3')}<ol>${E.kit.map((k, i) => `<li style="--k:${i}">${t(`eventos.kit.${i}.item`, 'b')}${t(`eventos.kit.${i}.pra`)}</li>`).join('')}</ol></div>
@@ -276,9 +276,9 @@ function render() {
 
   // trabalhos (mosaico estilo pinterest)
   const T = C.trabalhos;
-  $('.trabalhos').innerHTML = `${cab('04', 'trabalhos', `${T.itens.length} peças`, 'trabalhos.titulo', 'trabalhos.sub')}
-    <div class="filtros" role="group" aria-label="Filtrar trabalhos">${T.filtros.map((f, i) => `<button type="button" data-filtro="${f.id}" aria-pressed="${i === 0}">${esc(f.nome)}<sup>${f.id === 'tudo' ? T.itens.length : T.itens.filter((x) => x.tipo === f.id).length}</sup></button>`).join('')}</div>
-    <div class="mosaico">${T.itens.map((x, i) => `<button type="button" class="peca" data-i="${i}" data-tipo="${x.tipo}" data-formato="${x.formato || ''}" aria-label="Ver ${esc(x.titulo)}">${im(`trabalhos.itens.${i}.src`, x.titulo)}<span class="peca__leg">${esc(x.titulo)}</span></button>`).join('')}</div>`;
+  $('.trabalhos').innerHTML = `${cab('04', 'trabalhos', `${T.itens.filter((x) => editor.ativo || (x.src && !vazio(x.src))).length} peças`, 'trabalhos.titulo', 'trabalhos.sub')}
+    <div class="filtros" role="group" aria-label="Filtrar trabalhos">${T.filtros.map((f, i) => `<button type="button" data-filtro="${f.id}" aria-pressed="${i === 0}">${esc(f.nome)}<sup>${T.itens.filter((x) => (editor.ativo || (x.src && !vazio(x.src))) && (f.id === 'tudo' || x.tipo === f.id)).length}</sup></button>`).join('')}</div>
+    <div class="mosaico">${T.itens.map((x, i) => (!editor.ativo && (!x.src || vazio(x.src))) ? '' : `<button type="button" class="peca" data-i="${i}" data-tipo="${x.tipo}" data-formato="${x.formato || ''}" aria-label="Ver ${esc(x.titulo)}">${im(`trabalhos.itens.${i}.src`, x.titulo)}<span class="peca__leg">${esc(x.titulo)}</span></button>`).join('')}</div>`;
 
   // como funciona
   const cs = ['var(--lilas)', 'var(--verde)', 'var(--rosa)', 'var(--amarelo)'];
@@ -413,7 +413,7 @@ function abrirSala(id, ev, historico = true) {
       <h3 data-entra>pra quem é</h3><ul class="chips" data-entra>${s.para.map((p, j) => `<li>${t(`servicos.${i}.para.${j}`)}</li>`).join('')}</ul>
       <h3 data-entra>o que você recebe</h3><ol class="lista" data-entra>${s.recebe.map((p, j) => `<li>${t(`servicos.${i}.recebe.${j}`)}</li>`).join('')}</ol>
       <div class="sala__btns" data-entra><button type="button" class="btn" data-orcamento data-servico="${esc(s.nome)}"><i></i>${s.id === 'eventos' ? 'consultar minha data' : 'pedir orçamento'}</button><a class="btn btn--linha" data-whats data-msg="${esc(s.msg)}" href="#contato">falar no whats</a></div>
-    </div>${s.id === 'fotografia' ? `<div class="sala__parede" data-entra>${parede()}</div>` : ''}<div class="sala__galeria"${s.id === 'fotografia' ? ' hidden' : ''}>${s.galeria.map((g, j) => `<figure data-entra style="transition-delay:${120 + j * 70}ms">${g.src && !vazio(g.src) ? `<button type="button" data-luz-sala="${j}"><img src="${esc(g.src)}" alt="${esc(g.legenda)}" loading="lazy" data-img="servicos.${i}.galeria.${j}.src"></button>` : `<button type="button" tabindex="-1">${im(`servicos.${i}.galeria.${j}.src`, g.legenda)}</button>`}<figcaption>${t(`servicos.${i}.galeria.${j}.legenda`)}</figcaption></figure>`).join('')}</div></div>`;
+    </div>${s.id === 'fotografia' ? `<div class="sala__parede" data-entra>${parede()}</div>` : ''}<div class="sala__galeria"${s.id === 'fotografia' ? ' hidden' : ''}>${s.galeria.map((g, j) => { const tem = g.src && !vazio(g.src); if (!tem && !editor.ativo) return ''; return `<figure data-entra class="${g.largo ? 'largo' : ''}" style="transition-delay:${120 + j * 70}ms;--ar:${esc(g.ar || '4/5')}">${tem ? `<button type="button" data-luz-sala="${j}" aria-label="ver ${esc(g.legenda)}">${im(`servicos.${i}.galeria.${j}.src`, g.legenda, g.capa ? `poster="${esc(g.capa)}"` : '')}${ehVideo(g.src) ? '<span class="g__play" aria-hidden="true">▶</span>' : ''}</button>` : `<button type="button" tabindex="-1">${im(`servicos.${i}.galeria.${j}.src`, g.legenda)}</button>`}<figcaption>${t(`servicos.${i}.galeria.${j}.legenda`)}</figcaption></figure>`; }).join('')}</div></div>`;
   sala.hidden = false; sala.classList.remove('fechando'); sala.scrollTop = 0;
   requestAnimationFrame(() => requestAnimationFrame(() => sala.classList.add('abrindo')));
   lenis?.stop(); document.documentElement.style.overflow = 'hidden';
@@ -438,8 +438,9 @@ addEventListener('popstate', () => { if (salaAberta) fecharSala(false); else { c
 /* ================= LIGHTBOX ================= */
 let luzLista = [], luzI = 0;
 function abrirLuz(lista, i) { if (!lista.length) return; som.tocar('pop', { vol: .5 }); luzLista = lista; luzI = Math.max(0, i); const l = $('#luz'); l.hidden = false; mostrarLuz(); $('.luz__x', l).focus(); lenis?.stop(); }
-function mostrarLuz() { const l = $('#luz'), x = luzLista[luzI]; const img = $('img', l); img.src = x.src; img.alt = x.leg || ''; $('figcaption', l).textContent = `${x.leg || ''}  ·  ${luzI + 1}/${luzLista.length}`; img.animate([{ opacity: 0, scale: .97 }, { opacity: 1, scale: 1 }], { duration: 350, easing: 'cubic-bezier(.16,1,.3,1)' }); }
-function fecharLuz() { $('#luz').hidden = true; if (!salaAberta) lenis?.start(); }
+function mostrarLuz() { const l = $('#luz'), x = luzLista[luzI]; const img = $('img', l); const vid = $('video', l); vid.pause();
+  if (ehVideo(x.src)) { img.hidden = true; vid.hidden = false; vid.src = x.src; vid.play().catch(() => {}); } else { vid.hidden = true; vid.removeAttribute('src'); img.hidden = false; img.src = x.src; img.alt = x.leg || ''; } $('figcaption', l).textContent = `${x.leg || ''}  ·  ${luzI + 1}/${luzLista.length}`; img.animate([{ opacity: 0, scale: .97 }, { opacity: 1, scale: 1 }], { duration: 350, easing: 'cubic-bezier(.16,1,.3,1)' }); }
+function fecharLuz() { const v = $('#luz video'); v.pause(); v.removeAttribute('src'); $('#luz').hidden = true; if (!salaAberta) lenis?.start(); }
 const passa = (d) => { som.tocar('vento', { vol: .35 }); luzI = (luzI + d + luzLista.length) % luzLista.length; mostrarLuz(); };
 $('#luz').addEventListener('click', (e) => { if (e.target.closest('.luz__x') || e.target === e.currentTarget) fecharLuz(); if (e.target.closest('.luz__ant')) passa(-1); if (e.target.closest('.luz__prox')) passa(1); });
 let tx0 = null; $('#luz').addEventListener('pointerdown', (e) => (tx0 = e.clientX)); $('#luz').addEventListener('pointerup', (e) => { if (tx0 != null && Math.abs(e.clientX - tx0) > 50) passa(e.clientX < tx0 ? 1 : -1); tx0 = null; });

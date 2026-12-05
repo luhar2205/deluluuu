@@ -79,20 +79,52 @@
       ],
       "galeria": [
         {
-          "src": "",
-          "legenda": "[casamento]"
+          "src": "media/portfolio/eventos/casamento-igreja-3.webp",
+          "legenda": "casamento na igreja",
+          "ar": "3/4"
         },
         {
-          "src": "",
-          "legenda": "[aniversário infantil]"
+          "src": "media/portfolio/eventos/infantil-minnie-3.webp",
+          "legenda": "aniversário infantil · 6 anos",
+          "ar": "3/4"
         },
         {
-          "src": "",
-          "legenda": "[festa de 60 anos]"
+          "src": "media/portfolio/eventos/casamento-civil-3.webp",
+          "legenda": "casamento civil · festa",
+          "ar": "4/3",
+          "largo": true
         },
         {
-          "src": "",
-          "legenda": "[evento de jovens da igreja]"
+          "src": "media/portfolio/eventos/infantil-davi-5.webp",
+          "legenda": "aniversário · Davi, 6 anos",
+          "ar": "3/4"
+        },
+        {
+          "src": "media/portfolio/eventos/casamento-igreja-4.webp",
+          "legenda": "casamento na igreja",
+          "ar": "3/4"
+        },
+        {
+          "src": "media/portfolio/eventos/festa-60-1.webp",
+          "legenda": "festa de 60 anos · anos 80",
+          "ar": "4/3",
+          "largo": true
+        },
+        {
+          "src": "media/portfolio/eventos/infantil-luccas-2.webp",
+          "legenda": "aniversário · 5 anos",
+          "ar": "3/4"
+        },
+        {
+          "src": "media/portfolio/eventos/festa-60-6.webp",
+          "legenda": "festa de 60 anos",
+          "ar": "3/4"
+        },
+        {
+          "src": "media/portfolio/eventos/baloes-6.webp",
+          "legenda": "curso de balões",
+          "ar": "4/3",
+          "largo": true
         }
       ],
       "msg": "Oi Harley! Quero consultar minha data pra foto e vídeo de evento.",
@@ -103,7 +135,7 @@
       "nome": "social media",
       "frase": "teu instagram andando sem você pensar nisso: eu planejo, crio, escrevo e publico. você só aprova.",
       "cor": "#C8B8FF",
-      "capa": "",
+      "capa": "media/portfolio/social/radio-grade.webp",
       "para": [
         "loja",
         "clínica",
@@ -120,20 +152,58 @@
       ],
       "galeria": [
         {
-          "src": "",
-          "legenda": "[perfil da construtora: antes e depois]"
+          "src": "media/portfolio/social/radio-grade.webp",
+          "legenda": "Rádio Cidade · feed do mês (campanha UVV)",
+          "ar": "1104/1464"
         },
         {
-          "src": "",
-          "legenda": "[calendário de posts]"
+          "src": "media/portfolio/social/inpack-grade.webp",
+          "legenda": "InPack · feed real de cliente",
+          "ar": "1104/1374"
         },
         {
-          "src": "",
-          "legenda": "[post]"
+          "src": "media/portfolio/social/radio-05_Lancamento_IZA.mp4",
+          "legenda": "Rádio Cidade · reels",
+          "ar": "9/16",
+          "capa": "media/portfolio/social/radio-05_Lancamento_IZA.webp"
         },
         {
-          "src": "",
-          "legenda": "[carrossel]"
+          "src": "media/portfolio/videos/inova-jura.mp4",
+          "legenda": "InovaWeek 2026 · reels de bastidor",
+          "ar": "9/16",
+          "capa": "media/portfolio/videos/inova-jura.webp"
+        },
+        {
+          "src": "media/portfolio/social/radio-03.webp",
+          "legenda": "Rádio Cidade · carrossel",
+          "ar": "3/4"
+        },
+        {
+          "src": "media/portfolio/social/inpack-04.webp",
+          "legenda": "InPack · post",
+          "ar": "4/5"
+        },
+        {
+          "src": "media/portfolio/social/radio-02_NoRadar_Djavan.mp4",
+          "legenda": "Rádio Cidade · reels",
+          "ar": "9/16",
+          "capa": "media/portfolio/social/radio-02_NoRadar_Djavan.webp"
+        },
+        {
+          "src": "media/portfolio/videos/inova-vento.mp4",
+          "legenda": "InovaWeek 2026 · trend",
+          "ar": "9/16",
+          "capa": "media/portfolio/videos/inova-vento.webp"
+        },
+        {
+          "src": "media/portfolio/social/radio-06-stories.webp",
+          "legenda": "Rádio Cidade · stories",
+          "ar": "916/1717"
+        },
+        {
+          "src": "media/portfolio/social/inpack-15.webp",
+          "legenda": "InPack · post",
+          "ar": "4/5"
         }
       ],
       "msg": "Oi Harley! Quero um orçamento de social media pra minha empresa:",
@@ -161,20 +231,52 @@
       ],
       "galeria": [
         {
+          "src": "media/portfolio/marca/brasa-logos.webp",
+          "legenda": "Brasa & Beef · logo e variações",
+          "ar": "4/3",
+          "largo": true
+        },
+        {
           "src": "media/brasa.webp",
-          "legenda": "Brasa & Beef"
+          "legenda": "Brasa & Beef · aplicações",
+          "ar": "1207/680",
+          "largo": true
+        },
+        {
+          "src": "media/portfolio/marca/orion-logos.webp",
+          "legenda": "Orion · centro de imagem odontológica",
+          "ar": "4/3",
+          "largo": true
         },
         {
           "src": "media/orion.webp",
-          "legenda": "Orion"
+          "legenda": "Orion · aplicações",
+          "ar": "1320/743",
+          "largo": true
+        },
+        {
+          "src": "media/portfolio/marca/levve-logos.webp",
+          "legenda": "Levve · limpeza e cuidados",
+          "ar": "4/3",
+          "largo": true
         },
         {
           "src": "media/levve.webp",
-          "legenda": "Levve"
+          "legenda": "Levve · aplicações",
+          "ar": "1222/688",
+          "largo": true
         },
         {
-          "src": "",
-          "legenda": "[logo pra minha mãe]"
+          "src": "media/portfolio/marca/gb-logos.webp",
+          "legenda": "GB Studio Fitness",
+          "ar": "4/3",
+          "largo": true
+        },
+        {
+          "src": "media/portfolio/marca/hutter-logos.webp",
+          "legenda": "Grupo Hutter",
+          "ar": "4/3",
+          "largo": true
         }
       ],
       "msg": "Oi Harley! Quero um orçamento de logo / identidade visual pro meu negócio:",
@@ -201,6 +303,11 @@
         "até 3 rodadas de ajuste"
       ],
       "galeria": [
+        {
+          "src": "media/coisas-naturais.webp",
+          "legenda": "Coisas Naturais · exposição",
+          "ar": "1/1"
+        },
         {
           "src": "",
           "legenda": "[convite digital de 15 anos]"
@@ -254,8 +361,10 @@
           "legenda": "produto · Ebla"
         },
         {
-          "src": "",
-          "legenda": "[novo ensaio]"
+          "src": "media/portfolio/videos/editorial-diva.mp4",
+          "legenda": "editorial de moda · diva pop",
+          "ar": "9/16",
+          "capa": "media/portfolio/videos/editorial-diva.webp"
         }
       ],
       "msg": "Oi Harley! Quero um orçamento de fotografia. É pra:",
@@ -326,38 +435,38 @@
     "reels": [
       {
         "video": "",
-        "capa": "",
-        "legenda": "[casamento na igreja]"
+        "capa": "media/portfolio/eventos/casamento-igreja-1.webp",
+        "legenda": "casamento na igreja"
       },
       {
         "video": "",
-        "capa": "",
-        "legenda": "[vídeo emocional]"
+        "capa": "media/portfolio/eventos/infantil-minnie-2.webp",
+        "legenda": "aniversário infantil"
       },
       {
         "video": "",
-        "capa": "",
-        "legenda": "[aniversário infantil]"
+        "capa": "media/portfolio/eventos/casamento-civil-5.webp",
+        "legenda": "casamento civil"
       },
       {
         "video": "",
-        "capa": "",
-        "legenda": "[festa de 60]"
+        "capa": "media/portfolio/eventos/infantil-davi-6.webp",
+        "legenda": "aniversário · 6 anos"
       },
       {
         "video": "",
-        "capa": "",
-        "legenda": "[vídeo de momentos]"
+        "capa": "media/portfolio/eventos/casamento-igreja-5.webp",
+        "legenda": "o sim"
       },
       {
         "video": "",
-        "capa": "",
-        "legenda": "[evento de jovens]"
+        "capa": "media/portfolio/eventos/infantil-minnie-7.webp",
+        "legenda": "família reunida"
       },
       {
         "video": "",
-        "capa": "",
-        "legenda": "[curso de balões]"
+        "capa": "media/portfolio/eventos/casamento-igreja-2.webp",
+        "legenda": "casamento na igreja"
       }
     ]
   },
@@ -367,7 +476,7 @@
     "itens": [
       {
         "nome": "evento 4 horas",
-        "foto": "",
+        "foto": "media/portfolio/eventos/casamento-igreja-1.webp",
         "meta": "fotos tratadas + 2 vídeos de até 1 min",
         "ideal": "casamento, 15 anos e festas maiores",
         "inclui": [
@@ -382,7 +491,7 @@
       },
       {
         "nome": "evento 2 horas",
-        "foto": "",
+        "foto": "media/portfolio/eventos/infantil-minnie-2.webp",
         "meta": "fotos tratadas + 2 vídeos de até 1 min",
         "ideal": "aniversário infantil, parabéns, culto, workshop",
         "inclui": [
@@ -397,7 +506,7 @@
       },
       {
         "nome": "social media mensal",
-        "foto": "",
+        "foto": "media/portfolio/social/radio-grade.webp",
         "meta": "8 entregas por mês, publicadas por mim",
         "ideal": "empresa que quer aparecer sem ter que pensar nisso",
         "inclui": [
@@ -412,7 +521,7 @@
       },
       {
         "nome": "marca do zero",
-        "foto": "media/levve.webp",
+        "foto": "media/portfolio/marca/brasa-quadrado.webp",
         "meta": "logo + brand book + arquivos",
         "ideal": "quem tá abrindo ou renovando o negócio",
         "inclui": [
@@ -480,51 +589,68 @@
     ],
     "itens": [
       {
+        "src": "media/portfolio/eventos/casamento-igreja-1.webp",
+        "titulo": "casamento na igreja",
+        "tipo": "eventos"
+      },
+      {
+        "src": "media/portfolio/marca/brasa-logos.webp",
+        "titulo": "Brasa & Beef",
+        "tipo": "marca"
+      },
+      {
+        "src": "media/portfolio/social/radio-grade.webp",
+        "titulo": "Rádio Cidade · feed",
+        "tipo": "social"
+      },
+      {
+        "src": "media/portfolio/eventos/infantil-minnie-3.webp",
+        "titulo": "aniversário infantil",
+        "tipo": "eventos"
+      },
+      {
         "src": "media/foto-rembrandt.webp",
         "titulo": "Rembrandt Aulas",
         "tipo": "fotografia"
       },
       {
-        "src": "",
-        "titulo": "[casamento: cerimônia]",
-        "tipo": "eventos",
-        "formato": "alto"
-      },
-      {
-        "src": "media/brasa.webp",
-        "titulo": "Brasa & Beef",
-        "tipo": "marca"
-      },
-      {
-        "src": "",
-        "titulo": "[aniversário infantil]",
+        "src": "media/portfolio/eventos/festa-60-3.webp",
+        "titulo": "festa de 60 anos",
         "tipo": "eventos"
       },
       {
-        "src": "",
-        "titulo": "[construtora: calendário de posts]",
-        "tipo": "social",
-        "formato": "alto"
+        "src": "media/portfolio/social/inpack-grade.webp",
+        "titulo": "InPack · social media",
+        "tipo": "social"
       },
       {
-        "src": "media/foto-ebla.webp",
-        "titulo": "Ebla",
+        "src": "media/portfolio/videos/editorial-22.webp",
+        "titulo": "editorial de moda · diva pop",
         "tipo": "fotografia"
       },
       {
-        "src": "",
-        "titulo": "[convite digital de 15 anos]",
-        "tipo": "design",
-        "formato": "alto"
-      },
-      {
-        "src": "media/orion.webp",
+        "src": "media/portfolio/marca/orion-logos.webp",
         "titulo": "Orion",
         "tipo": "marca"
       },
       {
-        "src": "",
-        "titulo": "[casamento na igreja]",
+        "src": "media/portfolio/eventos/casamento-civil-3.webp",
+        "titulo": "casamento civil",
+        "tipo": "eventos"
+      },
+      {
+        "src": "media/portfolio/eventos/baloes-6.webp",
+        "titulo": "curso de balões",
+        "tipo": "eventos"
+      },
+      {
+        "src": "media/portfolio/marca/gb-logos.webp",
+        "titulo": "GB Studio Fitness",
+        "tipo": "marca"
+      },
+      {
+        "src": "media/portfolio/eventos/infantil-davi-6.webp",
+        "titulo": "aniversário · Davi, 6 anos",
         "tipo": "eventos"
       },
       {
@@ -533,45 +659,74 @@
         "tipo": "fotografia"
       },
       {
-        "src": "",
-        "titulo": "[festa de 60 anos]",
-        "tipo": "eventos",
-        "formato": "alto"
-      },
-      {
-        "src": "media/levve.webp",
+        "src": "media/portfolio/marca/levve-logos.webp",
         "titulo": "Levve",
         "tipo": "marca"
       },
       {
-        "src": "",
-        "titulo": "[flyer]",
-        "tipo": "design"
-      },
-      {
-        "src": "",
-        "titulo": "[construtora: posts]",
+        "src": "media/portfolio/social/inpack-04.webp",
+        "titulo": "InPack · post",
         "tipo": "social"
       },
       {
-        "src": "",
-        "titulo": "[evento de jovens da igreja]",
+        "src": "media/portfolio/eventos/casamento-civil-5.webp",
+        "titulo": "alianças",
         "tipo": "eventos"
       },
       {
-        "src": "",
-        "titulo": "[logo pra minha mãe]",
+        "src": "media/portfolio/marca/hutter-logos.webp",
+        "titulo": "Grupo Hutter",
         "tipo": "marca"
       },
       {
-        "src": "",
-        "titulo": "[curso de balões]",
-        "tipo": "eventos",
-        "formato": "alto"
+        "src": "media/foto-ebla.webp",
+        "titulo": "Ebla",
+        "tipo": "fotografia"
       },
       {
         "src": "media/coisas-naturais.webp",
         "titulo": "Coisas Naturais",
+        "tipo": "design"
+      },
+      {
+        "src": "media/portfolio/social/radio-06-stories.webp",
+        "titulo": "Rádio Cidade · stories",
+        "tipo": "social"
+      },
+      {
+        "src": "media/portfolio/eventos/festa-60-7.webp",
+        "titulo": "festa de 60 anos",
+        "tipo": "eventos"
+      },
+      {
+        "src": "media/portfolio/videos/editorial-27.webp",
+        "titulo": "editorial de moda",
+        "tipo": "fotografia"
+      },
+      {
+        "src": "media/portfolio/eventos/infantil-luccas-1.webp",
+        "titulo": "aniversário · 5 anos",
+        "tipo": "eventos"
+      },
+      {
+        "src": "media/portfolio/eventos/baloes-5.webp",
+        "titulo": "curso de balões · turma",
+        "tipo": "eventos"
+      },
+      {
+        "src": "media/portfolio/social/radio-01.webp",
+        "titulo": "Rádio Cidade · post",
+        "tipo": "social"
+      },
+      {
+        "src": "",
+        "titulo": "[convite digital de 15 anos]",
+        "tipo": "design",
+        "formato": "alto"
+      },
+      {
+        "src": "",
+        "titulo": "[flyer]",
         "tipo": "design"
       }
     ]
@@ -657,7 +812,7 @@
       "social media.",
       "designer."
     ],
-    "foto": "media/harley.webp",
+    "foto": "media/enviados/mxa0qaix-img-6486.webp",
     "nome": "Harley Luiz",
     "cargo": "fundador do the delulu labs",
     "acesso": "acesso: todas as áreas ✦",
@@ -767,9 +922,11 @@
         "equipe": "[preencher: equipe]",
         "capa": "media/radio-1.webp",
         "imagens": [
+          "media/portfolio/social/radio-grade.webp",
           "media/radio-2.webp",
           "media/radio-4.webp",
-          "media/radio-5.webp"
+          "media/radio-5.webp",
+          "media/portfolio/social/radio-01-stories.webp"
         ]
       },
       {
@@ -1013,28 +1170,20 @@
         "legenda": "Ebla"
       },
       {
-        "src": "",
-        "legenda": "[ensaio]"
+        "src": "media/portfolio/videos/editorial-15.webp",
+        "legenda": "editorial de moda"
       },
       {
-        "src": "",
-        "legenda": "[produto]"
+        "src": "media/portfolio/videos/editorial-22.webp",
+        "legenda": "editorial · diva pop"
       },
       {
-        "src": "",
-        "legenda": "[campanha]"
+        "src": "media/portfolio/videos/editorial-27.webp",
+        "legenda": "editorial · retrato"
       },
       {
-        "src": "",
-        "legenda": "[retrato]"
-      },
-      {
-        "src": "",
-        "legenda": "[ensaio]"
-      },
-      {
-        "src": "",
-        "legenda": "[produto]"
+        "src": "media/portfolio/videos/editorial-40.webp",
+        "legenda": "editorial · luz"
       }
     ]
   },
