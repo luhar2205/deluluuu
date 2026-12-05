@@ -251,6 +251,16 @@ function render() {
 
   // eventos
   const E = C.eventos; const msgEv = C.servicos.find((s) => s.id === 'eventos')?.msg || '';
+  if (C.filmes) { const F = C.filmes; const sec = $('.filmes');
+    const vis = F.itens.map((x, i) => [x, i]).filter(([x]) => editor.ativo || (x.src && !vazio(x.src)));
+    sec.innerHTML = `<div class="filmes__cab"><span class="etq">${t('filmes.etiqueta')}</span>${t('filmes.titulo', 'h2', 'filmes__t')}${t('filmes.sub', 'p', 'filmes__sub')}
+      <div class="filmes__filtros" role="group" aria-label="filtrar filmes">${F.filtros.map((f, k) => `<button type="button" data-ff="${f.id}" aria-pressed="${k === 0}">${esc(f.nome)}<sup>${vis.filter(([x]) => f.id === 'tudo' || x.tipo === f.id).length}</sup></button>`).join('')}</div></div>
+      <div class="filmes__trilho" data-lenis-prevent tabindex="0" aria-label="filmes, arrasta pro lado">${vis.map(([x, i]) => `<button type="button" class="filme" data-filme="${i}" data-tipo="${esc(x.tipo)}" aria-label="assistir ${esc(x.titulo)}">
+        <video src="${esc(x.src)}" poster="${esc(x.capa || '')}" muted loop playsinline preload="none"></video>
+        <span class="filme__tag">${esc(x.selo || '')}</span><span class="filme__dur">${esc(x.dur || '')}</span>
+        <span class="filme__info"><b>${t(`filmes.itens.${i}.titulo`)}</b>${t(`filmes.itens.${i}.linha`, 'span')}</span><span class="filme__play" aria-hidden="true">▶</span></button>`).join('')}</div>
+      <p class="filmes__dica">arrasta pro lado · toca pra ver com som</p>`;
+  }
   $('.story').innerHTML = `<div class="story__topo">
       <span class="etq"><span>02 — ${esc(E.etiqueta)}</span><span>fotos + vídeo emocional + vídeo de momentos</span></span>
       <h2 data-surge>${tituloComMarca('eventos.titulo', 'câmera')}</h2>
@@ -348,7 +358,7 @@ function render() {
 
   feeds();
   if (!editor.ativo) partirTitulos();
-  ligarWhats(); surgir(); reels.ligar(); cracha.ligar(); ilha.musica(); editor.marcar();
+  ligarWhats(); surgir(); reels.ligar(); ligarFilmes(); cracha.ligar(); ilha.musica(); editor.marcar();
 }
 // feed do instagram automático (Behold.so ou qualquer JSON com posts)
 const feedCache = {};
@@ -401,19 +411,41 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => { const c = e.target.closest?.('.cartao'); if (c && (e.key === 'Enter' || e.key === ' ') && !e.target.isContentEditable) { e.preventDefault(); abrirSala(c.dataset.servico, e); } });
 
 let salaAberta = null, foco = null;
+const vistoCaso = new IntersectionObserver((es) => es.forEach((e) => { e.target.classList.toggle('visto', e.isIntersecting || e.target.classList.contains('visto')); e.target.querySelectorAll('video').forEach((v) => { if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }); }), { root: null, threshold: .08 });
 function abrirSala(id, ev, historico = true) {
   const i = C.servicos.findIndex((s) => s.id === id); if (i < 0) return; const s = C.servicos[i];
   const sala = $('#sala'); foco = document.activeElement;
   const x = ev?.clientX ?? innerWidth / 2, y = ev?.clientY ?? innerHeight / 2;
   sala.style.setProperty('--x', x + 'px'); sala.style.setProperty('--y', y + 'px');
+  const midia = (base, g, extra = '') => { const tem = g.src && !vazio(g.src); return tem ? `<button type="button" ${extra} aria-label="ver ${esc(g.legenda || '')}">${im(base + '.src', g.legenda, g.capa ? `poster="${esc(g.capa)}" preload="none"` : '').replace(' autoplay', '')}${ehVideo(g.src) ? '<span class="g__play" aria-hidden="true">▶</span>' : ''}</button>` : `<button type="button" tabindex="-1">${im(base + '.src', g.legenda)}</button>`; };
+  const casos = (s.cases || []).map((c, ci) => {
+    const itens = c.itens.map((g, j) => { const tem = g.src && !vazio(g.src); if (!tem && !editor.ativo) return ''; return `<figure class="cs__m${g.col ? ' c' + g.col : ''}" data-entra style="--ar:${esc(g.ar || '4/5')}">${midia(`servicos.${i}.cases.${ci}.itens.${j}`, g, `data-luz-cs="${ci}:${j}"`)}${g.legenda ? `<figcaption>${t(`servicos.${i}.cases.${ci}.itens.${j}.legenda`)}</figcaption>` : ''}</figure>`; }).join('');
+    return `<article class="cs" id="cs-${ci}" style="--cc:${esc(c.cor || 'var(--verde)')}">
+      <header class="cs__cab" data-entra>
+        <span class="cs__n">${String(ci + 1).padStart(2, '0')}</span>
+        <div class="cs__titulo">${t(`servicos.${i}.cases.${ci}.tipo`, 'span', 'etq')}${t(`servicos.${i}.cases.${ci}.nome`, 'h3', 'cs__nome')}</div>
+        <div class="cs__info">${t(`servicos.${i}.cases.${ci}.texto`, 'p')}
+          ${c.cores ? `<ul class="cs__cores" aria-label="paleta">${c.cores.map((h) => `<li style="--c:${esc(h)}"><i></i>${esc(h)}</li>`).join('')}</ul>` : ''}
+          ${c.tipos ? `<p class="cs__tipos">${c.tipos.map(esc).join(' · ')}</p>` : ''}
+          ${c.fiz ? `<ul class="cs__fiz">${c.fiz.map((f, k) => `<li>${t(`servicos.${i}.cases.${ci}.fiz.${k}`)}</li>`).join('')}</ul>` : ''}</div>
+      </header>
+      <div class="cs__grade">${itens}</div></article>`;
+  }).join('');
+  const indice = (s.cases || []).map((c, ci) => `<li><a href="#caso-${ci}" data-ir-cs="${ci}"><span>${String(ci + 1).padStart(2, '0')}</span>${esc(c.nome)}<em>${esc(c.tipo || '')}</em></a></li>`).join('');
   $('.sala__dentro', sala).innerHTML = `<div class="sala__topo"><span class="etq">${String(i + 1).padStart(2, '0')} / ${String(C.servicos.length).padStart(2, '0')} — serviço</span><button type="button" class="sala__fechar" data-fechar>fechar ✕</button></div>
     <div class="sala__grade"><div>
       <h2 id="sala-t" data-entra>${t(`servicos.${i}.nome`)}</h2>
       ${t(`servicos.${i}.frase`, 'p', 'sala__frase')}
-      <h3 data-entra>pra quem é</h3><ul class="chips" data-entra>${s.para.map((p, j) => `<li>${t(`servicos.${i}.para.${j}`)}</li>`).join('')}</ul>
-      <h3 data-entra>o que você recebe</h3><ol class="lista" data-entra>${s.recebe.map((p, j) => `<li>${t(`servicos.${i}.recebe.${j}`)}</li>`).join('')}</ol>
       <div class="sala__btns" data-entra><button type="button" class="btn" data-orcamento data-servico="${esc(s.nome)}"><i></i>${s.id === 'eventos' ? 'consultar minha data' : 'pedir orçamento'}</button><a class="btn btn--linha" data-whats data-msg="${esc(s.msg)}" href="#contato">falar no whats</a></div>
-    </div>${s.id === 'fotografia' ? `<div class="sala__parede" data-entra>${parede()}</div>` : ''}<div class="sala__galeria"${s.id === 'fotografia' ? ' hidden' : ''}>${s.galeria.map((g, j) => { const tem = g.src && !vazio(g.src); if (!tem && !editor.ativo) return ''; return `<figure data-entra class="${g.largo ? 'largo' : ''}" style="transition-delay:${120 + j * 70}ms;--ar:${esc(g.ar || '4/5')}">${tem ? `<button type="button" data-luz-sala="${j}" aria-label="ver ${esc(g.legenda)}">${im(`servicos.${i}.galeria.${j}.src`, g.legenda, g.capa ? `poster="${esc(g.capa)}"` : '')}${ehVideo(g.src) ? '<span class="g__play" aria-hidden="true">▶</span>' : ''}</button>` : `<button type="button" tabindex="-1">${im(`servicos.${i}.galeria.${j}.src`, g.legenda)}</button>`}<figcaption>${t(`servicos.${i}.galeria.${j}.legenda`)}</figcaption></figure>`; }).join('')}</div></div>`;
+      <h3 data-entra>pra quem é</h3><ul class="chips" data-entra>${s.para.map((p, j) => `<li>${t(`servicos.${i}.para.${j}`)}</li>`).join('')}</ul>
+    </div><div class="sala__lado">
+      ${s.id === 'fotografia' ? `<div class="sala__parede" data-entra>${parede()}</div>` : ''}
+      ${indice ? `<nav class="sala__indice" data-entra aria-label="cases"><span class="etq">${s.cases.length} cases aqui dentro · toca pra ir</span><ol>${indice}</ol></nav>` : ''}
+      <h3 data-entra>o que você recebe</h3><ol class="lista" data-entra>${s.recebe.map((p, j) => `<li>${t(`servicos.${i}.recebe.${j}`)}</li>`).join('')}</ol>
+    </div></div>
+    <div class="sala__cases">${casos}</div>
+    <div class="sala__fim" data-entra><p>gostou do que viu?</p><strong>${esc(s.fim || 'bora fazer o seu?')}</strong><div class="sala__btns"><button type="button" class="btn" data-orcamento data-servico="${esc(s.nome)}"><i></i>${s.id === 'eventos' ? 'consultar minha data' : 'pedir orçamento'}</button><a class="btn btn--linha" data-whats data-msg="${esc(s.msg)}" href="#contato">falar no whats</a></div></div>`;
+  sala.querySelectorAll('.cs').forEach((el) => vistoCaso.observe(el));
   sala.hidden = false; sala.classList.remove('fechando'); sala.scrollTop = 0;
   requestAnimationFrame(() => requestAnimationFrame(() => sala.classList.add('abrindo')));
   lenis?.stop(); document.documentElement.style.overflow = 'hidden';
@@ -431,6 +463,8 @@ function fecharSala(historico = true) {
 }
 $('#sala').addEventListener('click', (e) => {
   if (e.target.closest('[data-fechar]')) fecharSala();
+  const ir = e.target.closest('[data-ir-cs]'); if (ir) { e.preventDefault(); const alvo = $('#cs-' + ir.dataset.irCs); $('#sala').scrollTo({ top: alvo.offsetTop - 70, behavior: RM ? 'auto' : 'smooth' }); return; }
+  const lc = e.target.closest('[data-luz-cs]'); if (lc && !editor.ativo) { const s = C.servicos.find((x) => x.id === salaAberta); const [ci, j] = lc.dataset.luzCs.split(':').map(Number); const its = s.cases[ci].itens.filter((g) => g.src && !vazio(g.src)); abrirLuz(its.map((g) => ({ src: g.src, leg: `${s.cases[ci].nome} · ${g.legenda || ''}` })), its.indexOf(s.cases[ci].itens[j])); return; }
   const b = e.target.closest('[data-luz-sala]'); if (b && !editor.ativo) { const s = C.servicos.find((x) => x.id === salaAberta); const fotos = s.galeria.filter((g) => g.src && !vazio(g.src)); const alvo = s.galeria[+b.dataset.luzSala]; abrirLuz(fotos.map((g) => ({ src: g.src, leg: g.legenda })), fotos.indexOf(alvo)); }
 });
 addEventListener('popstate', () => { if (salaAberta) fecharSala(false); else { const id = location.hash.slice(1); if (C.servicos?.some((s) => s.id === id)) abrirSala(id, null, false); } });
@@ -464,7 +498,7 @@ document.addEventListener('click', (e) => {
     abrirLuz(vis.map((x) => ({ src: x.src, leg: x.titulo })), vis.indexOf(alvo));
   }
   const lf = e.target.closest('[data-luz-foto]'); if (lf && !editor.ativo) { const l = C.fotos.itens.filter((x) => x.src && !vazio(x.src)); abrirLuz(l.map((x) => ({ src: x.src, leg: x.legenda })), l.indexOf(C.fotos.itens[+lf.dataset.luzFoto])); }
-  const lc = e.target.closest('[data-luz-caso]'); if (lc && !editor.ativo) { const c = C.faculdade.cases[+lc.dataset.luzCaso]; const l = [c.capa, ...(c.imagens || [])].filter((x) => x && !vazio(x)); abrirLuz(l.map((src) => ({ src, leg: c.titulo })), l.indexOf(lc.dataset.src)); }
+  const lc = e.target.closest('[data-luz-cs]'); if (lc && !editor.ativo) { const c = C.faculdade.cases[+lc.dataset.luzCaso]; const l = [c.capa, ...(c.imagens || [])].filter((x) => x && !vazio(x)); abrirLuz(l.map((src) => ({ src, leg: c.titulo })), l.indexOf(lc.dataset.src)); }
 });
 
 /* ================= REELS: carrossel curvo com mola ================= */
@@ -870,7 +904,7 @@ const orcamento = (() => {
 /* ================= ILHA DE VIDRO (menu estilo iOS) + MÚSICA ================= */
 const ilha = (() => {
   const el = $('.ilha'), bt = $('.ilha__abre');
-  const NOMES_SECAO = { inicio: 'the delulu labs', keynote: 'oi, eu sou o harley', servicos: 'serviços', eventos: 'eventos', fotos: 'fotografia', pacotes: 'pacotes', trabalhos: 'trabalhos', como: 'como funciona', trofeus: 'sala de troféus', sobre: 'sobre o harley', insta: 'instagram', fora: 'fora das câmeras', faq: 'dúvidas', contato: 'bora?' };
+  const NOMES_SECAO = { inicio: 'the delulu labs', keynote: 'oi, eu sou o harley', servicos: 'serviços', filmes: 'filmes', eventos: 'eventos', fotos: 'fotografia', pacotes: 'pacotes', trabalhos: 'trabalhos', como: 'como funciona', trofeus: 'sala de troféus', sobre: 'sobre o harley', insta: 'instagram', fora: 'fora das câmeras', faq: 'dúvidas', contato: 'bora?' };
   let atual = '';
   function abrir(v) { el.classList.toggle('aberta', v); bt.setAttribute('aria-expanded', v); som.tocar(v ? 'abre' : 'vento', { vol: .4 }); $$('.ilha__links a').forEach((a, i) => a.style.setProperty('--k', i)); }
   bt.addEventListener('click', () => abrir(!el.classList.contains('aberta')));
@@ -1018,6 +1052,14 @@ if (!TOQUE && !RM) {
 /* ---------- "conheça seu futuro ___" ---------- */
 setInterval(() => { if (editor.ativo || RM) return; const box = $('.futuro__troca'); if (!box) return; const ss = $$('span', box); const i = ss.findIndex((x) => x.classList.contains('on')); ss.forEach((x) => x.classList.remove('sai')); ss[i]?.classList.replace('on', 'sai'); ss[(i + 1) % ss.length]?.classList.add('on'); }, 2200);
 
+
+/* ---------- filmes: trilho de vídeos ---------- */
+const filmeVisto = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target.querySelector('video'); if (!v) return; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .35 });
+function ligarFilmes() { $$('.filme').forEach((f) => filmeVisto.observe(f)); }
+document.addEventListener('click', (e) => {
+  const ff = e.target.closest('[data-ff]'); if (ff) { $$('[data-ff]').forEach((b) => b.setAttribute('aria-pressed', b === ff)); const id = ff.dataset.ff; $$('.filme').forEach((f) => (f.hidden = id !== 'tudo' && f.dataset.tipo !== id)); $('.filmes__trilho').scrollTo({ left: 0, behavior: 'smooth' }); som.tocar('pop', { vol: .4 }); return; }
+  const fi = e.target.closest('[data-filme]'); if (fi && !editor.ativo) { const lista = $$('.filme:not([hidden])').map((b) => C.filmes.itens[+b.dataset.filme]); abrirLuz(lista.map((x) => ({ src: x.src, leg: `${x.titulo} · ${x.linha || ''}` })), lista.indexOf(C.filmes.itens[+fi.dataset.filme])); som.abaixar?.(); }
+});
 /* ================= INÍCIO ================= */
 async function iniciar() {
   const [c, m] = await Promise.all([fetch('content.json', { cache: 'no-cache' }).then((r) => r.json()), fetch('media/logo/mapa.json').then((r) => r.json())]);
