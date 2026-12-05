@@ -25,11 +25,24 @@ Pra cada pedido também cair numa planilha do Google:
 ```js
 function doPost(e) {
   const d = JSON.parse(e.postData.contents);
-  const aba = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  // código | nome | @ ou whats | serviço | data do evento | cidade | valor | status | último contato | canal | detalhes
-  aba.appendRow([d.codigo, d.nome || '', '', d.servico || '', d.data || '', d.cidade || '', '',
-    'novo', new Date(d.quando), d.canal || '',
-    [d.evento, d.horario, d.horas, d.locais, d.obs].filter(Boolean).join(' · ')]);
+  const pl = SpreadsheetApp.getActiveSpreadsheet();
+  const pedidos = pl.getSheets()[0];
+  if (d.tipo === 'briefing') {
+    const aba = pl.getSheetByName('briefings') || pl.insertSheet('briefings');
+    if (aba.getLastRow() === 0) aba.appendRow(['código', 'quando', 'nome', 'marca', 'o que faz', 'personalidade', 'cores', 'evitar cores', 'referências', 'não quer parecer', 'aplicações', 'mais']);
+    aba.appendRow([d.codigo, new Date(d.quando), d.nome, d.marca, d.sobre, d.personalidade, d.cores, d.cores_evitar, d.referencias, d.evitar, d.aplicacoes, d.extra]);
+    // marca "briefing recebido" (coluna L) na linha do pedido com o mesmo código
+    const cods = pedidos.getRange(1, 1, pedidos.getLastRow(), 1).getValues().flat();
+    const i = cods.indexOf(d.codigo);
+    if (d.codigo && i > -1) pedidos.getRange(i + 1, 12).setValue('sim');
+    return ContentService.createTextOutput('ok');
+  }
+  // código | nome | @ ou whats | serviço | data do evento | cidade | valor | status | último contato | canal | detalhes | briefing recebido
+  const detalhes = ['evento', 'convite', 'marca', 'ramo', 'situacao', 'perfil', 'produto', 'horario', 'horas', 'locais', 'prazo', 'obs']
+    .filter((k) => d[k]).map((k) => d[k]).join(' · ');
+  const precisaBriefing = /logo/.test(d.servico || '') ? 'não' : '-';
+  pedidos.appendRow([d.codigo, d.nome || '', d.perfil || '', d.servico || '', d.data || '', d.cidade || '', '',
+    'novo', new Date(d.quando), d.canal || '', detalhes, precisaBriefing]);
   return ContentService.createTextOutput('ok');
 }
 ```

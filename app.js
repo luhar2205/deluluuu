@@ -789,7 +789,8 @@ function ir(alvo) { const el = $(alvo); if (!el) return; lenis ? lenis.scrollTo(
 const orcamento = (() => {
   const caixa = $('.orc__caixa'), dlg = $('#orc'); let passo = 0, resp = {};
   const ehEvento = () => /evento/.test(resp.servico || '');
-  const perguntas = () => C.orcamento.perguntas.filter((q) => q.so !== 'evento' || ehEvento());
+  const ramo = () => { const v = resp.servico || ''; return /evento/.test(v) ? 'evento' : /social/.test(v) ? 'social' : /logo/.test(v) ? 'logo' : /convite/.test(v) ? 'convite' : /publicit/.test(v) ? 'publi' : 'outro'; };
+  const perguntas = () => C.orcamento.perguntas.filter((q) => !q.so || q.so.split('|').includes(ramo()));
   const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
   const dataBonita = (v) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); if (!m) return v; const d = new Date(+m[1], +m[2] - 1, +m[3]); return `${m[3]}/${m[2]}/${m[1]} (${DIAS[d.getDay()]})`; };
   const diaUtil = (v) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); if (!m) return false; const d = new Date(+m[1], +m[2] - 1, +m[3]).getDay(); return d > 0 && d < 6; };
@@ -797,8 +798,8 @@ const orcamento = (() => {
   function abrir(pre = {}) { resp = { ...pre }; passo = pre.servico ? 1 : 0; codigo = 'DL-' + Date.now().toString(36).slice(-5).toUpperCase(); dlg.hidden = false; lenis?.stop(); desenhar(); som.tocar('abre', { vol: .5 }); guia.esconder(); setTimeout(() => guia.chave('orcamento_abre', { alvo: '.orc__caixa h3' }), 500); }
   function fechar() { dlg.hidden = true; if (!salaAberta) lenis?.start(); }
   function mensagem() {
-    const L = [`Oi Harley! ✨ Vim pelo site do the delulu labs e queria um orçamento.`, ``, `*Pedido ${codigo}*`];
-    const rot = { servico: 'Serviço', evento: 'Evento', data: 'Data', horario: 'Horário', horas: 'Cobertura', cidade: 'Cidade', locais: 'Locais', nome: 'Nome', obs: 'Detalhes' };
+    const L = [`Oi Harley! ✨ Vim pelo site e queria um orçamento.`, ``, `*Pedido ${codigo}*`];
+    const rot = { servico: 'Serviço', evento: 'Evento', convite: 'Peça', marca: 'Marca', ramo: 'O que faz', situacao: 'Situação', perfil: 'Instagram', produto: 'O que fotografar', data: 'Data', horario: 'Horário', horas: 'Cobertura', cidade: 'Cidade', locais: 'Locais', prazo: 'Prazo', nome: 'Nome', obs: 'Detalhes' };
     Object.entries(rot).forEach(([k, r]) => { if (resp[k]) L.push(`• ${r}: ${k === 'data' ? dataBonita(resp[k]) : resp[k]}`); });
     L.push('', 'Fico no aguardo! 💚'); return L.join('\n');
   }
@@ -829,7 +830,7 @@ const orcamento = (() => {
     if (b.dataset.orc === 'prox') proximo();
     if (b.dataset.orc === 'direct' || b.dataset.orc === 'enviar') {
       const hook = C.contato.crm_webhook;
-      if (hook && !vazio(hook)) fetch(hook, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ ...resp, codigo, canal: b.dataset.orc === 'direct' ? 'direct' : 'whats', quando: new Date().toISOString(), origem: location.href }) }).catch(() => {});
+      if (hook && !vazio(hook)) fetch(hook, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ ...resp, tipo: 'pedido', codigo, canal: b.dataset.orc === 'direct' ? 'direct' : 'whats', quando: new Date().toISOString(), origem: location.href }) }).catch(() => {});
     }
     if (b.dataset.orc === 'direct') {
       const msg = mensagem(); navigator.clipboard?.writeText(msg).catch(() => {});

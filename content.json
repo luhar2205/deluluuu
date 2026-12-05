@@ -1070,7 +1070,7 @@
   },
   "orcamento": {
     "titulo": "bora montar seu orçamento?",
-    "sub": "responde aqui que eu monto a mensagem pra você enviar no whats.",
+    "sub": "responde rapidinho e eu monto a mensagem pronta pra você mandar.",
     "perguntas": [
       {
         "id": "servico",
@@ -1101,10 +1101,62 @@
         "so": "evento"
       },
       {
+        "id": "convite",
+        "p": "que tipo de peça?",
+        "tipo": "opcoes",
+        "opcoes": [
+          "convite digital (zap e story)",
+          "convite interativo (site com link)",
+          "flyer",
+          "pra imprimir",
+          "vídeo ou motion"
+        ],
+        "so": "convite"
+      },
+      {
+        "id": "marca",
+        "p": "qual o nome da marca ou do negócio?",
+        "tipo": "texto",
+        "dica": "ex.: Doces da Bia",
+        "so": "logo|social"
+      },
+      {
+        "id": "ramo",
+        "p": "o que ela faz?",
+        "tipo": "texto",
+        "dica": "ex.: confeitaria artesanal em Cariacica",
+        "so": "logo|social"
+      },
+      {
+        "id": "situacao",
+        "p": "em que pé tá?",
+        "tipo": "opcoes",
+        "opcoes": [
+          "começando do zero",
+          "já tenho logo, quero renovar"
+        ],
+        "so": "logo"
+      },
+      {
+        "id": "perfil",
+        "p": "qual o @ do instagram?",
+        "tipo": "texto",
+        "dica": "se ainda não tem, pode pular",
+        "so": "social"
+      },
+      {
+        "id": "produto",
+        "p": "o que a gente vai fotografar?",
+        "tipo": "texto",
+        "dica": "ex.: cardápio novo, coleção de roupa, fachada",
+        "so": "publi"
+      },
+      {
         "id": "data",
         "p": "qual a data?",
         "tipo": "data",
-        "dica": "se ainda não sabe, pode pular"
+        "dica": "se ainda não sabe, pode pular",
+        "so": "evento|convite|publi"
       },
       {
         "id": "horario",
@@ -1142,7 +1194,8 @@
           "Viana",
           "Guarapari",
           "outra cidade"
-        ]
+        ],
+        "so": "evento|social|publi"
       },
       {
         "id": "locais",
@@ -1155,6 +1208,17 @@
         "so": "evento"
       },
       {
+        "id": "prazo",
+        "p": "pra quando você precisa?",
+        "tipo": "opcoes",
+        "opcoes": [
+          "sem pressa",
+          "esse mês",
+          "é urgente"
+        ],
+        "so": "logo|convite|social"
+      },
+      {
         "id": "nome",
         "p": "e qual é o seu nome?",
         "tipo": "texto",
@@ -1164,7 +1228,7 @@
         "id": "obs",
         "p": "quer contar mais alguma coisa?",
         "tipo": "texto",
-        "dica": "opcional: tema, número de convidados, referências..."
+        "dica": "opcional: tema, referências, número de convidados..."
       }
     ],
     "fim": "prontinho! agora é só enviar no whats.",

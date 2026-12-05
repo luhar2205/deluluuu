@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>briefing · the delulu labs</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root { --papel:#F3F2EE; --tinta:#0F0F10; --verde:#00FF01; --cinza:#6b6b70; --tit:'Bricolage Grotesque',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace; }
+* { box-sizing:border-box; margin:0; }
+[hidden] { display:none !important; }
+body { background:var(--papel); color:var(--tinta); font:17px/1.45 var(--tit); padding:clamp(20px,5vw,56px) 20px 80px; }
+main { max-width:640px; margin:0 auto; }
+.etq { font:500 12px var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--cinza); }
+h1 { font:800 clamp(38px,9vw,64px)/.95 var(--tit); letter-spacing:-.03em; margin:10px 0 14px; }
+h1 em { font-style:normal; background:var(--verde); padding:0 .12em; }
+.intro { color:var(--cinza); margin-bottom:34px; }
+fieldset { border:0; padding:0; margin:0 0 26px; }
+legend, label > b { display:block; font:700 19px var(--tit); margin-bottom:4px; }
+small { display:block; color:var(--cinza); font-size:14px; margin-bottom:10px; }
+input[type=text], input[type=url], textarea { width:100%; font:inherit; padding:14px 16px; border:1.5px solid var(--tinta); border-radius:14px; background:#fff; }
+textarea { min-height:96px; resize:vertical; }
+input:focus, textarea:focus { outline:3px solid var(--verde); outline-offset:1px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chips label { cursor:pointer; }
+.chips input { position:absolute; opacity:0; pointer-events:none; }
+.chips span { display:inline-block; padding:10px 16px; border:1.5px solid var(--tinta); border-radius:999px; font-weight:600; font-size:15px; background:#fff; transition:background .15s, transform .15s; }
+.chips input:checked + span { background:var(--tinta); color:#fff; }
+.chips input:focus-visible + span { outline:3px solid var(--verde); }
+.chips span:active { transform:scale(.96); }
+.cores { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.cores input[type=color] { width:52px; height:52px; border:1.5px solid var(--tinta); border-radius:14px; padding:4px; background:#fff; cursor:pointer; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:18px; border:0; border-radius:999px; background:var(--tinta); color:#fff; font:700 17px var(--tit); cursor:pointer; margin-top:8px; }
+.btn i { width:10px; height:10px; border-radius:50%; background:var(--verde); }
+.btn--linha { background:transparent; color:var(--tinta); border:1.5px solid var(--tinta); }
+.pronto { background:#fff; border:1.5px solid var(--tinta); border-radius:22px; padding:24px; }
+.pronto h2 { font:800 32px/1 var(--tit); margin-bottom:10px; }
+pre { white-space:pre-wrap; font:14px/1.5 var(--mono); background:var(--papel); border-radius:14px; padding:16px; margin:14px 0; }
+.erro { color:#c0001a; font-weight:600; margin-top:8px; }
+</style>
+</head>
+<body>
+<main>
+  <span class="etq">the delulu labs · briefing</span>
+  <h1>me conta da tua <em>marca</em></h1>
+  <p class="intro">leva uns 5 minutinhos. quanto mais você contar, mais certeira sai a primeira proposta. nada aqui é prova: pode responder do teu jeito.</p>
+
+  <form id="f" novalidate>
+    <fieldset><label><b>código do pedido</b><small>tá na mensagem que você mandou (DL-...). se não tiver, pode deixar em branco.</small><input type="text" name="codigo" placeholder="DL-XXXXX" autocapitalize="characters"></label></fieldset>
+    <fieldset><label><b>teu nome *</b><input type="text" name="nome" required></label></fieldset>
+    <fieldset><label><b>nome da marca *</b><small>do jeito que tem que aparecer na logo</small><input type="text" name="marca" required></label></fieldset>
+    <fieldset><label><b>o que a marca faz e pra quem? *</b><small>ex.: doces artesanais pra festa, clientes de Cariacica e Vitória</small><textarea name="sobre" required></textarea></label></fieldset>
+    <fieldset><legend>se a marca fosse uma pessoa, ela seria...</legend><small>escolhe até 3</small>
+      <div class="chips" data-max="3">
+        <label><input type="checkbox" name="personalidade" value="divertida"><span>divertida</span></label>
+        <label><input type="checkbox" name="personalidade" value="elegante"><span>elegante</span></label>
+        <label><input type="checkbox" name="personalidade" value="acolhedora"><span>acolhedora</span></label>
+        <label><input type="checkbox" name="personalidade" value="moderna"><span>moderna</span></label>
+        <label><input type="checkbox" name="personalidade" value="ousada"><span>ousada</span></label>
+        <label><input type="checkbox" name="personalidade" value="tradicional"><span>tradicional</span></label>
+        <label><input type="checkbox" name="personalidade" value="natural"><span>natural</span></label>
+        <label><input type="checkbox" name="personalidade" value="minimalista"><span>minimalista</span></label>
+        <label><input type="checkbox" name="personalidade" value="jovem"><span>jovem</span></label>
+        <label><input type="checkbox" name="personalidade" value="séria"><span>séria</span></label>
+      </div></fieldset>
+    <fieldset><legend>cores</legend><small>escolhe as que você já imagina, ou escreve o que não quer de jeito nenhum</small>
+      <div class="cores"><input type="color" name="cor1" value="#00ff01"><input type="color" name="cor2" value="#0f0f10"><input type="color" name="cor3" value="#f3f2ee">
+        <div class="chips"><label><input type="checkbox" name="sem_cor" value="sim"><span>ainda não sei, me sugere</span></label></div></div>
+      <input type="text" name="cores_evitar" placeholder="cores que eu NÃO quero" style="margin-top:10px"></fieldset>
+    <fieldset><label><b>referências (moodboard)</b><small>link de uma pasta do Pinterest, perfis do Instagram ou marcas que você acha lindas. pode colar vários.</small><textarea name="referencias" placeholder="pinterest.com/... · @perfil · marca X"></textarea></label></fieldset>
+    <fieldset><label><b>tem alguma marca que você NÃO quer parecer?</b><input type="text" name="evitar"></label></fieldset>
+    <fieldset><legend>onde a marca vai aparecer?</legend>
+      <div class="chips">
+        <label><input type="checkbox" name="aplicacoes" value="instagram"><span>instagram</span></label>
+        <label><input type="checkbox" name="aplicacoes" value="embalagem"><span>embalagem / etiqueta</span></label>
+        <label><input type="checkbox" name="aplicacoes" value="fachada"><span>fachada / placa</span></label>
+        <label><input type="checkbox" name="aplicacoes" value="uniforme"><span>uniforme</span></label>
+        <label><input type="checkbox" name="aplicacoes" value="cartão"><span>cartão de visita</span></label>
+        <label><input type="checkbox" name="aplicacoes" value="site"><span>site</span></label>
+      </div></fieldset>
+    <fieldset><label><b>mais alguma coisa?</b><small>história da marca, símbolo que tem que aparecer, prazo...</small><textarea name="extra"></textarea></label></fieldset>
+    <button class="btn" type="submit"><i></i>enviar briefing</button>
+    <p class="erro" id="erro" hidden>falta preencher teu nome, o nome da marca e o que ela faz.</p>
+  </form>
+
+  <section class="pronto" id="pronto" hidden>
+    <h2>recebi ✦</h2>
+    <p>teu briefing já chegou pro Harley. pra deixar tudo no mesmo lugar, manda o resumo no whats também:</p>
+    <pre id="resumo"></pre>
+    <a class="btn" id="zap" target="_blank" rel="noopener"><i></i>mandar no whats</a>
+    <button class="btn btn--linha" type="button" id="copiar">copiar resumo</button>
+  </section>
+</main>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const C = await fetch('content.json').then((r) => r.json()).catch(() => ({}));
+const contato = C.contato || {};
+const vazio = (s) => !s || String(s).trim().startsWith('[');
+const cod = new URLSearchParams(location.search).get('c');
+if (cod) $('[name=codigo]').value = cod.toUpperCase();
+
+document.querySelectorAll('input[type=color]').forEach((i) => i.addEventListener('input', () => (i.dataset.mexeu = '1')));
+document.querySelectorAll('.chips[data-max]').forEach((g) => g.addEventListener('change', (e) => {
+  const marcados = g.querySelectorAll('input:checked');
+  if (marcados.length > +g.dataset.max) e.target.checked = false;
+}));
+
+$('#f').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const v = (k) => String(fd.get(k) || '').trim();
+  const lista = (k) => fd.getAll(k).join(', ');
+  if (!v('nome') || !v('marca') || !v('sobre')) { $('#erro').hidden = false; return; }
+  $('#erro').hidden = true;
+  const escolhidas = [...document.querySelectorAll('input[type=color][data-mexeu]')].map((i) => i.value);
+  const cores = fd.get('sem_cor') || !escolhidas.length ? 'me sugere' : escolhidas.join(' ');
+  const d = { tipo: 'briefing', codigo: v('codigo'), nome: v('nome'), marca: v('marca'), sobre: v('sobre'), personalidade: lista('personalidade'), cores, cores_evitar: v('cores_evitar'), referencias: v('referencias'), evitar: v('evitar'), aplicacoes: lista('aplicacoes'), extra: v('extra'), quando: new Date().toISOString() };
+  if (!vazio(contato.crm_webhook)) fetch(contato.crm_webhook, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(d) }).catch(() => {});
+  const L = [`*Briefing de marca${d.codigo ? ' · ' + d.codigo : ''}*`, ``, `• Marca: ${d.marca}`, `• O que faz: ${d.sobre}`];
+  if (d.personalidade) L.push(`• Personalidade: ${d.personalidade}`);
+  L.push(`• Cores: ${d.cores}${d.cores_evitar ? ' (evitar: ' + d.cores_evitar + ')' : ''}`);
+  if (d.referencias) L.push(`• Referências: ${d.referencias}`);
+  if (d.evitar) L.push(`• Não quero parecer: ${d.evitar}`);
+  if (d.aplicacoes) L.push(`• Onde vai aparecer: ${d.aplicacoes}`);
+  if (d.extra) L.push(`• Mais: ${d.extra}`);
+  L.push('', `— ${d.nome}`);
+  const msg = L.join('\n');
+  $('#resumo').textContent = msg;
+  const n = String(contato.whatsapp || '').replace(/\D/g, '');
+  if (!vazio(contato.whatsapp) && n.length >= 10) $('#zap').href = `https://wa.me/${n.startsWith('55') ? n : '55' + n}?text=${encodeURIComponent(msg)}`;
+  else $('#zap').hidden = true;
+  $('#f').hidden = true; $('#pronto').hidden = false; scrollTo({ top: 0, behavior: 'smooth' });
+});
+$('#copiar').onclick = () => { navigator.clipboard?.writeText($('#resumo').textContent); $('#copiar').textContent = 'copiado ✦'; };
+</script>
+</body>
+</html>
