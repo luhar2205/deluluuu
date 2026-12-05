@@ -773,10 +773,10 @@
           "nome": "Fucape Jr.",
           "tipo": "empresa júnior · fui diretor de marketing",
           "cor": "#D7261E",
-          "texto": "enquanto estudei na Fucape, fui diretor de marketing da Fucape Jr.: posicionamento, conteúdo e os reels da empresa. hoje eu estudo na UVV.",
+          "texto": "enquanto estudei na Fucape, fui diretor de marketing da Fucape Jr.: criei a logo, a identidade visual e a brand persona, e cuidei do posicionamento e dos reels. hoje eu estudo na UVV.",
           "fiz": [
-            "posicionamento",
-            "roteiro",
+            "logo e identidade",
+            "brand persona",
             "reels"
           ],
           "itens": [
@@ -1037,6 +1037,45 @@
           ]
         },
         {
+          "nome": "Fucape Jr.",
+          "tipo": "identidade visual + brand persona · empresa júnior",
+          "cor": "#C40C0C",
+          "texto": "quando fui diretor de marketing da Fucape Jr., criei a marca da empresa júnior: logo com o mapa do Espírito Santo ao fundo, a versão reduzida \"fu jr.\" com os três pontos vermelhos, o negativo e a brand persona.",
+          "cores": [
+            "#C40C0C",
+            "#F81212",
+            "#B90000",
+            "#02111B",
+            "#D4D9DE"
+          ],
+          "itens": [
+            {
+              "src": "media/v11/marca/fucape-oficial.webp",
+              "legenda": "logo oficial",
+              "ar": "1600/1000",
+              "col": 8
+            },
+            {
+              "src": "media/v11/marca/fucape-reduzida.webp",
+              "legenda": "versão reduzida",
+              "ar": "1/1",
+              "col": 4
+            },
+            {
+              "src": "media/v11/marca/fucape-negativo.webp",
+              "legenda": "negativo",
+              "ar": "1600/1000",
+              "col": 6
+            },
+            {
+              "src": "media/v11/marca/fucape-nome.webp",
+              "legenda": "só o nome",
+              "ar": "1600/1000",
+              "col": 6
+            }
+          ]
+        },
+        {
           "nome": "Grupo Hutter",
           "tipo": "identidade + brand book · grupo de empresas",
           "cor": "#082B52",
@@ -1231,62 +1270,21 @@
           ]
         },
         {
-          "nome": "JÁ PIN",
-          "tipo": "key visual · restaurante japonês",
-          "cor": "#E0322B",
-          "texto": "\"toda quarta pede japa\": um restaurante japonês com mascote, gato desenhado à mão e sushi em primeiro plano.",
-          "fiz": [
-            "key visual",
-            "post"
-          ],
-          "itens": [
-            {
-              "src": "media/v10/design/japin-kv.webp",
-              "legenda": "key visual",
-              "ar": "2400/1245",
-              "col": 8
-            },
-            {
-              "src": "media/v10/design/japin-post.webp",
-              "legenda": "post",
-              "ar": "1080/1350",
-              "col": 4
-            }
-          ]
-        },
-        {
           "nome": "Coisas Naturais",
-          "tipo": "key visual · Cais das Artes",
+          "tipo": "campanha de lançamento · Cais das Artes · UVV",
           "cor": "#E4002B",
-          "texto": "a exposição Coisas Naturais com três atrações e food trucks: posts e KV em vermelho e amarelo, com recortes de papel.",
+          "texto": "a exposição Coisas Naturais em quatro posts que contam a história em ordem: teaser, save the date, key visual com as três atrações e o anúncio dos food trucks. vermelho e amarelo, recorte de papel e textura impressa. feito por mim e pelo Danilo Santos.",
           "fiz": [
-            "key visual",
-            "posts"
+            "conceito",
+            "sequência de posts",
+            "key visual"
           ],
           "itens": [
             {
-              "src": "media/v10/design/cais-1.webp",
-              "legenda": "",
-              "ar": "1080/1350",
-              "col": 3
-            },
-            {
-              "src": "media/v10/design/cais-3.webp",
-              "legenda": "",
-              "ar": "1080/1350",
-              "col": 3
-            },
-            {
-              "src": "media/v10/design/cais-2.webp",
-              "legenda": "",
-              "ar": "1080/1350",
-              "col": 3
-            },
-            {
-              "src": "media/v10/design/cais-4.webp",
-              "legenda": "",
-              "ar": "1080/1350",
-              "col": 3
+              "src": "media/v11/cais-board.webp",
+              "legenda": "teaser → save the date → key visual → food trucks",
+              "ar": "2400/1150",
+              "col": 12
             }
           ]
         },
@@ -1690,7 +1688,9 @@
         "selo": "o mais pedido",
         "botao": "consultar minha data",
         "servico": "foto e vídeo de evento",
-        "msg": ""
+        "msg": "",
+        "num": "4h",
+        "cor": "#00FF01"
       },
       {
         "nome": "evento 2 horas",
@@ -1705,7 +1705,9 @@
         "selo": "",
         "botao": "consultar minha data",
         "servico": "foto e vídeo de evento",
-        "msg": ""
+        "msg": "",
+        "num": "2h",
+        "cor": "#00FF01"
       },
       {
         "nome": "social media mensal",
@@ -1720,7 +1722,9 @@
         "selo": "",
         "botao": "pedir orçamento",
         "servico": "social media",
-        "msg": ""
+        "msg": "",
+        "num": "8×",
+        "cor": "#C8B8FF"
       },
       {
         "nome": "marca do zero",
@@ -1735,7 +1739,9 @@
         "selo": "",
         "botao": "pedir orçamento",
         "servico": "logo e identidade",
-        "msg": ""
+        "msg": "",
+        "num": "logo",
+        "cor": "#FFE45C"
       },
       {
         "nome": "convite interativo",
@@ -1750,7 +1756,9 @@
         "selo": "",
         "botao": "pedir orçamento",
         "servico": "design, campanha e convite",
-        "msg": ""
+        "msg": "",
+        "num": "XV",
+        "cor": "#FF9ED8"
       }
     ],
     "confianca": [
@@ -1837,13 +1845,13 @@
         "tipo": "eventos"
       },
       {
-        "src": "media/v10/design/japin-kv.webp",
-        "titulo": "JÁ PIN",
-        "tipo": "design"
-      },
-      {
         "src": "media/v10/marca/hutter-bb-1.webp",
         "titulo": "Grupo Hutter",
+        "tipo": "marca"
+      },
+      {
+        "src": "media/v11/marca/fucape-oficial.webp",
+        "titulo": "Fucape Jr.",
         "tipo": "marca"
       },
       {
@@ -1877,7 +1885,7 @@
         "tipo": "eventos"
       },
       {
-        "src": "media/v10/design/cais-3.webp",
+        "src": "media/v10/design/cais-1.webp",
         "titulo": "Coisas Naturais",
         "tipo": "design"
       },
@@ -1989,7 +1997,7 @@
         "ano": "2025",
         "titulo": "diretor de marketing",
         "onde": "Fucape Jr. Consultoria",
-        "texto": "fui diretor de marketing da Fucape Jr. enquanto estudava na Fucape: posicionamento, conteúdo e os reels da empresa júnior.",
+        "texto": "fui diretor de marketing da Fucape Jr. enquanto estudava na Fucape: criei a logo, a identidade visual e a brand persona da empresa júnior, e cuidei do conteúdo e dos reels.",
         "link": "https://www.fucapejr.com.br/",
         "cor": "#FF9ED8",
         "foto": "media/v10/capas/fucape-rosto.webp"
@@ -2126,7 +2134,7 @@
         },
         {
           "titulo": "Fucape Jr.",
-          "texto": "fui diretor de marketing da empresa júnior de consultoria da Fucape enquanto estudei lá. hoje eu estudo na UVV.",
+          "texto": "fui diretor de marketing da empresa júnior de consultoria da Fucape enquanto estudei lá: criei a logo, a identidade visual e a brand persona. hoje eu estudo na UVV.",
           "link": "https://www.fucapejr.com.br/"
         }
       ]
@@ -2183,23 +2191,12 @@
         ]
       },
       {
-        "titulo": "JÁ PIN",
-        "tag": "key visual · Processos Digitais I",
-        "texto": "key visual de um restaurante japonês: \"toda quarta pede japa\".",
-        "resultado": "KV + post",
-        "equipe": "Harley Luiz",
-        "capa": "media/v10/design/japin-kv.webp",
-        "imagens": [
-          "media/v10/design/japin-post.webp"
-        ]
-      },
-      {
         "titulo": "Coisas Naturais · Cais das Artes",
         "tag": "post e KV · Processos Digitais I",
         "texto": "divulgação da exposição Coisas Naturais com food trucks.",
         "resultado": "4 posts + KV",
-        "equipe": "Harley Luiz",
-        "capa": "media/v10/design/cais-3.webp",
+        "equipe": "Harley Luiz e Danilo Santos",
+        "capa": "media/v11/cais-board.webp",
         "imagens": [
           "media/v10/design/cais-1.webp",
           "media/v10/design/cais-2.webp"

@@ -982,3 +982,17 @@ body.guia .madrinha { opacity: 1; }
 .reels--largo { height: clamp(230px, 32vw, 460px); }
 .reels--largo .reel { width: clamp(330px, 46vw, 680px); margin-left: calc(clamp(330px, 46vw, 680px) / -2); aspect-ratio: 16 / 9; }
 .filmes__trilho { scroll-padding-inline: var(--m); }
+
+/* ===== v11: sistema duotom — cada serviço tem uma cor, toda foto fala essa cor ===== */
+.cartao__img { background: var(--cor); }
+.cartao__img img { filter: grayscale(1) contrast(1.18) brightness(1.02); mix-blend-mode: multiply; }
+.cartao.aberto .cartao__img img { filter: none; mix-blend-mode: normal; }
+@media (max-width: 900px) { .cartao__img img { filter: none; mix-blend-mode: normal; } }
+
+.pac__foto { aspect-ratio: 4 / 5 !important; }
+.pac__foto--duo { background: var(--pc); isolation: isolate; }
+.pac__foto--duo img { filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; transition: filter .6s, transform 1s var(--ease); }
+.pac:hover .pac__foto--duo img { filter: none; mix-blend-mode: normal; }
+.pac__num { position: absolute; z-index: 2; left: 14px; bottom: 4px; font: 800 clamp(72px, 7.4vw, 128px)/.82 var(--tit); font-stretch: 72%; letter-spacing: -.05em; color: var(--pc); text-shadow: 0 2px 30px rgba(0,0,0,.35); pointer-events: none; transition: translate .6s var(--mola); }
+.pac__foto--duo::before { content: ''; position: absolute; inset: 45% 0 0; z-index: 1; background: linear-gradient(180deg, transparent, rgba(15,15,16,.85)); pointer-events: none; }
+.pac:hover .pac__num { translate: 0 -6px; }

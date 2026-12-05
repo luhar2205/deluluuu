@@ -277,8 +277,8 @@ function render() {
   const P = C.pacotes; const bichos = ['fada-verde', 'sol-roxo', 'fada-rosa', 'sol-amarelo']; const cores = ['#00FF01', '#C8B8FF', '#FFE45C', '#FF9ED8'];
   $('.pacotes').innerHTML = `${cab('03', 'pacotes', 'o valor sai no whats', 'pacotes.titulo', 'pacotes.sub')}
     <div class="pac__agenda">${!vazio(P.agenda) ? `<span class="pac__ponto"></span>${t('pacotes.agenda')}` : t('pacotes.agenda')}</div>
-    <div class="pacs">${P.itens.map((p, i) => `<article class="pac" data-surge style="--d:${i}">
-      <div class="pac__foto">${p.foto && !vazio(p.foto) ? `<img src="${esc(p.foto)}" alt="" loading="lazy" data-img="pacotes.itens.${i}.foto">` : `<div class="pac__cor" style="background:${cores[i % 4]}" data-img="pacotes.itens.${i}.foto"><img src="media/logo/${bichos[i % 4]}.webp" alt=""></div>`}${p.selo && !vazio(p.selo) ? `<span class="pac__selo">${t(`pacotes.itens.${i}.selo`)}</span>` : ''}</div>
+    <div class="pacs">${P.itens.map((p, i) => `<article class="pac" data-surge style="--d:${i};--pc:${esc(p.cor || cores[i % 4])}">
+      <div class="pac__foto${p.num ? ' pac__foto--duo' : ''}">${p.num ? `<span class="pac__num" aria-hidden="true">${esc(p.num)}</span>` : ''}${p.foto && !vazio(p.foto) ? `<img src="${esc(p.foto)}" alt="" loading="lazy" data-img="pacotes.itens.${i}.foto">` : `<div class="pac__cor" style="background:${cores[i % 4]}" data-img="pacotes.itens.${i}.foto"><img src="media/logo/${bichos[i % 4]}.webp" alt=""></div>`}${p.selo && !vazio(p.selo) ? `<span class="pac__selo">${t(`pacotes.itens.${i}.selo`)}</span>` : ''}</div>
       ${t(`pacotes.itens.${i}.nome`, 'h3')}${t(`pacotes.itens.${i}.meta`, 'p', 'pac__meta')}${p.ideal ? `<p class="pac__ideal"><b>ideal pra</b> ${t(`pacotes.itens.${i}.ideal`)}</p>` : ''}
       <ul>${p.inclui.map((x, j) => `<li>${t(`pacotes.itens.${i}.inclui.${j}`)}</li>`).join('')}</ul>
       <button type="button" class="btn" data-orcamento data-servico="${esc(p.servico || '')}"><i></i>${esc(p.botao || 'pedir orçamento')}</button></article>`).join('')}</div>
