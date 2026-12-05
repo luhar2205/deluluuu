@@ -78,43 +78,60 @@
         "cobertura de 2h ou 4h, com hora extra se precisar"
       ],
       "msg": "Oi Harley! Quero consultar minha data pra foto e vídeo de evento.",
-      "video": "",
       "fim": "a próxima festa pode ser a sua.",
       "cases": [
         {
           "nome": "Allef & Nathiely",
-          "tipo": "casamento civil · filme + fotos",
+          "tipo": "casamento · filme",
           "cor": "#00C853",
-          "texto": "cerimônia no civil e festa no mesmo dia. fotos tratadas e um filme vertical com música, do sim ao bolo.",
+          "texto": "o casamento inteiro num filme: preparação, cerimônia, festa e o bolo. editado com música e corte no ritmo.",
           "fiz": [
-            "fotos",
-            "filme vertical",
+            "captação",
+            "filme",
             "edição"
           ],
           "itens": [
             {
-              "src": "media/v9/video/casamento-allef-nathiely.mp4",
+              "src": "media/v10/video/casamento-allef-nathiely.mp4",
               "legenda": "o filme",
-              "ar": "9/16",
-              "col": 4,
-              "capa": "media/v9/video/casamento-allef-nathiely.webp"
-            },
+              "ar": "1920/1080",
+              "col": 12,
+              "capa": "media/v10/video/casamento-allef-nathiely.webp"
+            }
+          ]
+        },
+        {
+          "nome": "Casamento no cartório",
+          "tipo": "casamento civil · fotos",
+          "cor": "#7FC8A9",
+          "texto": "o sim no cartório e a comemoração em família logo depois: alianças, certidão e os abraços.",
+          "fiz": [
+            "fotos tratadas",
+            "família"
+          ],
+          "itens": [
             {
               "src": "media/portfolio/eventos/casamento-civil-3.webp",
               "legenda": "mãe e filha",
-              "ar": "4/3",
+              "ar": "1600/1200",
               "col": 8
             },
             {
-              "src": "media/v9/eventos/civil-1.webp",
+              "src": "media/portfolio/eventos/casamento-civil-5.webp",
               "legenda": "as alianças",
-              "ar": "4/3",
-              "col": 6
+              "ar": "1200/1600",
+              "col": 4
             },
             {
               "src": "media/v9/eventos/civil-4.webp",
               "legenda": "o beijo na testa",
-              "ar": "4/3",
+              "ar": "1600/1200",
+              "col": 6
+            },
+            {
+              "src": "media/v9/eventos/civil-1.webp",
+              "legenda": "a aliança",
+              "ar": "1600/1200",
               "col": 6
             }
           ]
@@ -122,7 +139,7 @@
         {
           "nome": "Mônica & Adilson",
           "tipo": "bodas · 30 anos de história",
-          "cor": "#7FC8A9",
+          "cor": "#C9A66B",
           "texto": "renovação dos votos na igreja e festa à noite. trinta anos juntos merecem cobertura de cinema.",
           "fiz": [
             "cerimônia",
@@ -131,40 +148,28 @@
           ],
           "itens": [
             {
-              "src": "media/v9/video/bodas-monica-adilson.mp4",
+              "src": "media/v10/video/bodas-monica-adilson.mp4",
               "legenda": "o filme",
-              "ar": "9/16",
-              "col": 4,
-              "capa": "media/v9/video/bodas-monica-adilson.webp"
+              "ar": "1920/1080",
+              "col": 12,
+              "capa": "media/v10/video/bodas-monica-adilson.webp"
             },
             {
-              "src": "media/portfolio/eventos/casamento-igreja-1.webp",
-              "legenda": "o casal",
-              "ar": "3/4",
+              "src": "media/v10/eventos/bodas-3.webp",
+              "legenda": "",
+              "ar": "1200/1600",
               "col": 4
             },
             {
-              "src": "media/portfolio/eventos/casamento-igreja-5.webp",
+              "src": "media/v10/eventos/bodas-5.webp",
               "legenda": "o sim, de novo",
-              "ar": "3/4",
+              "ar": "1200/1600",
               "col": 4
             },
             {
-              "src": "media/portfolio/eventos/casamento-igreja-3.webp",
+              "src": "media/v10/eventos/bodas-1.webp",
               "legenda": "",
-              "ar": "3/4",
-              "col": 4
-            },
-            {
-              "src": "media/portfolio/eventos/casamento-igreja-4.webp",
-              "legenda": "",
-              "ar": "3/4",
-              "col": 4
-            },
-            {
-              "src": "media/portfolio/eventos/casamento-igreja-2.webp",
-              "legenda": "",
-              "ar": "3/4",
+              "ar": "1200/1600",
               "col": 4
             }
           ]
@@ -181,36 +186,29 @@
           ],
           "itens": [
             {
-              "src": "media/v9/video/aniversario-davi-5.mp4",
+              "src": "media/v10/video/aniversario-davi-5.mp4",
               "legenda": "o filme",
-              "ar": "9/16",
+              "ar": "1080/1920",
               "col": 4,
-              "capa": "media/v9/video/aniversario-davi-5.webp"
-            },
-            {
-              "src": "media/v9/eventos/davi5-decor-1.webp",
-              "legenda": "a mesa",
-              "ar": "4/3",
-              "col": 8
+              "capa": "media/v10/video/aniversario-davi-5.webp"
             },
             {
               "src": "media/v9/eventos/davi5-1.webp",
               "legenda": "",
-              "ar": "3/4",
+              "ar": "1200/1600",
               "col": 4
             },
             {
               "src": "media/v9/eventos/davi5-3.webp",
               "legenda": "",
-              "ar": "3/4",
+              "ar": "1200/1600",
               "col": 4
             },
             {
-              "src": "media/v9/video/aniversario-davi-5-curto.mp4",
-              "legenda": "versão curta pro story",
-              "ar": "9/16",
-              "col": 4,
-              "capa": "media/v9/video/aniversario-davi-5-curto.webp"
+              "src": "media/v9/eventos/davi5-decor-1.webp",
+              "legenda": "a mesa",
+              "ar": "1600/1200",
+              "col": 12
             }
           ]
         },
@@ -234,31 +232,31 @@
             {
               "src": "media/v9/eventos/minnie-2.webp",
               "legenda": "",
-              "ar": "3/4",
+              "ar": "1200/1600",
               "col": 4
             },
             {
               "src": "media/v9/eventos/minnie-1.webp",
               "legenda": "",
-              "ar": "3/4",
+              "ar": "1200/1600",
               "col": 4
             },
             {
               "src": "media/v9/eventos/minnie-4.webp",
               "legenda": "",
-              "ar": "3/4",
+              "ar": "1200/1600",
               "col": 4
             },
             {
               "src": "media/v9/eventos/minnie-6.webp",
               "legenda": "",
-              "ar": "3/4",
+              "ar": "1200/1600",
               "col": 6
             },
             {
               "src": "media/v9/eventos/minnie-8.webp",
               "legenda": "",
-              "ar": "3/4",
+              "ar": "1200/1600",
               "col": 6
             }
           ]
@@ -276,25 +274,25 @@
             {
               "src": "media/v9/eventos/davi6-1.webp",
               "legenda": "",
-              "ar": "3/4",
+              "ar": "1200/1600",
               "col": 3
             },
             {
               "src": "media/portfolio/eventos/infantil-davi-5.webp",
               "legenda": "o sopro",
-              "ar": "3/4",
+              "ar": "1200/1600",
               "col": 3
             },
             {
               "src": "media/v9/eventos/davi6-3.webp",
               "legenda": "",
-              "ar": "3/4",
+              "ar": "1200/1600",
               "col": 3
             },
             {
               "src": "media/portfolio/eventos/infantil-davi-6.webp",
               "legenda": "",
-              "ar": "3/4",
+              "ar": "1200/1600",
               "col": 3
             }
           ]
@@ -311,35 +309,29 @@
           ],
           "itens": [
             {
-              "src": "media/v9/video/festa-60-anos.mp4",
+              "src": "media/v10/video/festa-60-anos.mp4",
               "legenda": "os momentos",
-              "ar": "9/16",
-              "col": 4,
-              "capa": "media/v9/video/festa-60-anos.webp"
+              "ar": "1920/1080",
+              "col": 6,
+              "capa": "media/v10/video/festa-60-anos.webp"
             },
             {
-              "src": "media/v9/video/festa-60-anos-pista.mp4",
+              "src": "media/v10/video/festa-60-anos-pista.mp4",
               "legenda": "a pista",
-              "ar": "9/16",
-              "col": 4,
-              "capa": "media/v9/video/festa-60-anos-pista.webp"
-            },
-            {
-              "src": "media/portfolio/eventos/festa-60-6.webp",
-              "legenda": "",
-              "ar": "3/4",
-              "col": 4
+              "ar": "1920/1080",
+              "col": 6,
+              "capa": "media/v10/video/festa-60-anos-pista.webp"
             },
             {
               "src": "media/portfolio/eventos/festa-60-1.webp",
               "legenda": "a decoração",
-              "ar": "4/3",
+              "ar": "1600/1200",
               "col": 6
             },
             {
               "src": "media/portfolio/eventos/festa-60-3.webp",
               "legenda": "a turma",
-              "ar": "4/3",
+              "ar": "1600/1200",
               "col": 6
             }
           ]
@@ -348,63 +340,30 @@
           "nome": "Workshop de balões",
           "tipo": "curso · cobertura completa",
           "cor": "#C8B8FF",
-          "texto": "um dia inteiro de curso registrado: aula, prática, turma e o resultado final.",
+          "texto": "cerimonialista e decoradora, ela deu um workshop de balões e eu registrei o dia todo: aula, prática, turma e resultado.",
           "fiz": [
             "fotos",
             "filme do curso"
           ],
           "itens": [
             {
-              "src": "media/v9/video/workshop-baloes.mp4",
+              "src": "media/v10/video/workshop-baloes.mp4",
               "legenda": "o filme",
-              "ar": "9/16",
-              "col": 4,
-              "capa": "media/v9/video/workshop-baloes.webp"
+              "ar": "1920/1080",
+              "col": 12,
+              "capa": "media/v10/video/workshop-baloes.webp"
             },
             {
               "src": "media/portfolio/eventos/baloes-6.webp",
               "legenda": "a professora",
-              "ar": "4/3",
-              "col": 8
+              "ar": "1600/1200",
+              "col": 6
             },
             {
               "src": "media/portfolio/eventos/baloes-5.webp",
               "legenda": "a turma",
-              "ar": "4/3",
+              "ar": "1600/1200",
               "col": 6
-            },
-            {
-              "src": "media/v9/eventos/baloes-2.webp",
-              "legenda": "",
-              "ar": "4/3",
-              "col": 6
-            }
-          ]
-        },
-        {
-          "nome": "JUMP e Identidade",
-          "tipo": "eventos de jovens · igreja",
-          "cor": "#0F0F10",
-          "texto": "louvor, pregação e muita energia. filmes rápidos, com legenda e corte no ritmo da música.",
-          "fiz": [
-            "filme",
-            "legenda",
-            "edição no ritmo"
-          ],
-          "itens": [
-            {
-              "src": "media/v9/video/jump-jovens.mp4",
-              "legenda": "JUMP",
-              "ar": "9/16",
-              "col": 4,
-              "capa": "media/v9/video/jump-jovens.webp"
-            },
-            {
-              "src": "media/v9/video/identidade-dia-01.mp4",
-              "legenda": "Identidade · dia 01",
-              "ar": "9/16",
-              "col": 4,
-              "capa": "media/v9/video/identidade-dia-01.webp"
             }
           ]
         }
@@ -415,7 +374,7 @@
       "nome": "social media",
       "frase": "teu instagram andando sem você pensar nisso: eu planejo, crio, escrevo e publico. você só aprova.",
       "cor": "#C8B8FF",
-      "capa": "media/portfolio/social/radio-grade.webp",
+      "capa": "media/v10/capas/social-card.webp",
       "para": [
         "loja",
         "clínica",
@@ -431,7 +390,6 @@
         "gravação na empresa pode entrar no pacote"
       ],
       "msg": "Oi Harley! Quero um orçamento de social media pra minha empresa:",
-      "video": "",
       "fim": "teu perfil pode ser o próximo case.",
       "cases": [
         {
@@ -446,25 +404,25 @@
           ],
           "itens": [
             {
-              "src": "media/v9/video/tokpiso-porcelanato.mp4",
+              "src": "media/v10/video/tokpiso-porcelanato.mp4",
               "legenda": "porcelanato e área externa",
-              "ar": "9/16",
+              "ar": "1080/1920",
               "col": 4,
-              "capa": "media/v9/video/tokpiso-porcelanato.webp"
+              "capa": "media/v10/video/tokpiso-porcelanato.webp"
             },
             {
-              "src": "media/v9/video/tokpiso-lancamento.mp4",
+              "src": "media/v10/video/tokpiso-lancamento.mp4",
               "legenda": "lançamento na loja",
-              "ar": "9/16",
+              "ar": "1080/1920",
               "col": 4,
-              "capa": "media/v9/video/tokpiso-lancamento.webp"
+              "capa": "media/v10/video/tokpiso-lancamento.webp"
             },
             {
-              "src": "media/v9/video/tokpiso-tintas.mp4",
+              "src": "media/v10/video/tokpiso-tintas.mp4",
               "legenda": "linha de tintas",
-              "ar": "9/16",
+              "ar": "1080/1920",
               "col": 4,
-              "capa": "media/v9/video/tokpiso-tintas.webp"
+              "capa": "media/v10/video/tokpiso-tintas.webp"
             }
           ]
         },
@@ -480,58 +438,25 @@
           ],
           "itens": [
             {
-              "src": "media/v9/video/decor-dreams-minnie.mp4",
+              "src": "media/v10/video/decor-dreams-minnie.mp4",
               "legenda": "tema Minnie",
-              "ar": "9/16",
+              "ar": "1080/1920",
               "col": 6,
-              "capa": "media/v9/video/decor-dreams-minnie.webp"
+              "capa": "media/v10/video/decor-dreams-minnie.webp"
             },
             {
-              "src": "media/v9/video/decor-dreams-luccas.mp4",
+              "src": "media/v10/video/decor-dreams-luccas.mp4",
               "legenda": "tema Luccas Neto",
-              "ar": "9/16",
+              "ar": "1080/1920",
               "col": 6,
-              "capa": "media/v9/video/decor-dreams-luccas.webp"
+              "capa": "media/v10/video/decor-dreams-luccas.webp"
             },
             {
-              "src": "media/v9/video/decor-dreams-flores.mp4",
+              "src": "media/v10/video/decor-dreams-flores.mp4",
               "legenda": "decoração floral",
-              "ar": "16/9",
+              "ar": "1920/1080",
               "col": 12,
-              "capa": "media/v9/video/decor-dreams-flores.webp"
-            }
-          ]
-        },
-        {
-          "nome": "Professora de balões",
-          "tipo": "criadora de conteúdo · reels de humor",
-          "cor": "#8E5CFF",
-          "texto": "esquete de humor pra quem dá curso: roteiro com cara de trend e edição que segura até o fim.",
-          "fiz": [
-            "roteiro",
-            "direção",
-            "edição"
-          ],
-          "itens": [
-            {
-              "src": "media/v9/video/professora-baloes.mp4",
-              "legenda": "esquete",
-              "ar": "9/16",
-              "col": 4,
-              "capa": "media/v9/video/professora-baloes.webp"
-            },
-            {
-              "src": "media/v9/video/humor-cozinha.mp4",
-              "legenda": "outra esquete",
-              "ar": "9/16",
-              "col": 4,
-              "capa": "media/v9/video/humor-cozinha.webp"
-            },
-            {
-              "src": "media/portfolio/eventos/baloes-6.webp",
-              "legenda": "o workshop dela",
-              "ar": "4/3",
-              "col": 4
+              "capa": "media/v10/video/decor-dreams-flores.webp"
             }
           ]
         },
@@ -539,29 +464,149 @@
           "nome": "InPack",
           "tipo": "logística · feed mensal",
           "cor": "#0B4F8A",
-          "texto": "calendário, carrosséis e posts pra uma empresa de logística falar com e-commerce.",
+          "texto": "calendário, carrosséis e posts pra uma empresa de logística conversar com quem vende online.",
           "fiz": [
             "calendário",
             "carrosséis",
             "copy"
           ],
+          "calendario": {
+            "titulo": "abril a junho · 2 a 3 posts por semana",
+            "semanas": [
+              {
+                "nome": "semana 1",
+                "datas": "23 a 30 de abril",
+                "posts": [
+                  {
+                    "img": "media/v10/social/inpack-01-mini.webp",
+                    "ed": "provocação",
+                    "titulo": "teu e-commerce tem espaço pra crescer?",
+                    "fmt": "carrossel"
+                  },
+                  {
+                    "img": "media/v10/social/inpack-02-mini.webp",
+                    "ed": "processo",
+                    "titulo": "a jornada do teu produto na InPack",
+                    "fmt": "carrossel"
+                  },
+                  {
+                    "img": "media/v10/social/inpack-03-mini.webp",
+                    "ed": "data",
+                    "titulo": "dia do trabalhador",
+                    "fmt": "post"
+                  }
+                ]
+              },
+              {
+                "nome": "semana 2",
+                "datas": "5 a 12 de maio",
+                "posts": [
+                  {
+                    "img": "media/v10/social/inpack-04-mini.webp",
+                    "ed": "serviço",
+                    "titulo": "faturou? saiu. expedição D0",
+                    "fmt": "post"
+                  },
+                  {
+                    "img": "media/v10/social/inpack-05-mini.webp",
+                    "ed": "tecnologia",
+                    "titulo": "onde está teu produto nos 4.800 m²",
+                    "fmt": "carrossel"
+                  },
+                  {
+                    "img": "media/v10/social/inpack-06-mini.webp",
+                    "ed": "vantagem",
+                    "titulo": "operar no ES = mais margem",
+                    "fmt": "carrossel"
+                  }
+                ]
+              },
+              {
+                "nome": "semana 3",
+                "datas": "19 a 28 de maio",
+                "posts": [
+                  {
+                    "img": "media/v10/social/inpack-07-mini.webp",
+                    "ed": "provocação",
+                    "titulo": "o que perde com logística própria?",
+                    "fmt": "carrossel"
+                  },
+                  {
+                    "img": "media/v10/social/inpack-09-mini.webp",
+                    "ed": "serviço",
+                    "titulo": "a InPack resolve antes da caixa fechar",
+                    "fmt": "post"
+                  },
+                  {
+                    "img": "media/v10/social/inpack-10-mini.webp",
+                    "ed": "provocação",
+                    "titulo": "e se tuas vendas dobrarem amanhã?",
+                    "fmt": "post"
+                  },
+                  {
+                    "img": "media/v10/social/inpack-11-mini.webp",
+                    "ed": "vantagem",
+                    "titulo": "custo fixo vira variável",
+                    "fmt": "post"
+                  }
+                ]
+              },
+              {
+                "nome": "semana 4",
+                "datas": "2 a 4 de junho",
+                "posts": [
+                  {
+                    "img": "media/v10/social/inpack-12-mini.webp",
+                    "ed": "dor",
+                    "titulo": "horas exportando planilha de pedido",
+                    "fmt": "post"
+                  },
+                  {
+                    "img": "media/v10/social/inpack-14-mini.webp",
+                    "ed": "prova",
+                    "titulo": "99,9% de precisão",
+                    "fmt": "post"
+                  },
+                  {
+                    "img": "media/v10/social/inpack-15-mini.webp",
+                    "ed": "objeção",
+                    "titulo": "medo de pausar o site pra mudar?",
+                    "fmt": "post"
+                  }
+                ]
+              }
+            ]
+          },
           "itens": [
             {
               "src": "media/portfolio/social/inpack-grade.webp",
               "legenda": "o feed",
               "ar": "1104/1374",
-              "col": 6
+              "col": 6,
+              "rs": 1
             },
             {
-              "src": "media/portfolio/social/inpack-04.webp",
-              "legenda": "post",
-              "ar": "4/5",
+              "src": "media/v10/social/inpack-06.webp",
+              "legenda": "",
+              "ar": "1080/1350",
               "col": 3
             },
             {
-              "src": "media/portfolio/social/inpack-15.webp",
-              "legenda": "post",
-              "ar": "4/5",
+              "src": "media/v10/social/inpack-07.webp",
+              "legenda": "",
+              "ar": "1080/1350",
+              "col": 3
+            },
+            {
+              "src": "media/v10/social/inpack-09.webp",
+              "legenda": "",
+              "ar": "1080/1350",
+              "col": 3
+            },
+            {
+              "src": "media/v10/social/inpack-15.webp",
+              "legenda": "",
+              "ar": "1080/1350",
               "col": 3
             }
           ]
@@ -570,19 +615,97 @@
           "nome": "Rádio Cidade",
           "tipo": "campanha · UVV",
           "cor": "#E61973",
-          "texto": "feed, reels e stories das editorias No Radar, Lançamento e Fofoca, dentro da identidade que a gente criou.",
+          "texto": "três editorias (No Radar, Lançamento e Fofoca) em três semanas no ar, dentro da identidade que a gente criou.",
           "fiz": [
             "editorias",
             "feed",
             "reels",
             "stories"
           ],
+          "calendario": {
+            "titulo": "três semanas no ar",
+            "semanas": [
+              {
+                "nome": "semana 1",
+                "datas": "24 a 26 de novembro",
+                "posts": [
+                  {
+                    "img": "media/v10/social/01_NoRadar_BTS_feed-mini.webp",
+                    "ed": "No Radar",
+                    "titulo": "BTS de volta em 2027?",
+                    "fmt": "feed + stories · ter 18h"
+                  },
+                  {
+                    "img": "media/v10/social/05_Lancamento_IZA_capa-reels-mini.webp",
+                    "ed": "Lançamento",
+                    "titulo": "IZA, “ZAZA”",
+                    "fmt": "reels · qua 12h"
+                  },
+                  {
+                    "img": "media/v10/social/09_Fofoca_Terminos_carrossel-01-mini.webp",
+                    "ed": "Fofoca",
+                    "titulo": "temporada de términos?",
+                    "fmt": "carrossel · qui 18h"
+                  }
+                ]
+              },
+              {
+                "nome": "semana 2",
+                "datas": "1º a 3 de dezembro",
+                "posts": [
+                  {
+                    "img": "media/v10/social/02_NoRadar_Djavan_capa-reels-mini.webp",
+                    "ed": "No Radar",
+                    "titulo": "Djavan no Réveillon",
+                    "fmt": "reels · ter 18h"
+                  },
+                  {
+                    "img": "media/v10/social/04_Lancamento_BiFestinha_feed-mini.webp",
+                    "ed": "Lançamento",
+                    "titulo": "Ludmilla, “Bi Festinha”",
+                    "fmt": "feed + stories · qua 12h"
+                  },
+                  {
+                    "img": "media/v10/social/07_Fofoca_Marina_feed-mini.webp",
+                    "ed": "Fofoca",
+                    "titulo": "Marina e Luma Costa",
+                    "fmt": "feed + stories · qui 18h"
+                  }
+                ]
+              },
+              {
+                "nome": "semana 3",
+                "datas": "8 a 10 de dezembro",
+                "posts": [
+                  {
+                    "img": "media/v10/social/03_NoRadar_Megashow_feed-mini.webp",
+                    "ed": "No Radar",
+                    "titulo": "megashow na Paulista",
+                    "fmt": "feed + stories · ter 18h"
+                  },
+                  {
+                    "img": "media/v10/social/06_Lancamento_GTAVI_carrossel-01-mini.webp",
+                    "ed": "Lançamento",
+                    "titulo": "a trilha de GTA VI",
+                    "fmt": "carrossel · qua 12h"
+                  },
+                  {
+                    "img": "media/v10/social/08_Fofoca_Kamyla_capa-reels-mini.webp",
+                    "ed": "Fofoca",
+                    "titulo": "Kamyla Maria fala",
+                    "fmt": "reels · qui 18h"
+                  }
+                ]
+              }
+            ]
+          },
           "itens": [
             {
               "src": "media/portfolio/social/radio-grade.webp",
               "legenda": "feed do mês",
               "ar": "1104/1464",
-              "col": 6
+              "col": 6,
+              "rs": 1
             },
             {
               "src": "media/portfolio/social/radio-05_Lancamento_IZA.mp4",
@@ -600,29 +723,57 @@
             },
             {
               "src": "media/portfolio/social/radio-03.webp",
-              "legenda": "carrossel",
-              "ar": "3/4",
-              "col": 4
+              "legenda": "",
+              "ar": "1086/1448",
+              "col": 3
             },
             {
-              "src": "media/portfolio/social/radio-06-stories.webp",
-              "legenda": "stories",
-              "ar": "916/1717",
-              "col": 4
+              "src": "media/portfolio/social/radio-06.webp",
+              "legenda": "",
+              "ar": "1086/1448",
+              "col": 3
+            }
+          ]
+        },
+        {
+          "nome": "InovaWeek",
+          "tipo": "conteúdo + documentário · UVV",
+          "cor": "#00D1FF",
+          "texto": "a maior semana de inovação da UVV em trend gravada no dia e num documentário com entrevistas feito pelo grupo.",
+          "fiz": [
+            "documentário",
+            "trend",
+            "edição"
+          ],
+          "itens": [
+            {
+              "src": "media/v10/video/documentario-inovaweek.mp4",
+              "legenda": "o documentário",
+              "ar": "1080/1920",
+              "col": 4,
+              "capa": "media/v10/video/documentario-inovaweek.webp"
             },
             {
-              "src": "media/portfolio/social/radio-01-stories.webp",
-              "legenda": "stories",
-              "ar": "916/1717",
-              "col": 4
+              "src": "media/portfolio/videos/inova-jura.mp4",
+              "legenda": "jura???",
+              "ar": "720/1280",
+              "col": 4,
+              "capa": "media/portfolio/videos/inova-jura.webp"
+            },
+            {
+              "src": "media/portfolio/videos/inova-vento.mp4",
+              "legenda": "pra onde o vento vai",
+              "ar": "720/1280",
+              "col": 4,
+              "capa": "media/portfolio/videos/inova-vento.webp"
             }
           ]
         },
         {
           "nome": "Fucape Jr.",
-          "tipo": "empresa júnior · diretor de marketing",
+          "tipo": "empresa júnior · fui diretor de marketing",
           "cor": "#D7261E",
-          "texto": "como diretor de marketing da Fucape Jr., cuido do posicionamento e do conteúdo: roteiro, gravação e edição dos reels da empresa.",
+          "texto": "enquanto estudei na Fucape, fui diretor de marketing da Fucape Jr.: posicionamento, conteúdo e os reels da empresa. hoje eu estudo na UVV.",
           "fiz": [
             "posicionamento",
             "roteiro",
@@ -630,44 +781,17 @@
           ],
           "itens": [
             {
-              "src": "media/v9/video/fucape-jr.mp4",
+              "src": "media/v10/video/fucape-jr.mp4",
               "legenda": "reels institucional",
-              "ar": "9/16",
+              "ar": "1080/1920",
               "col": 4,
-              "capa": "media/v9/video/fucape-jr.webp"
+              "capa": "media/v10/video/fucape-jr.webp"
             },
             {
-              "src": "media/v9/fucape-jr.webp",
+              "src": "media/v10/capas/fucape-rosto.webp",
               "legenda": "o anúncio da diretoria",
-              "ar": "4/5",
+              "ar": "518/797",
               "col": 4
-            }
-          ]
-        },
-        {
-          "nome": "InovaWeek",
-          "tipo": "conteúdo de evento · UVV",
-          "cor": "#00D1FF",
-          "texto": "cobertura do maior evento de inovação da UVV em formato de trend, gravada e editada no dia.",
-          "fiz": [
-            "trend",
-            "captação",
-            "edição"
-          ],
-          "itens": [
-            {
-              "src": "media/portfolio/videos/inova-jura.mp4",
-              "legenda": "jura???",
-              "ar": "9/16",
-              "col": 4,
-              "capa": "media/portfolio/videos/inova-jura.webp"
-            },
-            {
-              "src": "media/portfolio/videos/inova-vento.mp4",
-              "legenda": "pra onde o vento vai",
-              "ar": "9/16",
-              "col": 4,
-              "capa": "media/portfolio/videos/inova-vento.webp"
             }
           ]
         }
@@ -678,7 +802,7 @@
       "nome": "logo e identidade",
       "frase": "marca com cara de marca: estudo, 3 a 4 propostas e brand book. nada de modelo pronto da internet.",
       "cor": "#FFE45C",
-      "capa": "media/v9/marca/brasa-bb-1.webp",
+      "capa": "media/v10/capas/orion-fachada.webp",
       "para": [
         "negócio começando",
         "empresa querendo se renovar",
@@ -694,14 +818,13 @@
         "arquivos editáveis (PSD) + templates pro instagram"
       ],
       "msg": "Oi Harley! Quero um orçamento de logo / identidade visual pro meu negócio:",
-      "video": "",
       "fim": "tua marca merece um sistema, não só um logo.",
       "cases": [
         {
           "nome": "Rádio Cidade",
           "tipo": "identidade visual · vencedora UVV",
           "cor": "#2558FF",
-          "texto": "\"toca aqui, toca na cidade.\" um gesto vira sistema: logo, grafismos, tratamento de foto e uma brand persona, a Cida. a identidade foi escolhida como a oficial da turma.",
+          "texto": "\"toca aqui, toca na cidade.\" um gesto vira sistema: logo, grafismos, tratamento de foto e uma brand persona, a Cida. foi escolhida como a identidade oficial da turma.",
           "cores": [
             "#E61973",
             "#2558FF",
@@ -715,34 +838,34 @@
           ],
           "itens": [
             {
-              "src": "media/v9/marca/radio-sv-2.webp",
+              "src": "media/v10/marca/radio-sv-2.webp",
               "legenda": "key visual",
-              "ar": "1800/1021",
+              "ar": "2400/1361",
               "col": 12
             },
             {
-              "src": "media/v9/marca/radio-sv-3.webp",
+              "src": "media/v10/marca/radio-sv-3.webp",
               "legenda": "conceito",
-              "ar": "1800/1021",
+              "ar": "2400/1361",
               "col": 6
             },
             {
-              "src": "media/v9/marca/radio-sv-4.webp",
+              "src": "media/v10/marca/radio-sv-4.webp",
               "legenda": "sistema visual",
-              "ar": "1800/1021",
+              "ar": "2400/1361",
               "col": 6
             },
             {
-              "src": "media/v9/marca/radio-sv-6.webp",
+              "src": "media/v10/marca/radio-sv-6.webp",
               "legenda": "aplicação no feed",
-              "ar": "1800/1021",
-              "col": 8
+              "ar": "2400/1361",
+              "col": 6
             },
             {
-              "src": "media/v9/marca/expc-piscadinha.webp",
-              "legenda": "Cida, a brand persona",
-              "ar": "447/498",
-              "col": 4
+              "src": "media/v10/marca/radio-sv-5.webp",
+              "legenda": "lançamento das editorias",
+              "ar": "2400/1361",
+              "col": 6
             }
           ]
         },
@@ -763,33 +886,33 @@
           ],
           "itens": [
             {
-              "src": "media/v9/marca/brasa-bb-1.webp",
+              "src": "media/v10/marca/brasa-bb-1.webp",
               "legenda": "capa do brand book",
-              "ar": "16/9",
+              "ar": "2400/1350",
               "col": 12
             },
             {
-              "src": "media/v9/marca/brasa-bb-5.webp",
+              "src": "media/v10/marca/brasa-bb-5.webp",
               "legenda": "variações da logo",
-              "ar": "16/9",
+              "ar": "2400/1350",
               "col": 6
             },
             {
-              "src": "media/v9/marca/brasa-bb-3.webp",
+              "src": "media/v10/marca/brasa-bb-3.webp",
               "legenda": "paleta",
-              "ar": "16/9",
+              "ar": "2400/1350",
               "col": 6
             },
             {
-              "src": "media/v9/marca/brasa-bb-4.webp",
+              "src": "media/v10/marca/brasa-bb-4.webp",
               "legenda": "tipografia",
-              "ar": "16/9",
+              "ar": "2400/1350",
               "col": 6
             },
             {
-              "src": "media/v9/marca/brasa-bb-6.webp",
+              "src": "media/v10/marca/brasa-bb-6.webp",
               "legenda": "aplicações",
-              "ar": "16/9",
+              "ar": "2400/1350",
               "col": 6
             }
           ]
@@ -810,45 +933,45 @@
           ],
           "itens": [
             {
-              "src": "media/v9/marca/orion-bb-1.webp",
+              "src": "media/v10/marca/orion-bb-1.webp",
               "legenda": "capa",
-              "ar": "3/2",
+              "ar": "2400/1600",
               "col": 12
             },
             {
-              "src": "media/v9/marca/orion-bb-2.webp",
+              "src": "media/v10/marca/orion-bb-2.webp",
               "legenda": "conceito",
-              "ar": "3/2",
+              "ar": "2400/1600",
               "col": 6
             },
             {
-              "src": "media/v9/marca/orion-bb-5.webp",
+              "src": "media/v10/marca/orion-bb-5.webp",
               "legenda": "grid e construção",
-              "ar": "3/2",
+              "ar": "2400/1600",
               "col": 6
             },
             {
-              "src": "media/v9/marca/orion-bb-3.webp",
+              "src": "media/v10/marca/orion-bb-3.webp",
               "legenda": "paleta",
-              "ar": "3/2",
+              "ar": "2400/1600",
               "col": 6
             },
             {
-              "src": "media/v9/marca/orion-bb-6.webp",
+              "src": "media/v10/marca/orion-bb-6.webp",
               "legenda": "versões",
-              "ar": "3/2",
+              "ar": "2400/1600",
               "col": 6
             },
             {
-              "src": "media/v9/marca/orion-bb-7.webp",
+              "src": "media/v10/marca/orion-bb-7.webp",
               "legenda": "fachada",
-              "ar": "3/2",
+              "ar": "2400/1600",
               "col": 6
             },
             {
-              "src": "media/v9/marca/orion-bb-8.webp",
+              "src": "media/v10/marca/orion-bb-8.webp",
               "legenda": "papelaria",
-              "ar": "3/2",
+              "ar": "2400/1600",
               "col": 6
             }
           ]
@@ -870,45 +993,104 @@
           ],
           "itens": [
             {
-              "src": "media/v9/marca/gb-bb-1.webp",
+              "src": "media/v10/marca/gb-bb-1.webp",
               "legenda": "capa",
-              "ar": "1600/1131",
+              "ar": "2400/1696",
               "col": 12
             },
             {
-              "src": "media/v9/marca/gb-bb-2.webp",
+              "src": "media/v10/marca/gb-bb-2.webp",
               "legenda": "conceito",
-              "ar": "1600/1131",
+              "ar": "2400/1696",
               "col": 6
             },
             {
-              "src": "media/v9/marca/gb-bb-3.webp",
+              "src": "media/v10/marca/gb-bb-3.webp",
               "legenda": "construção geométrica",
-              "ar": "1600/1131",
+              "ar": "2400/1696",
               "col": 6
             },
             {
-              "src": "media/v9/marca/gb-bb-4.webp",
+              "src": "media/v10/marca/gb-bb-4.webp",
               "legenda": "paleta",
-              "ar": "1600/1131",
+              "ar": "2400/1696",
               "col": 6
             },
             {
-              "src": "media/v9/marca/gb-bb-5.webp",
+              "src": "media/v10/marca/gb-bb-5.webp",
               "legenda": "tipografia",
-              "ar": "1600/1131",
+              "ar": "2400/1696",
               "col": 6
             },
             {
-              "src": "media/v9/marca/gb-bb-6.webp",
+              "src": "media/v10/marca/gb-bb-6.webp",
               "legenda": "merchandising",
-              "ar": "1600/1131",
+              "ar": "2400/1696",
               "col": 6
             },
             {
-              "src": "media/v9/marca/gb-bb-7.webp",
+              "src": "media/v10/marca/gb-bb-7.webp",
               "legenda": "ambientação",
-              "ar": "1600/1131",
+              "ar": "2400/1696",
+              "col": 6
+            }
+          ]
+        },
+        {
+          "nome": "Grupo Hutter",
+          "tipo": "identidade + brand book · grupo de empresas",
+          "cor": "#082B52",
+          "texto": "módulos que se encaixam e formam um H: várias empresas, uma estrutura só. sólido, preciso e pensado pra crescer.",
+          "cores": [
+            "#0B1F3A",
+            "#0F3C6E",
+            "#FFFFFF",
+            "#1F1F1F"
+          ],
+          "tipos": [
+            "Montserrat"
+          ],
+          "itens": [
+            {
+              "src": "media/v10/marca/hutter-bb-1.webp",
+              "legenda": "capa",
+              "ar": "2400/1696",
+              "col": 12
+            },
+            {
+              "src": "media/v10/marca/hutter-bb-2.webp",
+              "legenda": "essência visual",
+              "ar": "2400/1696",
+              "col": 6
+            },
+            {
+              "src": "media/v10/marca/hutter-bb-3.webp",
+              "legenda": "símbolo",
+              "ar": "2400/1696",
+              "col": 6
+            },
+            {
+              "src": "media/v10/marca/hutter-bb-4.webp",
+              "legenda": "construção geométrica",
+              "ar": "2400/1705",
+              "col": 6
+            },
+            {
+              "src": "media/v10/marca/hutter-bb-5.webp",
+              "legenda": "cores e tipografia",
+              "ar": "2400/1705",
+              "col": 6
+            },
+            {
+              "src": "media/v10/marca/hutter-bb-6.webp",
+              "legenda": "uso incorreto",
+              "ar": "2400/1705",
+              "col": 6
+            },
+            {
+              "src": "media/v10/marca/hutter-bb-7.webp",
+              "legenda": "aplicações",
+              "ar": "2400/1705",
               "col": 6
             }
           ]
@@ -928,7 +1110,7 @@
             {
               "src": "media/portfolio/marca/levve-logos.webp",
               "legenda": "logo e símbolos",
-              "ar": "4/3",
+              "ar": "1600/1200",
               "col": 12
             },
             {
@@ -944,107 +1126,266 @@
               "col": 6
             }
           ]
-        },
-        {
-          "nome": "Grupo Hutter",
-          "tipo": "identidade · grupo de empresas",
-          "cor": "#082B52",
-          "texto": "blocos que se encaixam e formam um H: várias empresas, uma estrutura só.",
-          "cores": [
-            "#082B52",
-            "#FFFFFF"
-          ],
-          "itens": [
-            {
-              "src": "media/portfolio/marca/hutter-logos.webp",
-              "legenda": "logo e versões",
-              "ar": "4/3",
-              "col": 12
-            }
-          ]
         }
       ]
     },
     {
       "id": "design",
-      "nome": "convite, campanha e motion",
-      "frase": "convite que vira site, campanha que ganha prêmio e peça que chega no grupo e todo mundo comenta.",
+      "nome": "design, campanha e convite",
+      "frase": "campanha que ganha prêmio, key visual com personalidade e convite que vira site. tudo pensado pra chamar atenção.",
       "cor": "#FF9ED8",
-      "capa": "media/v9/design/convite-emanuelle.webp",
+      "capa": "media/v9/design/estande.webp",
       "para": [
-        "aniversário",
-        "15 anos",
+        "aniversário e 15 anos",
         "casamento",
-        "empresa",
+        "restaurante e loja",
         "evento",
-        "igreja"
+        "marca pessoal"
       ],
       "recebe": [
+        "conceito e key visual da campanha",
+        "peças pra feed, story, outdoor e impressão",
         "convite digital ou interativo (site com confirmação de presença)",
         "painel pra você ver quem confirmou",
-        "versões pra story, feed e impressão",
-        "peças de campanha e mídia externa",
+        "arquivos prontos pra gráfica",
         "até 3 rodadas de ajuste"
       ],
       "msg": "Oi Harley! Quero um convite / flyer / arte. É pra:",
-      "video": "",
-      "fim": "o convite da tua festa pode ser um site.",
+      "fim": "bora criar a próxima campanha?",
       "cases": [
+        {
+          "nome": "LeCard",
+          "tipo": "campanha OOH · 1º lugar Maely 2026",
+          "cor": "#FFC400",
+          "texto": "\"toda hora tem LeCard\": um relógio gigante mostra que cada hora do dia tem um benefício. a campanha passa por outdoor, ponto de ônibus, shopping e celular. 1º lugar no Desafio do Universo OOH, com o Danilo Santos.",
+          "fiz": [
+            "conceito",
+            "OOH",
+            "jornada omnichannel"
+          ],
+          "itens": [
+            {
+              "src": "media/v10/campanha/lecard-1.webp",
+              "legenda": "key visual",
+              "ar": "2000/1125",
+              "col": 12
+            },
+            {
+              "src": "media/v10/campanha/lecard-4.webp",
+              "legenda": "a rotina muda",
+              "ar": "2000/1125",
+              "col": 6
+            },
+            {
+              "src": "media/v10/campanha/lecard-10.webp",
+              "legenda": "o relógio no outdoor",
+              "ar": "2000/1125",
+              "col": 6
+            },
+            {
+              "src": "media/v10/campanha/lecard-16.webp",
+              "legenda": "a hora aparece no objeto",
+              "ar": "2000/1125",
+              "col": 6
+            },
+            {
+              "src": "media/v10/campanha/lecard-18.webp",
+              "legenda": "prédio que vira painel",
+              "ar": "2000/1125",
+              "col": 6
+            },
+            {
+              "src": "media/v10/campanha/lecard-21.webp",
+              "legenda": "a escolha segue no celular",
+              "ar": "2000/1125",
+              "col": 6
+            },
+            {
+              "src": "media/v10/campanha/lecard-25.webp",
+              "legenda": "o case",
+              "ar": "2000/1125",
+              "col": 6
+            }
+          ]
+        },
         {
           "nome": "Baile de Inverno",
           "tipo": "convite interativo · 15 anos",
           "cor": "#2B3A67",
-          "texto": "o convite da Emanuelle virou um site: abre as portas do palácio, toca a valsa e o convidado confirma presença ali mesmo. a mãe acompanha tudo por um painel com senha. o PDF do convite tem um botão que leva direto pro site.",
+          "texto": "o convite da Emanuelle virou um site: as portas do palácio abrem, a valsa toca e o convidado confirma presença ali mesmo. a mãe acompanha quem confirmou num painel com senha. o PDF do convite tem um botão que leva direto pro site.",
           "fiz": [
             "site do convite",
             "confirmação de presença",
             "painel de convidados",
             "PDF clicável"
           ],
+          "link": "https://emanuelle-knupp.harleyluizmn.chatgpt.site/",
+          "link_txt": "abrir o convite",
           "itens": [
             {
               "src": "media/v9/design/convite-emanuelle.webp",
               "legenda": "a capa: \"abra as portas do palácio\"",
               "ar": "788/1400",
-              "col": 5
+              "col": 4
             }
-          ],
-          "col_texto": true
+          ]
         },
         {
-          "nome": "LeCard",
-          "tipo": "campanha OOH · 1º lugar Maely 2026",
-          "cor": "#FFC400",
-          "texto": "\"toda hora tem LeCard\": um relógio gigante mostra que cada hora do dia tem um benefício. 1º lugar no Desafio do Universo OOH, feita com o Danilo Santos.",
+          "nome": "JÁ PIN",
+          "tipo": "key visual · restaurante japonês",
+          "cor": "#E0322B",
+          "texto": "\"toda quarta pede japa\": um restaurante japonês com mascote, gato desenhado à mão e sushi em primeiro plano.",
           "fiz": [
-            "conceito",
-            "outdoor",
-            "painel com relógio"
+            "key visual",
+            "post"
           ],
           "itens": [
             {
-              "src": "media/v9/design/lecard-relogio.webp",
-              "legenda": "painel com relógio",
-              "ar": "3/1",
+              "src": "media/v10/design/japin-kv.webp",
+              "legenda": "key visual",
+              "ar": "2400/1245",
+              "col": 8
+            },
+            {
+              "src": "media/v10/design/japin-post.webp",
+              "legenda": "post",
+              "ar": "1080/1350",
+              "col": 4
+            }
+          ]
+        },
+        {
+          "nome": "Coisas Naturais",
+          "tipo": "key visual · Cais das Artes",
+          "cor": "#E4002B",
+          "texto": "a exposição Coisas Naturais com três atrações e food trucks: posts e KV em vermelho e amarelo, com recortes de papel.",
+          "fiz": [
+            "key visual",
+            "posts"
+          ],
+          "itens": [
+            {
+              "src": "media/v10/design/cais-1.webp",
+              "legenda": "",
+              "ar": "1080/1350",
+              "col": 3
+            },
+            {
+              "src": "media/v10/design/cais-3.webp",
+              "legenda": "",
+              "ar": "1080/1350",
+              "col": 3
+            },
+            {
+              "src": "media/v10/design/cais-2.webp",
+              "legenda": "",
+              "ar": "1080/1350",
+              "col": 3
+            },
+            {
+              "src": "media/v10/design/cais-4.webp",
+              "legenda": "",
+              "ar": "1080/1350",
+              "col": 3
+            }
+          ]
+        },
+        {
+          "nome": "delulu · papelaria",
+          "tipo": "produção gráfica · UVV",
+          "cor": "#1F2A6B",
+          "texto": "a marca delulu impressa: calendário lunar, cartão de visita \"trago sua marca amada em 3 dias\" e porta-vela de montar.",
+          "fiz": [
+            "calendário",
+            "cartão de visita",
+            "embalagem"
+          ],
+          "itens": [
+            {
+              "src": "media/v10/design/delulu-calendario-1.webp",
+              "legenda": "calendário lunar",
+              "ar": "2400/703",
               "col": 12
             },
             {
-              "src": "media/v9/design/lecard-medico.webp",
-              "legenda": "outdoor",
-              "ar": "3/1",
-              "col": 12
-            },
-            {
-              "src": "media/lecard-premio.webp",
-              "legenda": "a premiação",
-              "ar": "1188/753",
+              "src": "media/v10/design/delulu-cartao-1.webp",
+              "legenda": "cartão de visita",
+              "ar": "1600/1105",
               "col": 6
             },
             {
-              "src": "media/lecard-menina.webp",
-              "legenda": "outdoor",
-              "ar": "3/1",
+              "src": "media/v10/design/delulu-cartao-2.webp",
+              "legenda": "verso",
+              "ar": "1600/1105",
               "col": 6
+            },
+            {
+              "src": "media/v10/design/delulu-portavela-1.webp",
+              "legenda": "porta-vela",
+              "ar": "1800/1384",
+              "col": 6
+            }
+          ]
+        },
+        {
+          "nome": "delulu · cartas na mesa",
+          "tipo": "projeto editorial · portfólio em tarô",
+          "cor": "#7A1F3D",
+          "texto": "meu portfólio virou uma revista de tarô: cada carta é um capítulo (quem eu sou, design, campanhas, fotografia). ilustrações do Keven Macedo.",
+          "fiz": [
+            "projeto editorial",
+            "direção de arte"
+          ],
+          "itens": [
+            {
+              "src": "media/v10/design/tarot-1.webp",
+              "legenda": "capa",
+              "ar": "1132/1600",
+              "col": 4
+            },
+            {
+              "src": "media/v10/design/tarot-4.webp",
+              "legenda": "o louco: quem tirou as cartas",
+              "ar": "1132/1600",
+              "col": 4
+            },
+            {
+              "src": "media/v10/design/tarot-3.webp",
+              "legenda": "chave de leitura",
+              "ar": "1132/1600",
+              "col": 4
+            },
+            {
+              "src": "media/v10/design/tarot-6.webp",
+              "legenda": "",
+              "ar": "1132/1600",
+              "col": 4
+            },
+            {
+              "src": "media/v10/design/tarot-9.webp",
+              "legenda": "",
+              "ar": "1132/1600",
+              "col": 4
+            },
+            {
+              "src": "media/v10/design/tarot-13.webp",
+              "legenda": "",
+              "ar": "1132/1600",
+              "col": 4
+            }
+          ]
+        },
+        {
+          "nome": "The Addams Family",
+          "tipo": "pôster · UVV version",
+          "cor": "#3A3A3A",
+          "texto": "o pôster da família Addams com a turma no lugar do elenco.",
+          "itens": [
+            {
+              "src": "media/v10/design/addams.webp",
+              "legenda": "",
+              "ar": "1350/1800",
+              "col": 5
             }
           ]
         },
@@ -1083,20 +1424,6 @@
               "col": 3
             }
           ]
-        },
-        {
-          "nome": "Coisas Naturais",
-          "tipo": "exposição · Cais das Artes",
-          "cor": "#6B8F4E",
-          "texto": "peças gráficas da exposição Coisas Naturais, em Vitória.",
-          "itens": [
-            {
-              "src": "media/coisas-naturais.webp",
-              "legenda": "",
-              "ar": "2/1",
-              "col": 12
-            }
-          ]
         }
       ]
     },
@@ -1105,7 +1432,7 @@
       "nome": "fotografia publicitária",
       "frase": "foto de produto, ensaio e campanha com direção de cena. o valor sai depois de entender o projeto.",
       "cor": "#9EE6FF",
-      "capa": "media/v9/foto/beats-lata.webp",
+      "capa": "media/v10/foto/beats-lata.webp",
       "para": [
         "ensaio pessoal",
         "foto de produto",
@@ -1120,12 +1447,11 @@
         "valor sob consulta"
       ],
       "msg": "Oi Harley! Quero um orçamento de fotografia. É pra:",
-      "video": "",
       "fim": "bora fotografar teu produto?",
       "cases": [
         {
           "nome": "Produto em cor",
-          "tipo": "fotografia de produto · aula UVV",
+          "tipo": "fotografia de produto · UVV",
           "cor": "#E8263C",
           "texto": "fundo colorido, luz de estúdio e o produto como protagonista. depois, tratamento de cor e limpeza.",
           "fiz": [
@@ -1135,54 +1461,77 @@
           ],
           "itens": [
             {
-              "src": "media/v9/foto/beats-lata.webp",
+              "src": "media/v10/foto/beats-lata.webp",
               "legenda": "lata · gin e tônica",
-              "ar": "1066/1368",
+              "ar": "1200/1800",
               "col": 4
             },
             {
-              "src": "media/v9/foto/beats-garrafa.webp",
+              "src": "media/v10/foto/beats-garrafa.webp",
               "legenda": "garrafa · red mix",
-              "ar": "1066/1600",
+              "ar": "1200/1800",
               "col": 4
             },
             {
-              "src": "media/v9/video/bastidores-fotografia-objetos.mp4",
-              "legenda": "bastidor da sessão",
-              "ar": "9/16",
-              "col": 4,
-              "capa": "media/v9/video/bastidores-fotografia-objetos.webp"
-            },
-            {
-              "src": "media/v9/foto/ruffles.webp",
-              "legenda": "snack",
-              "ar": "1600/1066",
-              "col": 8
-            },
-            {
-              "src": "media/v9/foto/beats-azul.webp",
+              "src": "media/v10/foto/beats-azul.webp",
               "legenda": "garrafa no azul",
-              "ar": "1066/1488",
+              "ar": "1200/1800",
+              "col": 4
+            },
+            {
+              "src": "media/v10/foto/ruffles.webp",
+              "legenda": "snack",
+              "ar": "1800/1200",
+              "col": 12
+            }
+          ]
+        },
+        {
+          "nome": "Ebla",
+          "tipo": "fotografia de produto · skincare",
+          "cor": "#F06FA8",
+          "texto": "sérum e creme da Ebla: um na água azul, outro no escuro com a cor da embalagem.",
+          "fiz": [
+            "produto",
+            "tratamento"
+          ],
+          "itens": [
+            {
+              "src": "media/v10/foto/ebla-serum.webp",
+              "legenda": "sérum",
+              "ar": "1365/1800",
+              "col": 4
+            },
+            {
+              "src": "media/v10/foto/ebla-rosa.webp",
+              "legenda": "linha rosa",
+              "ar": "1200/1800",
+              "col": 4
+            },
+            {
+              "src": "media/foto-ebla.webp",
+              "legenda": "",
+              "ar": "2000/1417",
               "col": 4
             }
           ]
         },
         {
           "nome": "Comida no escuro",
-          "tipo": "fotografia gastronômica · aula UVV",
+          "tipo": "fotografia gastronômica · UVV",
           "cor": "#2A2A2A",
           "texto": "luz lateral e fundo preto pra textura aparecer.",
           "itens": [
             {
-              "src": "media/v9/foto/chips-dip-topo.webp",
-              "legenda": "vista de cima",
-              "ar": "3/2",
+              "src": "media/v10/foto/chips-escuro.webp",
+              "legenda": "",
+              "ar": "1800/1200",
               "col": 8
             },
             {
-              "src": "media/v9/foto/chips-dip.webp",
+              "src": "media/v10/foto/chips-dip.webp",
               "legenda": "",
-              "ar": "1066/1600",
+              "ar": "1200/1800",
               "col": 4
             }
           ]
@@ -1198,19 +1547,19 @@
           ],
           "itens": [
             {
-              "src": "media/portfolio/videos/editorial-diva.mp4",
+              "src": "media/v10/video/fashion-film-diva.mp4",
               "legenda": "fashion film",
-              "ar": "9/16",
-              "col": 4,
-              "capa": "media/portfolio/videos/editorial-diva.webp"
+              "ar": "1080/1920",
+              "col": 5,
+              "capa": "media/v10/video/fashion-film-diva.webp"
             }
           ]
         },
         {
           "nome": "Retratos e marcas",
-          "tipo": "ensaio e produto",
+          "tipo": "ensaio e retrato",
           "cor": "#9EE6FF",
-          "texto": "retrato pra perfil profissional, ensaio pet e produto pra loja.",
+          "texto": "retrato pra perfil profissional e ensaio pet.",
           "itens": [
             {
               "src": "media/foto-rembrandt.webp",
@@ -1221,13 +1570,7 @@
             {
               "src": "media/foto-photopets.webp",
               "legenda": "ensaio · Photopets",
-              "ar": "3/2",
-              "col": 8
-            },
-            {
-              "src": "media/foto-ebla.webp",
-              "legenda": "produto · Ebla",
-              "ar": "2000/1417",
+              "ar": "2000/1333",
               "col": 8
             }
           ]
@@ -1298,41 +1641,37 @@
     "reels_titulo": "arrasta pro lado",
     "reels": [
       {
-        "video": "media/v9/video/casamento-allef-nathiely.mp4",
-        "capa": "media/v9/video/casamento-allef-nathiely.webp",
+        "video": "media/v10/video/casamento-allef-nathiely.mp4",
+        "capa": "media/v10/video/casamento-allef-nathiely.webp",
         "legenda": "Allef & Nathiely · casamento"
       },
       {
-        "video": "media/v9/video/bodas-monica-adilson.mp4",
-        "capa": "media/v9/video/bodas-monica-adilson.webp",
+        "video": "media/v10/video/bodas-monica-adilson.mp4",
+        "capa": "media/v10/video/bodas-monica-adilson.webp",
         "legenda": "Mônica & Adilson · 30 anos"
       },
       {
-        "video": "media/v9/video/aniversario-davi-5.mp4",
-        "capa": "media/v9/video/aniversario-davi-5.webp",
-        "legenda": "Davi · 5 anos"
-      },
-      {
-        "video": "media/v9/video/festa-60-anos.mp4",
-        "capa": "media/v9/video/festa-60-anos.webp",
+        "video": "media/v10/video/festa-60-anos.mp4",
+        "capa": "media/v10/video/festa-60-anos.webp",
         "legenda": "60 anos · anos 80"
       },
       {
-        "video": "media/v9/video/workshop-baloes.mp4",
-        "capa": "media/v9/video/workshop-baloes.webp",
+        "video": "media/v10/video/workshop-baloes.mp4",
+        "capa": "media/v10/video/workshop-baloes.webp",
         "legenda": "workshop de balões"
       },
       {
-        "video": "media/v9/video/jump-jovens.mp4",
-        "capa": "media/v9/video/jump-jovens.webp",
-        "legenda": "JUMP · jovens"
+        "video": "media/v10/video/decor-dreams-flores.mp4",
+        "capa": "media/v10/video/decor-dreams-flores.webp",
+        "legenda": "Decor Dreams · floral"
       },
       {
-        "video": "media/v9/video/festa-60-anos-pista.mp4",
-        "capa": "media/v9/video/festa-60-anos-pista.webp",
+        "video": "media/v10/video/festa-60-anos-pista.mp4",
+        "capa": "media/v10/video/festa-60-anos-pista.webp",
         "legenda": "a pista"
       }
-    ]
+    ],
+    "largo": true
   },
   "pacotes": {
     "titulo": "pacotes",
@@ -1340,7 +1679,7 @@
     "itens": [
       {
         "nome": "evento 4 horas",
-        "foto": "media/portfolio/eventos/casamento-igreja-1.webp",
+        "foto": "media/v10/eventos/bodas-3.webp",
         "meta": "fotos tratadas + 2 vídeos de até 1 min",
         "ideal": "casamento, 15 anos e festas maiores",
         "inclui": [
@@ -1355,7 +1694,7 @@
       },
       {
         "nome": "evento 2 horas",
-        "foto": "media/portfolio/eventos/infantil-minnie-2.webp",
+        "foto": "media/v9/eventos/minnie-2.webp",
         "meta": "fotos tratadas + 2 vídeos de até 1 min",
         "ideal": "aniversário infantil, parabéns, culto, workshop",
         "inclui": [
@@ -1370,7 +1709,7 @@
       },
       {
         "nome": "social media mensal",
-        "foto": "media/portfolio/social/radio-grade.webp",
+        "foto": "media/v10/capas/social.webp",
         "meta": "8 entregas por mês, publicadas por mim",
         "ideal": "empresa que quer aparecer sem ter que pensar nisso",
         "inclui": [
@@ -1385,7 +1724,7 @@
       },
       {
         "nome": "marca do zero",
-        "foto": "media/portfolio/marca/brasa-quadrado.webp",
+        "foto": "media/v10/capas/orion-fachada.webp",
         "meta": "logo + brand book + arquivos",
         "ideal": "quem tá abrindo ou renovando o negócio",
         "inclui": [
@@ -1410,7 +1749,7 @@
         ],
         "selo": "",
         "botao": "pedir orçamento",
-        "servico": "convite, flyer ou motion",
+        "servico": "design, campanha e convite",
         "msg": ""
       }
     ],
@@ -1444,7 +1783,7 @@
       },
       {
         "id": "design",
-        "nome": "convite e campanha"
+        "nome": "design e campanha"
       },
       {
         "id": "fotografia",
@@ -1453,12 +1792,12 @@
     ],
     "itens": [
       {
-        "src": "media/portfolio/eventos/casamento-igreja-1.webp",
+        "src": "media/v10/eventos/bodas-3.webp",
         "titulo": "Mônica & Adilson",
         "tipo": "eventos"
       },
       {
-        "src": "media/v9/marca/brasa-bb-1.webp",
+        "src": "media/v10/marca/brasa-bb-1.webp",
         "titulo": "Brasa & Beef",
         "tipo": "marca"
       },
@@ -1468,7 +1807,7 @@
         "tipo": "social"
       },
       {
-        "src": "media/v9/foto/beats-lata.webp",
+        "src": "media/v10/foto/beats-lata.webp",
         "titulo": "produto em cor",
         "tipo": "fotografia"
       },
@@ -1478,14 +1817,19 @@
         "tipo": "eventos"
       },
       {
-        "src": "media/v9/marca/orion-bb-1.webp",
+        "src": "media/v10/campanha/lecard-1.webp",
+        "titulo": "LeCard · OOH",
+        "tipo": "design"
+      },
+      {
+        "src": "media/v10/marca/orion-bb-1.webp",
         "titulo": "Orion",
         "tipo": "marca"
       },
       {
-        "src": "media/v9/design/convite-emanuelle.webp",
-        "titulo": "convite interativo",
-        "tipo": "design"
+        "src": "media/v10/foto/ebla-serum.webp",
+        "titulo": "Ebla",
+        "tipo": "fotografia"
       },
       {
         "src": "media/portfolio/eventos/festa-60-3.webp",
@@ -1493,8 +1837,13 @@
         "tipo": "eventos"
       },
       {
-        "src": "media/v9/marca/radio-sv-2.webp",
-        "titulo": "Rádio Cidade · identidade",
+        "src": "media/v10/design/japin-kv.webp",
+        "titulo": "JÁ PIN",
+        "tipo": "design"
+      },
+      {
+        "src": "media/v10/marca/hutter-bb-1.webp",
+        "titulo": "Grupo Hutter",
         "tipo": "marca"
       },
       {
@@ -1503,19 +1852,24 @@
         "tipo": "social"
       },
       {
-        "src": "media/v9/foto/ruffles.webp",
-        "titulo": "produto",
-        "tipo": "fotografia"
-      },
-      {
         "src": "media/portfolio/eventos/casamento-civil-3.webp",
-        "titulo": "Allef & Nathiely",
+        "titulo": "casamento no cartório",
         "tipo": "eventos"
       },
       {
-        "src": "media/v9/marca/gb-bb-2.webp",
+        "src": "media/v10/design/tarot-1.webp",
+        "titulo": "delulu · cartas na mesa",
+        "tipo": "design"
+      },
+      {
+        "src": "media/v10/marca/gb-bb-2.webp",
         "titulo": "GB Studio Fitness",
         "tipo": "marca"
+      },
+      {
+        "src": "media/v10/foto/ruffles.webp",
+        "titulo": "produto",
+        "tipo": "fotografia"
       },
       {
         "src": "media/v9/eventos/davi5-1.webp",
@@ -1523,19 +1877,19 @@
         "tipo": "eventos"
       },
       {
-        "src": "media/v9/design/lecard-relogio.webp",
-        "titulo": "LeCard · OOH",
+        "src": "media/v10/design/cais-3.webp",
+        "titulo": "Coisas Naturais",
         "tipo": "design"
       },
       {
-        "src": "media/foto-rembrandt.webp",
-        "titulo": "Rembrandt Aulas",
-        "tipo": "fotografia"
+        "src": "media/v10/marca/radio-sv-2.webp",
+        "titulo": "Rádio Cidade · identidade",
+        "tipo": "marca"
       },
       {
-        "src": "media/portfolio/marca/levve-logos.webp",
-        "titulo": "Levve",
-        "tipo": "marca"
+        "src": "media/v10/foto/ebla-rosa.webp",
+        "titulo": "Ebla",
+        "tipo": "fotografia"
       },
       {
         "src": "media/portfolio/eventos/baloes-6.webp",
@@ -1543,19 +1897,19 @@
         "tipo": "eventos"
       },
       {
-        "src": "media/portfolio/social/radio-06-stories.webp",
-        "titulo": "Rádio Cidade · stories",
-        "tipo": "social"
+        "src": "media/v10/design/delulu-cartao-1.webp",
+        "titulo": "delulu · papelaria",
+        "tipo": "design"
       },
       {
-        "src": "media/v9/foto/chips-dip-topo.webp",
-        "titulo": "gastronomia",
-        "tipo": "fotografia"
-      },
-      {
-        "src": "media/v9/marca/orion-bb-7.webp",
-        "titulo": "Orion · fachada",
+        "src": "media/portfolio/marca/levve-logos.webp",
+        "titulo": "Levve",
         "tipo": "marca"
+      },
+      {
+        "src": "media/foto-rembrandt.webp",
+        "titulo": "Rembrandt Aulas",
+        "tipo": "fotografia"
       },
       {
         "src": "media/v9/eventos/davi6-1.webp",
@@ -1563,34 +1917,19 @@
         "tipo": "eventos"
       },
       {
-        "src": "media/v9/design/estande.webp",
-        "titulo": "Rádio Cidade · estande",
+        "src": "media/v10/design/addams.webp",
+        "titulo": "The Addams Family",
         "tipo": "design"
       },
       {
-        "src": "media/foto-photopets.webp",
-        "titulo": "Photopets",
+        "src": "media/v10/marca/orion-bb-7.webp",
+        "titulo": "Orion · fachada",
+        "tipo": "marca"
+      },
+      {
+        "src": "media/v10/foto/chips-escuro.webp",
+        "titulo": "gastronomia",
         "tipo": "fotografia"
-      },
-      {
-        "src": "media/v9/marca/brasa-bb-6.webp",
-        "titulo": "Brasa & Beef · aplicações",
-        "tipo": "marca"
-      },
-      {
-        "src": "media/v9/eventos/minnie-decor.webp",
-        "titulo": "decoração Minnie",
-        "tipo": "eventos"
-      },
-      {
-        "src": "media/portfolio/marca/hutter-logos.webp",
-        "titulo": "Grupo Hutter",
-        "tipo": "marca"
-      },
-      {
-        "src": "media/coisas-naturais.webp",
-        "titulo": "Coisas Naturais",
-        "tipo": "design"
       }
     ]
   },
@@ -1644,16 +1983,16 @@
         "texto": "a identidade visual que a gente criou pra Rádio Cidade foi a escolhida.",
         "link": "",
         "cor": "#FFE45C",
-        "foto": "media/radio-1.webp"
+        "foto": "media/v10/marca/radio-sv-2.webp"
       },
       {
-        "ano": "2025–26",
+        "ano": "2025",
         "titulo": "diretor de marketing",
         "onde": "Fucape Jr. Consultoria",
-        "texto": "diretor de marketing da empresa júnior de consultoria da Fucape: posicionamento, conteúdo e a cara da Fucape Jr. nas redes.",
+        "texto": "fui diretor de marketing da Fucape Jr. enquanto estudava na Fucape: posicionamento, conteúdo e os reels da empresa júnior.",
         "link": "https://www.fucapejr.com.br/",
         "cor": "#FF9ED8",
-        "foto": "media/v9/fucape-jr.webp"
+        "foto": "media/v10/capas/fucape-rosto.webp"
       }
     ]
   },
@@ -1717,7 +2056,7 @@
     "abas": [
       {
         "id": "campanhas",
-        "nome": "campanhas"
+        "nome": "faculdade"
       },
       {
         "id": "trabalho",
@@ -1729,12 +2068,52 @@
       }
     ],
     "trabalho": {
-      "titulo": "aprendizagem corporativa",
-      "texto": "no dia a dia eu trabalho com aprendizagem corporativa: treinamentos, integrações e desenvolvimento de pessoas dentro de empresa. não tem nada a ver com câmera, mas me ensinou a organizar tudo, cumprir prazo e explicar as coisas de um jeito que todo mundo entende.",
+      "titulo": "o lado planilha.",
+      "texto": "de dia eu trabalho com aprendizagem corporativa: treinamento, integração e desenvolvimento de pessoas. e como eu não sei fazer nada pela metade, construí minhas próprias ferramentas pra rotina andar sozinha.",
       "itens": [
-        "treinamentos, integrações e reciclagens",
-        "controle de indicadores e listas de presença",
-        "ferramentas que eu mesmo criei pra organizar o dia a dia"
+        "treinamento e integração",
+        "indicadores",
+        "automação",
+        "organização de processos",
+        "comunicação interna"
+      ],
+      "ferramentas": [
+        {
+          "tipo": "ferramenta web",
+          "nome": "Treina.Hub",
+          "texto": "confere as listas de presença dos treinamentos antes de lançar no sistema. o que levava horas no olho, agora sai em minutos.",
+          "stack": "html · js"
+        },
+        {
+          "tipo": "painel",
+          "nome": "Homem-hora",
+          "texto": "dashboard das horas de treinamento do ano, mês a mês, pronto pra usar no dia a dia e na auditoria.",
+          "stack": "planilha · dashboard"
+        },
+        {
+          "tipo": "controle",
+          "nome": "Integrações e reciclagens",
+          "texto": "cruza quem precisa fazer ou refazer cada treinamento, com tudo pronto pra auditoria de qualidade.",
+          "stack": "planilha · ISO 9001"
+        },
+        {
+          "tipo": "processo",
+          "nome": "Descrições de cargo",
+          "texto": "padronizei as descrições de cargo da empresa num texto só, fácil de ler e de atualizar no sistema de RH.",
+          "stack": "documentação"
+        },
+        {
+          "tipo": "processo",
+          "nome": "Entrevistas de desligamento",
+          "texto": "estruturei o fluxo das entrevistas de saída, do agendamento ao relatório.",
+          "stack": "processo · drive"
+        },
+        {
+          "tipo": "automação",
+          "nome": "Painel de suprimentos",
+          "texto": "uma automação em Python que montava o painel diário de abastecimento de navios no meu trabalho anterior, em compras.",
+          "stack": "python"
+        }
       ]
     },
     "extras": {
@@ -1747,7 +2126,7 @@
         },
         {
           "titulo": "Fucape Jr.",
-          "texto": "diretor de marketing da empresa júnior de consultoria da Fucape.",
+          "texto": "fui diretor de marketing da empresa júnior de consultoria da Fucape enquanto estudei lá. hoje eu estudo na UVV.",
           "link": "https://www.fucapejr.com.br/"
         }
       ]
@@ -1762,10 +2141,11 @@
         "texto": "campanha de mídia exterior pro cartão de benefícios LeCard, mostrando que tem uma hora certa pra cada benefício.",
         "resultado": "1º lugar no Desafio do Universo OOH e viagem pro OOH Summit 2027, em São Paulo",
         "equipe": "Harley Luiz e Danilo Santos",
-        "capa": "media/lecard-premio.webp",
+        "capa": "media/v10/campanha/lecard-1.webp",
         "imagens": [
-          "media/lecard-civil.webp",
-          "media/lecard-menina.webp"
+          "media/v10/campanha/lecard-4.webp",
+          "media/v10/campanha/lecard-10.webp",
+          "media/v10/campanha/lecard-21.webp"
         ]
       },
       {
@@ -1774,13 +2154,55 @@
         "texto": "identidade, personagem (a Cida, DJ Malu) e peças pra Rádio Cidade.",
         "resultado": "identidade vencedora",
         "equipe": "Harley Luiz, Danilo Santos, Gyovanna Blunck, Elisa Padovani e Camilly Brás",
-        "capa": "media/radio-1.webp",
+        "capa": "media/v10/marca/radio-sv-2.webp",
         "imagens": [
+          "media/v10/marca/radio-sv-4.webp",
           "media/portfolio/social/radio-grade.webp",
-          "media/radio-2.webp",
-          "media/radio-4.webp",
-          "media/radio-5.webp",
-          "media/portfolio/social/radio-01-stories.webp"
+          "media/v10/marca/radio-sv-6.webp"
+        ]
+      },
+      {
+        "titulo": "Pizza Pop · VT da madrugada",
+        "tag": "filme publicitário · Redação Publicitária",
+        "texto": "VT de 30 segundos pra uma pizzaria que abre de madrugada, com jingle e locução.",
+        "resultado": "VT finalizado (tá na parte de vídeos curtos)",
+        "equipe": "trabalho em grupo · UVV",
+        "capa": "media/v10/video/vt-pizza-pop.webp",
+        "imagens": []
+      },
+      {
+        "titulo": "delulu · cartas na mesa",
+        "tag": "projeto editorial · Processos Digitais II",
+        "texto": "revista-portfólio em formato de tarô, com personagens e conceito do Keven Macedo.",
+        "resultado": "revista impressa + versão digital",
+        "equipe": "Harley Luiz · ilustrações de Keven Macedo",
+        "capa": "media/v10/design/tarot-1.webp",
+        "imagens": [
+          "media/v10/design/tarot-4.webp",
+          "media/v10/design/tarot-3.webp"
+        ]
+      },
+      {
+        "titulo": "JÁ PIN",
+        "tag": "key visual · Processos Digitais I",
+        "texto": "key visual de um restaurante japonês: \"toda quarta pede japa\".",
+        "resultado": "KV + post",
+        "equipe": "Harley Luiz",
+        "capa": "media/v10/design/japin-kv.webp",
+        "imagens": [
+          "media/v10/design/japin-post.webp"
+        ]
+      },
+      {
+        "titulo": "Coisas Naturais · Cais das Artes",
+        "tag": "post e KV · Processos Digitais I",
+        "texto": "divulgação da exposição Coisas Naturais com food trucks.",
+        "resultado": "4 posts + KV",
+        "equipe": "Harley Luiz",
+        "capa": "media/v10/design/cais-3.webp",
+        "imagens": [
+          "media/v10/design/cais-1.webp",
+          "media/v10/design/cais-2.webp"
         ]
       }
     ]
@@ -1849,7 +2271,7 @@
       "sala_eventos": "Festa!!! Aqui é foto e vídeo do seu evento... do sim até a pista!",
       "sala_social": "Social media! O Harley planeja, cria e publica. Você só aprova antes, amore.",
       "sala_marca": "Logo e identidade. Marca de verdade, tá? Nada de modelo pronto da internet. Por favor.",
-      "sala_design": "Convite que vira site, campanha que ganha prêmio... é aqui, meu bem!",
+      "sala_design": "Campanha que ganha prêmio, convite que vira site... é aqui, meu bem!",
       "sala_fotografia": "Fotografia publicitária! Gente, olha quanta foto passando... Clica em uma pra ver grandona!",
       "eventos": "Aqui é festa, meu bem! Você recebe as fotos e dois vídeos: um que faz a tia chorar e outro com a energia da festa.",
       "eventos_2": "Arrasta os vídeos pro lado com o dedo... e prepara o lencinho, viu?",
@@ -1869,7 +2291,7 @@
       "contato": "É aqui, meu bem! Um cliquezinho... e você cai direto no whats dele!",
       "menu": "E aí, meu bem? O que você quer fazer agora?",
       "parado": "Ei... tá aí ainda? Se precisar de mim, é só clicar, tá?",
-      "filmes": "Aperta o play, amore! Tudo aqui foi filmado e editado pelo Harley... e aumenta o som!"
+      "filmes": "Aperta o play, amore! Tudo aqui foi editado pelo Harley... e aumenta o som!"
     },
     "alvos": {
       "servicos": ".cartao",
@@ -2009,19 +2431,27 @@
     "sub": "um tantão de foto. passa o mouse que elas param, clica pra ver grande.",
     "itens": [
       {
-        "src": "media/v9/foto/beats-lata.webp",
+        "src": "media/v10/foto/beats-lata.webp",
         "legenda": "produto"
       },
       {
-        "src": "media/v9/foto/ruffles.webp",
+        "src": "media/v10/foto/ebla-serum.webp",
+        "legenda": "skincare"
+      },
+      {
+        "src": "media/v10/foto/ruffles.webp",
         "legenda": "produto"
       },
       {
-        "src": "media/v9/foto/beats-garrafa.webp",
+        "src": "media/v10/foto/beats-garrafa.webp",
         "legenda": "produto"
       },
       {
-        "src": "media/v9/foto/chips-dip-topo.webp",
+        "src": "media/v10/foto/ebla-rosa.webp",
+        "legenda": "skincare"
+      },
+      {
+        "src": "media/v10/foto/chips-escuro.webp",
         "legenda": "gastronomia"
       },
       {
@@ -2031,14 +2461,6 @@
       {
         "src": "media/foto-photopets.webp",
         "legenda": "ensaio pet"
-      },
-      {
-        "src": "media/foto-ebla.webp",
-        "legenda": "produto"
-      },
-      {
-        "src": "media/v9/foto/beats-azul.webp",
-        "legenda": "produto"
       }
     ]
   },
@@ -2250,198 +2672,158 @@
     "aviso_dia": "nos dias de semana eu só consigo cobrir eventos à noite. manda mesmo assim que a gente vê!"
   },
   "filmes": {
-    "etiqueta": "02 — filmes",
+    "etiqueta": "02 — vídeos curtos",
     "titulo": "aperta o play.",
-    "sub": "casamento, festa, marca e humor. tudo filmado no iPhone e editado por mim, com corte no ritmo e legenda que segura até o fim.",
+    "sub": "vídeos rápidos que eu filmei e editei: humor, fashion film, VT, documentário e trend. corte no ritmo e legenda que segura até o fim.",
     "filtros": [
       {
         "id": "tudo",
         "nome": "tudo"
-      },
-      {
-        "id": "eventos",
-        "nome": "eventos"
-      },
-      {
-        "id": "marcas",
-        "nome": "marcas"
-      },
-      {
-        "id": "criativos",
-        "nome": "criativos"
       }
     ],
     "itens": [
       {
-        "src": "media/v9/video/casamento-allef-nathiely.mp4",
-        "capa": "media/v9/video/casamento-allef-nathiely.webp",
-        "titulo": "Allef & Nathiely",
-        "linha": "casamento · filme + fotos",
-        "tipo": "eventos",
-        "selo": "casamento",
-        "dur": "1:10"
-      },
-      {
-        "src": "media/v9/video/tokpiso-porcelanato.mp4",
-        "capa": "media/v9/video/tokpiso-porcelanato.webp",
-        "titulo": "Tokpiso",
-        "linha": "loja de revestimentos · reels",
-        "tipo": "marcas",
-        "selo": "cliente",
-        "dur": "1:13"
-      },
-      {
-        "src": "media/v9/video/parodia-direito.mp4",
-        "capa": "media/v9/video/parodia-direito.webp",
-        "titulo": "A paródia",
-        "linha": "alunas de Direito · roteiro e edição",
-        "tipo": "criativos",
-        "selo": "paródia",
-        "dur": "3:00"
-      },
-      {
-        "src": "media/v9/video/aniversario-davi-5.mp4",
-        "capa": "media/v9/video/aniversario-davi-5.webp",
-        "titulo": "Davi, 5 anos",
-        "linha": "aniversário · Luccas Neto",
-        "tipo": "eventos",
-        "selo": "aniversário",
-        "dur": "1:02"
-      },
-      {
-        "src": "media/v9/video/decor-dreams-minnie.mp4",
-        "capa": "media/v9/video/decor-dreams-minnie.webp",
-        "titulo": "Decor Dreams",
-        "linha": "decoração · tema Minnie",
-        "tipo": "marcas",
-        "selo": "cliente",
-        "dur": "0:41"
-      },
-      {
-        "src": "media/portfolio/videos/editorial-diva.mp4",
-        "capa": "media/portfolio/videos/editorial-diva.webp",
+        "src": "media/v10/video/fashion-film-diva.mp4",
+        "capa": "media/v10/video/fashion-film-diva.webp",
         "titulo": "Diva pop",
-        "linha": "fashion film · editorial UVV",
-        "tipo": "criativos",
+        "linha": "fashion film · UVV",
+        "tipo": "tudo",
         "selo": "fashion film",
-        "dur": "0:20"
+        "ar": "1080/1920",
+        "largo": false,
+        "dur": ""
       },
       {
-        "src": "media/v9/video/bodas-monica-adilson.mp4",
-        "capa": "media/v9/video/bodas-monica-adilson.webp",
-        "titulo": "Mônica & Adilson",
-        "linha": "bodas · 30 anos",
-        "tipo": "eventos",
-        "selo": "bodas",
-        "dur": "1:08"
+        "src": "media/v10/video/vt-pizza-pop.mp4",
+        "capa": "media/v10/video/vt-pizza-pop.webp",
+        "titulo": "Pizza Pop",
+        "linha": "VT de 30s · UVV",
+        "tipo": "tudo",
+        "selo": "VT",
+        "ar": "1920/1080",
+        "largo": true,
+        "dur": ""
       },
       {
-        "src": "media/v9/video/professora-baloes.mp4",
-        "capa": "media/v9/video/professora-baloes.webp",
-        "titulo": "Professora de balões",
+        "src": "media/v10/video/professora-baloes.mp4",
+        "capa": "media/v10/video/professora-baloes.webp",
+        "titulo": "A cerimonialista",
         "linha": "esquete de humor",
-        "tipo": "marcas",
-        "selo": "cliente",
-        "dur": "0:50"
+        "tipo": "tudo",
+        "selo": "esquete",
+        "ar": "1080/1920",
+        "largo": false,
+        "dur": ""
       },
       {
-        "src": "media/v9/video/festa-60-anos.mp4",
-        "capa": "media/v9/video/festa-60-anos.webp",
-        "titulo": "60 anos",
-        "linha": "festa anos 80",
-        "tipo": "eventos",
-        "selo": "festa",
-        "dur": "0:52"
+        "src": "media/v10/video/parodia-direito.mp4",
+        "capa": "media/v10/video/parodia-direito.webp",
+        "titulo": "A paródia",
+        "linha": "alunas de Direito",
+        "tipo": "tudo",
+        "selo": "paródia",
+        "ar": "1920/1080",
+        "largo": true,
+        "dur": ""
       },
       {
-        "src": "media/v9/video/tokpiso-lancamento.mp4",
-        "capa": "media/v9/video/tokpiso-lancamento.webp",
-        "titulo": "Tokpiso",
-        "linha": "lançamento na loja",
-        "tipo": "marcas",
-        "selo": "cliente",
-        "dur": "0:39"
+        "src": "media/v10/video/humor-cozinha.mp4",
+        "capa": "media/v10/video/humor-cozinha.webp",
+        "titulo": "Na cozinha",
+        "linha": "esquete de humor",
+        "tipo": "tudo",
+        "selo": "esquete",
+        "ar": "1080/1920",
+        "largo": false,
+        "dur": ""
       },
       {
-        "src": "media/v9/video/jump-jovens.mp4",
-        "capa": "media/v9/video/jump-jovens.webp",
+        "src": "media/v10/video/jump-jovens.mp4",
+        "capa": "media/v10/video/jump-jovens.webp",
         "titulo": "JUMP",
         "linha": "evento de jovens · igreja",
-        "tipo": "eventos",
+        "tipo": "tudo",
         "selo": "igreja",
-        "dur": "1:18"
+        "ar": "1080/1920",
+        "largo": false,
+        "dur": ""
       },
       {
-        "src": "media/v9/video/humor-cozinha.mp4",
-        "capa": "media/v9/video/humor-cozinha.webp",
-        "titulo": "Na cozinha",
-        "linha": "esquete · roteiro e edição",
-        "tipo": "criativos",
-        "selo": "humor",
-        "dur": "1:20"
+        "src": "media/v10/video/documentario-inovaweek.mp4",
+        "capa": "media/v10/video/documentario-inovaweek.webp",
+        "titulo": "InovaWeek",
+        "linha": "documentário · UVV",
+        "tipo": "tudo",
+        "selo": "doc",
+        "ar": "1080/1920",
+        "largo": false,
+        "dur": ""
       },
       {
-        "src": "media/v9/video/workshop-baloes.mp4",
-        "capa": "media/v9/video/workshop-baloes.webp",
-        "titulo": "Workshop de balões",
-        "linha": "curso · cobertura",
-        "tipo": "eventos",
-        "selo": "curso",
-        "dur": "1:41"
-      },
-      {
-        "src": "media/v9/video/decor-dreams-luccas.mp4",
-        "capa": "media/v9/video/decor-dreams-luccas.webp",
-        "titulo": "Decor Dreams",
-        "linha": "decoração · Luccas Neto",
-        "tipo": "marcas",
-        "selo": "cliente",
-        "dur": "0:44"
-      },
-      {
-        "src": "media/v9/video/identidade-dia-01.mp4",
-        "capa": "media/v9/video/identidade-dia-01.webp",
+        "src": "media/v10/video/identidade-dia-01.mp4",
+        "capa": "media/v10/video/identidade-dia-01.webp",
         "titulo": "Identidade · dia 01",
         "linha": "conferência de jovens",
-        "tipo": "eventos",
+        "tipo": "tudo",
         "selo": "igreja",
-        "dur": "1:44"
+        "ar": "1080/1920",
+        "largo": false,
+        "dur": ""
       },
       {
-        "src": "media/v9/video/fucape-jr.mp4",
-        "capa": "media/v9/video/fucape-jr.webp",
+        "src": "media/portfolio/videos/inova-jura.mp4",
+        "capa": "media/portfolio/videos/inova-jura.webp",
+        "titulo": "jura???",
+        "linha": "trend · InovaWeek",
+        "tipo": "tudo",
+        "selo": "trend",
+        "ar": "720/1280",
+        "largo": false,
+        "dur": ""
+      },
+      {
+        "src": "media/v10/video/bastidores-fotografia-objetos.mp4",
+        "capa": "media/v10/video/bastidores-fotografia-objetos.webp",
+        "titulo": "Bastidor de estúdio",
+        "linha": "fotografia de produto",
+        "tipo": "tudo",
+        "selo": "bastidor",
+        "ar": "1080/1920",
+        "largo": false,
+        "dur": ""
+      },
+      {
+        "src": "media/v10/video/fucape-jr.mp4",
+        "capa": "media/v10/video/fucape-jr.webp",
         "titulo": "Fucape Jr.",
         "linha": "reels institucional",
-        "tipo": "marcas",
-        "selo": "marca",
-        "dur": "0:32"
+        "tipo": "tudo",
+        "selo": "reels",
+        "ar": "1080/1920",
+        "largo": false,
+        "dur": ""
       },
       {
-        "src": "media/v9/video/festa-60-anos-pista.mp4",
-        "capa": "media/v9/video/festa-60-anos-pista.webp",
-        "titulo": "60 anos · a pista",
-        "linha": "festa anos 80",
-        "tipo": "eventos",
-        "selo": "festa",
-        "dur": "1:34"
+        "src": "media/v10/video/aniversario-davi-5-curto.mp4",
+        "capa": "media/v10/video/aniversario-davi-5-curto.webp",
+        "titulo": "Davi, 5 anos",
+        "linha": "versão curta pro story",
+        "tipo": "tudo",
+        "selo": "story",
+        "ar": "1080/1920",
+        "largo": false,
+        "dur": ""
       },
       {
-        "src": "media/v9/video/tokpiso-tintas.mp4",
-        "capa": "media/v9/video/tokpiso-tintas.webp",
-        "titulo": "Tokpiso",
-        "linha": "linha de tintas",
-        "tipo": "marcas",
-        "selo": "cliente",
-        "dur": "0:15"
-      },
-      {
-        "src": "media/v9/video/bastidores-fotografia-objetos.mp4",
-        "capa": "media/v9/video/bastidores-fotografia-objetos.webp",
-        "titulo": "Bastidor de estúdio",
-        "linha": "fotografia de produto · UVV",
-        "tipo": "criativos",
-        "selo": "bastidor",
-        "dur": "0:36"
+        "src": "media/portfolio/videos/inova-vento.mp4",
+        "capa": "media/portfolio/videos/inova-vento.webp",
+        "titulo": "pra onde o vento vai",
+        "linha": "trend · InovaWeek",
+        "tipo": "tudo",
+        "selo": "trend",
+        "ar": "720/1280",
+        "largo": false,
+        "dur": ""
       }
     ]
   }
