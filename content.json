@@ -6,12 +6,13 @@
   "contato": {
     "whatsapp": "[preencher: DDD + número, só números. ex.: 27999999999]",
     "email": "[preencher: seu e-mail]",
-    "instagram": "[preencher: link do insta profissional (delulu labs)]",
+    "instagram": "https://instagram.com/thedelululabs",
     "tiktok": "[preencher: link do tiktok]",
     "linkedin": "[preencher: link do linkedin]",
     "msg_padrao": "Oi Harley! Vim pelo site e queria um orçamento :)",
-    "instagram_pessoal": "[preencher: link do insta pessoal]",
-    "crm_webhook": ""
+    "instagram_pessoal": "https://instagram.com/harleycomh",
+    "crm_webhook": "",
+    "direct": "https://ig.me/m/thedelululabs"
   },
   "portao": {
     "titulo": "the delulu labs",
@@ -1033,7 +1034,7 @@
     "perfis": [
       {
         "tipo": "profissional",
-        "arroba": "[@delululabs]",
+        "arroba": "@thedelululabs",
         "nome": "the delulu labs",
         "bio": "filmmaker, foto, social media e design ✦",
         "link_chave": "instagram",
@@ -1050,7 +1051,7 @@
       },
       {
         "tipo": "pessoal",
-        "arroba": "[@seuinsta]",
+        "arroba": "@harleycomh",
         "nome": "Harley Luiz",
         "bio": "[preencher: bio do pessoal]",
         "link_chave": "instagram_pessoal",
@@ -1167,7 +1168,7 @@
         "dica": "opcional: tema, número de convidados, referências..."
       }
     ],
-    "fim": "prontinho! agora é só enviar no whats.",
+    "fim": "prontinho! escolhe por onde mandar.",
     "aviso_dia": "nos dias de semana eu só consigo cobrir eventos à noite. manda mesmo assim que a gente vê!"
   }
 }

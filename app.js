@@ -810,8 +810,8 @@ const orcamento = (() => {
       <div class="orc__barra"><i style="width:${fim ? 100 : pct}%"></i></div>
       ${passo === 0 && !fim ? `<p id="orc-t" style="font:700 15px var(--tit);color:var(--cinza)">${esc(C.orcamento.sub)}</p>` : ''}
       ${fim ? `<h3 id="orc-t">${esc(C.orcamento.fim)}</h3>${ehEvento() && diaUtil(resp.data) && resp.horario !== 'noite' ? `<p class="orc__aviso">${esc(C.orcamento.aviso_dia || '')}</p>` : ''}<pre>${esc(mensagem())}</pre>
-        <p style="font-size:14px;color:var(--cinza)">vai abrir o WhatsApp com essa mensagem pronta. é só tocar em enviar.</p>
-        <div class="orc__nav"><button type="button" class="btn btn--linha" data-orc="volta">← voltar</button><button type="button" class="btn btn--whats" data-orc="enviar"><i></i>enviar no whats</button></div>`
+        <p style="font-size:14px;color:var(--cinza)">no direct a resposta chega na hora, até de madrugada. no whats é o Harley em pessoa.</p>
+        <div class="orc__nav"><button type="button" class="btn btn--linha" data-orc="volta">← voltar</button><button type="button" class="btn" data-orc="direct"><i></i>mandar no direct</button><button type="button" class="btn btn--whats" data-orc="enviar"><i></i>enviar no whats</button></div>`
       : `<h3>${esc(q.p)}</h3>${q.tipo === 'opcoes' ? `<div class="orc__ops">${q.opcoes.map((o) => `<button type="button" data-opc="${esc(o)}">${esc(o)}</button>`).join('')}</div>`
         : q.tipo === 'data' ? `<input type="date" data-campo value="${esc(resp[q.id] || '')}" min="${new Date().toISOString().slice(0, 10)}"><p style="font-size:14px;color:var(--cinza)">${esc(q.dica || '')}</p>`
         : `<input type="text" data-campo placeholder="${esc(q.dica || '')}" value="${esc(resp[q.id] || '')}" enterkeyhint="next">`}
@@ -826,6 +826,12 @@ const orcamento = (() => {
     if (b.dataset.orc === 'fechar') fechar();
     if (b.dataset.orc === 'volta') { passo = Math.max(0, passo - 1); desenhar(); }
     if (b.dataset.orc === 'prox') proximo();
+    if (b.dataset.orc === 'direct') {
+      const msg = mensagem(); navigator.clipboard?.writeText(msg).catch(() => {});
+      faiscas.confete(innerWidth / 2, innerHeight / 2, 70); som.tocar('parabens', { vol: .4 });
+      aviso('copiei teu pedido ✦ é só colar no direct e enviar');
+      setTimeout(() => open(C.contato.direct || C.contato.instagram, '_blank', 'noopener'), 900);
+    }
     if (b.dataset.orc === 'enviar') {
       const msg = mensagem(); const hook = C.contato.crm_webhook;
       if (hook && !vazio(hook)) fetch(hook, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ ...resp, quando: new Date().toISOString(), origem: location.href }) }).catch(() => {});
