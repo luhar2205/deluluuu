@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>diagnóstico de marca · the delulu labs</title>
+<title>o universo da tua marca · the delulu labs</title>
 <meta name="description" content="Um papo com a Lulu que monta o universo da tua marca enquanto você responde.">
 <meta name="theme-color" content="#F3F2EE">
 <link rel="icon" href="media/logo/fada-rosa.webp">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Cormorant+Garamond:ital,wght@1,500&family=DM+Serif+Display&family=Fredoka:wght@600&family=Great+Vibes&family=Italiana&family=Montserrat:wght@300;600&family=Pacifico&family=Playfair+Display:wght@600&family=Syne:wght@700&family=Unbounded:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Baloo+2:wght@700&family=Bodoni+Moda:ital,wght@1,500&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500&family=DM+Serif+Display&family=Fraunces:wght@600&family=Fredoka:wght@600&family=Great+Vibes&family=Italiana&family=Josefin+Sans:wght@300&family=Montserrat:wght@300;700&family=Pacifico&family=Playfair+Display:wght@600&family=Space+Grotesk:wght@500&family=Syne:wght@800&family=Unbounded:wght@700&display=swap">
 <link rel="stylesheet" href="marca.css">
 </head>
 <body>
 <header class="topo">
   <a class="topo__marca" href="./" aria-label="the delulu labs">the delulu labs</a>
-  <span class="topo__etq">diagnóstico de marca</span>
-  <button class="topo__ver" type="button" data-abre-board hidden>ver teu universo <b>0</b></button>
+  <span class="topo__etq">o universo da tua marca</span>
+  <button class="topo__ver" type="button" data-abre-board hidden>ver o scrapbook <b>0</b></button>
 </header>
 
 <main class="palco">
@@ -26,39 +26,34 @@
     <div class="papo__resp"></div>
   </section>
 
-  <aside class="board" aria-label="Teu universo, montado ao vivo">
-    <header class="board__cab">
-      <div><span class="etq">teu universo</span><h2 class="board__nome">em construção</h2></div>
-      <button class="board__x" type="button" data-fecha-board aria-label="Fechar">✕</button>
-    </header>
-    <div class="board__grade">
-      <div class="bd bd--heroi"><div class="tile" data-tile-heroi></div></div>
-      <div class="bd bd--paleta"><span class="etq">paleta</span><ul class="paleta"></ul></div>
-      <div class="bd bd--tipo"><span class="etq">letra</span><p class="tipo__aa">Aa</p><small class="tipo__nome">—</small></div>
-      <div class="bd bd--eixos"><span class="etq">personalidade</span><ul class="eixos"></ul></div>
-      <div class="bd bd--fotos"><span class="etq">referências</span><div class="fotos"><p class="vazio">as fotos aparecem conforme você responde</p></div></div>
-      <div class="bd bd--arq" hidden><span class="etq">se a marca fosse uma pessoa</span><p class="arq"></p></div>
-      <div class="bd bd--palavras" hidden><span class="etq">palavras que você usou</span><p class="palavras"></p></div>
-      <div class="bd bd--tuas" hidden><span class="etq">tuas fotos</span><div class="tuas"></div></div>
+  <aside class="board" aria-label="Scrapbook da tua marca, montado ao vivo">
+    <button class="board__x" type="button" data-fecha-board aria-label="Fechar">✕</button>
+    <div class="scrap">
+      <h2 class="scrap__tit"><small>o universo da</small><span class="scrap__nome">tua marca</span></h2>
+      <div class="scrap__grade"></div>
+      <p class="scrap__vazio">cada resposta tua cola uma coisa aqui ✦</p>
     </div>
   </aside>
 </main>
 
 <section class="final" hidden>
+  <div class="carta">
+    <img class="carta__lulu" src="media/logo/fada-rosa.webp" alt="">
+    <span class="carta__de">uma cartinha da Lulu</span>
+    <h2 class="carta__tit"></h2>
+    <p class="carta__txt"></p>
+    <ul class="carta__palavras"></ul>
+  </div>
   <div class="final__acoes">
-    <span class="etq">pronto ✦</span>
-    <h2>esse é o universo da <em class="final__marca"></em>.</h2>
-    <p>Agora o Harley pega isso e transforma em marca. Manda pra ele por aqui:</p>
+    <p>Agora o Harley pega esse universo e transforma em marca. Toca aqui pra mandar pra ele:</p>
     <div class="final__btns">
-      <button class="btn btn--verde" type="button" data-enviar>mandar pro Harley no whats</button>
-      <button class="btn" type="button" data-pdf>baixar o diagnóstico em PDF</button>
+      <button class="btn btn--verde" type="button" data-enviar>mandar pro Harley</button>
+      <button class="btn btn--leve" type="button" data-baixar hidden>baixar meu arquivo</button>
       <button class="btn btn--leve" type="button" data-refazer>começar de novo</button>
     </div>
-    <small class="final__nota">o PDF abre a janela de impressão: escolhe “salvar como PDF”.</small>
   </div>
 </section>
 
-<div class="rel" aria-hidden="true"></div>
 <div class="aviso" role="status" aria-live="polite"></div>
 <script type="module" src="marca.js"></script>
 </body>
