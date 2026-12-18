@@ -21,6 +21,7 @@ function doPost(e) {
       case 'ler': return saida(ler(d));
       case 'fotos': return saida(fotos(d.q, d.n || 12, d.orient || 'portrait', d.tipo || 'foto'));
       case 'referencia': return saida(referencia(d));
+      case 'imagem': return saida(guardarImagem(d));
       case 'carta': return saida(carta(d));
       case 'salvar': return saida(salvar(d));
       default: return saida({ erro: 'acao' });
@@ -152,6 +153,22 @@ function fotos(q, n, orient, tipo) {
   return out;
 }
 
+/* ---------------- imagens de referência que a cliente manda ----------------
+   Vão pra uma pasta no teu Drive: "Delulu · referências dos clientes / <código> <marca>". Ficam privadas (só você vê). */
+function pastaRef(codigo, marca) {
+  const raizNome = 'Delulu · referências dos clientes';
+  const it = DriveApp.getFoldersByName(raizNome); const raiz = it.hasNext() ? it.next() : DriveApp.createFolder(raizNome);
+  const nome = `${codigo} ${marca || ''}`.trim(); const it2 = raiz.getFoldersByName(nome);
+  return it2.hasNext() ? it2.next() : raiz.createFolder(nome);
+}
+function guardarImagem(d) {
+  if (!d.base64 || String(d.base64).length > 8e6) throw 'imagem vazia ou grande demais';
+  const blob = Utilities.newBlob(Utilities.base64Decode(d.base64), d.mime || 'image/jpeg', (d.nome || 'referencia.jpg').slice(0, 80));
+  const f = pastaRef(d.codigo, d.marca).createFile(blob);
+  if (d.legenda) f.setDescription(String(d.legenda).slice(0, 500));
+  return { ok: true, url: f.getUrl(), id: f.getId() };
+}
+
 /* ---------------- salvar dossiê ---------------- */
 function salvar(d) {
   let id = P.getProperty('PLANILHA_ID'); let ss;
@@ -166,6 +183,7 @@ function salvar(d) {
 
 /* rode isto uma vez no editor pra autorizar e testar */
 function testar() {
+  Logger.log('drive ok: ' + DriveApp.getRootFolder().getName());
   Logger.log(JSON.stringify(setor({ marca: 'Teste', texto: 'faço pipoca gourmet pra festas' })));
   Logger.log(JSON.stringify(fotos('popcorn pastel', 3, 'portrait', 'foto')).slice(0, 300));
   Logger.log(JSON.stringify(fotos('popcorn machine', 3, 'all', 'recorte')).slice(0, 300));

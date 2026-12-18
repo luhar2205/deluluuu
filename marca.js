@@ -482,6 +482,73 @@ async function referencias() {
   await lulu(vibes.length ? `boa! olha a energia de cada uma:<br>${vibes.join('<br>')}` : 'anotei! vou usar isso de régua.');
 }
 
+/* ---------- submarcas: a marca-mãe já sai sabendo o que as filhas precisam ---------- */
+function pedirRelativo(sub) {
+  const linhas = [['S', 'mais calma', 'mais agitada'], ['D', 'mais delicada', 'mais ousada'], ['F', 'mais séria', 'mais divertida'], ['C', 'mais tradicional', 'mais moderna']];
+  return new Promise((ok) => {
+    const esc_ = {}; const t0 = performance.now();
+    const desenha = () => { resp.innerHTML = `<div class="relativo">${linhas.map(([k, a, b]) => `<div class="relativo__linha"><button type="button" data-k="${k}" data-v="-1" aria-pressed="${esc_[k] === -1}">${a}</button><button type="button" data-k="${k}" data-v="0" aria-pressed="${esc_[k] === 0}">igual</button><button type="button" data-k="${k}" data-v="1" aria-pressed="${esc_[k] === 1}">${b}</button></div>`).join('')}<button type="button" class="ok" ${Object.keys(esc_).length < linhas.length ? 'disabled' : ''}>pronto</button></div>`; };
+    desenha();
+    resp.onclick = (e) => {
+      const b = e.target.closest('[data-k]'); if (b) { esc_[b.dataset.k] = +b.dataset.v; desenha(); return; }
+      if (e.target.closest('.ok') && Object.keys(esc_).length === linhas.length) {
+        resp.onclick = null; resp.innerHTML = '';
+        const txt = linhas.map(([k, a, b2]) => esc_[k] < 0 ? a : esc_[k] > 0 ? b2 : null).filter(Boolean);
+        eu(txt.length ? `a ${sub} é ${txt.join(', ')}` : `a ${sub} tem a mesma cara`); ok({ ...esc_, ms: Math.round(performance.now() - t0) });
+      }
+    };
+  });
+}
+async function submarcas() {
+  for (const sm of D.submarcas) {
+    await lulu(`agora vamos falar da <b>${esc(sm.nome)}</b> ✦`, `ela nasce da ${esc(D.marca)}, então eu só quero saber o que muda.`);
+    await lulu(`o que a ${esc(sm.nome)} vende, e pra quem?`);
+    const r = await pedirTexto({ ideias: ['festa infantil', 'pra mães', 'pra crianças', 'pra empresas', 'mais barato', 'mais exclusivo'] });
+    sm.vende = r.texto; sm.metricas = { ms_total: r.ms_total, apagou: r.apagou };
+    await lulu(`comparando com a ${esc(D.marca)}, a ${esc(sm.nome)} é…`);
+    sm.relativo = await pedirRelativo(sm.nome);
+    await lulu(`e as cores da ${esc(sm.nome)}? escolhe 3 que você ama pra ela (e 1 que não combina).`);
+    sm.cores = await pedirCores();
+    colarAdesivo(sm.nome, '#C8B8FF'); colarTinta(sm.cores.amo, `cores da ${sm.nome}`);
+  }
+}
+
+/* ---------- imagens que ela já viu e amou (vão pra pasta do Harley no Drive) ---------- */
+function reduzir(arq, max = 1400) {
+  return new Promise((ok, erro) => {
+    const img = new Image(); const url = URL.createObjectURL(arq);
+    img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); ok({ url, b64: c.toDataURL('image/jpeg', .86).split(',')[1] }); };
+    img.onerror = erro; img.src = url;
+  });
+}
+function pedirImagens(max = 6) {
+  return new Promise((ok) => {
+    const lista = [];
+    const desenha = () => {
+      resp.innerHTML = `<div class="envio"><div class="envio__grade">${lista.map((x, i) => `<figure><img src="${x.url}" alt=""><input type="text" data-leg="${i}" placeholder="o que você gostou nela?" value="${esc(x.legenda)}"><button type="button" data-tira="${i}" aria-label="tirar">✕</button></figure>`).join('')}${lista.length < max ? `<label class="envio__add"><input type="file" accept="image/*" multiple hidden><span>+ adicionar imagem</span><small>print, foto, logo que você viu…</small></label>` : ''}</div><input class="envio__link" type="url" placeholder="ou cola um link (Pinterest, Instagram…)"><div class="envio__botoes"><button type="button" class="ok">${lista.length ? 'mandar essas' : 'não tenho nenhuma'}</button></div></div>`;
+      $('input[type=file]', resp)?.addEventListener('change', async (e) => { for (const f of [...e.target.files].slice(0, max - lista.length)) { try { const r = await reduzir(f); lista.push({ ...r, nome: f.name, legenda: '' }); } catch {} } desenha(); });
+      $$('[data-leg]', resp).forEach((inp) => inp.oninput = () => { lista[+inp.dataset.leg].legenda = inp.value; $('.ok', resp).textContent = 'mandar essas'; });
+      $$('[data-tira]', resp).forEach((b) => b.onclick = () => { lista.splice(+b.dataset.tira, 1); desenha(); });
+      $('.envio__link', resp).oninput = (e) => { if (e.target.value.trim()) $('.ok', resp).textContent = 'mandar'; };
+      $('.ok', resp).onclick = () => { const link = $('.envio__link', resp).value.trim(); resp.innerHTML = ''; eu(lista.length ? `mandei ${lista.length} imagem${lista.length > 1 ? 'ns' : ''}${link ? ' e um link' : ''}` : link ? 'mandei um link' : 'não tenho nenhuma', lista.length ? `<div class="mini mini--fotos">${lista.map((x) => `<img src="${x.url}" alt="">`).join('')}</div>` : ''); ok({ lista, link }); };
+    };
+    desenha();
+  });
+}
+async function imagensRef() {
+  await lulu('tem alguma imagem que você viu por aí e pensou “queria assim”?', 'pode ser uma logo, uma embalagem, uma festa, um print do Instagram… manda aqui.');
+  const { lista, link } = await pedirImagens();
+  D.refs_imagens = []; if (link) D.refs_link = link;
+  if (!lista.length) return;
+  lista.forEach((x) => colar(`<figure class="polar"><img src="${x.url}" alt="">${x.legenda ? `<figcaption>${esc(x.legenda)}</figcaption>` : '<figcaption>ela amou</figcaption>'}</figure>`));
+  const parar = pensando();
+  const subidas = await Promise.all(lista.map((x) => cerebro('imagem', { codigo: D.codigo, marca: D.marca, nome: x.nome, base64: x.b64, mime: 'image/jpeg', legenda: x.legenda }, 45000)));
+  parar();
+  lista.forEach((x, i) => D.refs_imagens.push({ arquivo: x.nome, legenda: x.legenda, drive: subidas[i]?.url || null }));
+  const falhou = subidas.filter((u) => !u).length;
+  await lulu(falhou ? 'algumas não consegui guardar, mas tudo bem: no final você manda elas pro Harley pelo WhatsApp junto.' : 'guardei tudo ✦ o Harley vai ver cada uma.');
+}
+
 /* ---------- roteiro ----------
    Linguagem simples, com exemplos clicáveis. Quem ainda não vende recebe perguntas diferentes de quem já vende. */
 const bilhete = (rotulo) => (t) => colarBilhete(rotulo, t);
@@ -508,6 +575,16 @@ async function conversa() {
   proximoDuelo = prepararDuelo(base); // já vai buscando as fotos enquanto ela responde
   D.busca_base = base;
 
+  await lulu(`a ${esc(D.marca)} tem alguma linha ou marca filha que nasce dela?`, 'tipo uma linha infantil, uma linha de festas, uma versão mais em conta…');
+  const temSub = await pedirChips([{ t: 'não, é só essa', n: 0 }, { t: 'sim, tem uma', n: 1 }, { t: 'sim, tem duas', n: 2 }]);
+  D.submarcas = [];
+  for (let i = 0; i < temSub.n; i++) {
+    await lulu(i ? 'e o nome da outra?' : 'qual o nome dela?');
+    const nm = (await pedirTexto({ ph: i ? 'nome da outra linha' : `ex.: ${D.marca} Kids`, curto: true })).texto;
+    D.submarcas.push({ nome: nm }); colarAdesivo(nm, '#C8B8FF');
+  }
+  if (D.submarcas.length) await lulu(`então a gente começa pela marca-mãe, a <b>${esc(D.marca)}</b>. responde pensando nela, que é a base de tudo.`, `depois eu pergunto o que muda na ${D.submarcas.map((x) => esc(x.nome)).join(' e na ')}.`);
+
   await lulu('e hoje, você já vende?');
   const mom = await pedirChips([{ t: 'ainda não comecei', k: 'nao' }, { t: 'já vendo, mas pouquinho', k: 'pouco' }, { t: 'já vendo bastante', k: 'muito' }]);
   D.momento = mom.t; const vende = mom.k !== 'nao';
@@ -532,6 +609,9 @@ async function conversa() {
 
   await lulu(`agora a letra. vou te mostrar o nome <b>${esc(D.marca)}</b> escrito de jeitos diferentes, já nas tuas cores.`);
   await duelosLetra();
+
+  await imagensRef();
+  if (D.submarcas?.length) await submarcas();
 
   await lulu('por que você quer uma marca nova <b>agora</b>? o que você espera que mude?');
   await aberta('funcao_real', 'por que quer uma marca nova agora / o que espera que mude',
@@ -596,6 +676,8 @@ function dossieTexto() {
   L.push('', `referências: ${(D.refs || []).map((r) => `${r.nome}${r.vibe ? ` (${r.vibe})` : ''}`).join(' · ') || '-'}`, `cores amo: ${(D.cores?.amo || []).join(' ')} · odeia: ${D.cores?.odeio || '-'}`);
   L.push(`fotos: ${D.duelos_foto.map((d) => `${d.eixo}${d.escolha == null ? '∅' : d.escolha > 0 ? '+' : '-'}${(d.ms / 1000).toFixed(1)}s`).join(' ')}`);
   L.push(`letras: ${(D.letras || []).join(', ')} · família ${D.familia_letra || '-'} · escrita ${D.escrita?.forma || '-'}`, `eixos: ${Object.entries(D.eixos || {}).map(([k, v]) => `${k}${v.toFixed(2)}`).join(' ')}`);
+  (D.submarcas || []).forEach((sm) => L.push(`submarca ${sm.nome}: vende ${sm.vende || '-'} · relativo à mãe ${JSON.stringify(sm.relativo || {})} · cores ${(sm.cores?.amo || []).join(' ')} odeia ${sm.cores?.odeio || '-'}`));
+  if (D.refs_imagens?.length || D.refs_link) L.push(`imagens que ela mandou: ${(D.refs_imagens || []).map((x) => `${x.legenda || x.arquivo} ${x.drive || '(não subiu, pedir no WhatsApp)'}`).join(' | ')}${D.refs_link ? ` · link: ${D.refs_link}` : ''}`);
   if (D.erros?.length) L.push(`erros do cérebro: ${D.erros.map((e) => `${e.acao}: ${e.erro} (${e.s}s)`).join(' | ')}`);
   L.push(`tempos (s): ${D.respostas.filter((r) => r.ms_total).map((r) => `${r.id}=${Math.round(r.ms_total / 1000)}${r.apagou ? `(apagou ${r.apagou})` : ''}`).join(' ')}`);
   return L.join('\n');
