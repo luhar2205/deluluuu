@@ -28,7 +28,7 @@ const vetor = () => Object.fromEntries(EIXOS.map((e) => [e.id, +nota(e.id).toFix
 function puxa(m, w, fonte) { for (const [k, v] of Object.entries(m || {})) if (obs[k] && +v) obs[k].push({ v: clamp(+v, -1, 1), w, fonte }); }
 
 /* ---------- cérebro (Apps Script) ---------- */
-async function cerebro(acao, dados, ms = 25000) {
+async function cerebro(acao, dados, ms = 35000) {
   if (!CEREBRO) return null;
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms); const t0 = performance.now();
   const falha = (erro) => { (D.erros ||= []).push({ acao, erro: String(erro).slice(0, 200), s: +((performance.now() - t0) / 1000).toFixed(1) }); return null; };
@@ -544,8 +544,6 @@ async function conversa() {
   if (vende) {
     await lulu('me conta de uma venda ou trabalho que você <b>amou</b> fazer. o que aconteceu?');
     await aberta('orgulho', 'venda ou trabalho que amou fazer', { pular: true });
-    await lulu('e como os clientes costumam chegar até você?');
-    await aberta('ultimo_cliente', 'como os clientes chegam', { pular: true, aprofundar: false, ideias: ['indicação', 'Instagram', 'WhatsApp', 'iFood', 'passam na frente'] });
     await lulu('teve algum trabalho que não saiu do jeito que você queria? (se não quiser falar, pode pular)');
     await aberta('esquecer', 'trabalho que não saiu como queria', { pular: true, aprofundar: false });
   } else {
