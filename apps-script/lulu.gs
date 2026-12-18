@@ -27,7 +27,17 @@ function doPost(e) {
     }
   } catch (err) { return saida({ erro: String(err).slice(0, 200) }); }
 }
-function doGet() { return saida({ ok: true, lulu: 'acordada' }); }
+function doGet(e) {
+  if (!(e && e.parameter && e.parameter.teste)) return saida({ ok: true, lulu: 'acordada' });
+  // abre /exec?teste=1 no navegador: mostra o que funciona e o que não (nunca mostra as chaves)
+  const r = { chaves: { GEMINI_KEY: !!P.getProperty('GEMINI_KEY'), PIXABAY_KEY: !!P.getProperty('PIXABAY_KEY'), EMAIL: !!P.getProperty('EMAIL') }, modelo: P.getProperty('MODELO') || '(ainda nenhum)' };
+  const mede = (nome, f) => { const t = Date.now(); try { const o = f(); r[nome] = { ok: true, segundos: (Date.now() - t) / 1000, amostra: JSON.stringify(o).slice(0, 160) }; } catch (err) { r[nome] = { ok: false, segundos: (Date.now() - t) / 1000, erro: String(err).slice(0, 300) }; } };
+  mede('gemini', () => setor({ marca: 'Teste', texto: 'vendo brigadeiro' }));
+  CacheService.getScriptCache().removeAll(['pb:foto:portrait:chocolate pastel', 'pb:recorte:all:cake']);
+  mede('fotos', () => { const o = fotos('chocolate pastel', 3, 'portrait', 'foto'); if (!o.fotos.length) throw 'pixabay respondeu, mas sem fotos'; return o.fotos.length + ' fotos'; });
+  mede('recortes', () => { const o = fotos('cake', 3, 'all', 'recorte'); return o.fotos.length + ' recortes'; });
+  return saida(r);
+}
 function saida(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 /* ---------------- Gemini ---------------- */
@@ -37,12 +47,13 @@ function gemini(prompt) {
   const key = P.getProperty('GEMINI_KEY'); if (!key) throw 'sem GEMINI_KEY';
   // tenta o modelo salvo, depois os apelidos "latest" (não morrem quando o Google aposenta uma versão)
   const modelos = [P.getProperty('MODELO'), 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite'].filter(Boolean);
-  let ultimo = '';
+  let ultimo = ''; let rapido = !P.getProperty('SEM_THINKING');
   for (const modelo of modelos) {
     const r = UrlFetchApp.fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${key}`, {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-      payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } }),
+      payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: rapido ? { responseMimeType: 'application/json', thinkingConfig: { thinkingLevel: 'low' } } : { responseMimeType: 'application/json' } }),
     });
+    if (rapido && r.getResponseCode() === 400 && /thinking/i.test(r.getContentText())) { rapido = false; P.setProperty('SEM_THINKING', '1'); return gemini(prompt); }
     const j = JSON.parse(r.getContentText());
     const parts = j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts;
     const txt = parts && parts.filter((x) => x.text && !x.thought).map((x) => x.text).join('');
@@ -55,9 +66,11 @@ function gemini(prompt) {
 
 function setor(d) {
   return gemini(`${PERSONA}
-A marca se chama "${d.marca}". A pessoa descreveu o negócio assim: "${d.texto}".
+A marca se chama "${d.marca}". A pessoa descreveu o negócio assim: "${d.texto}" (pode ter erro de digitação; entenda o que ela quis dizer).
+Lista de ramos conhecidos: ${JSON.stringify(d.ramos || [])}
 Devolva SOMENTE este JSON:
-{"setor": "ramo em português, curto (ex.: confeitaria artesanal)",
+{"setor": "ramo em português, curto e bem escrito (ex.: brigadeiros gourmet)",
+ "ramo": "o item da lista acima mais parecido com esse negócio, escrito igualzinho; se nenhum servir, vazio",
  "busca_en": "1 ou 2 palavras em inglês, bem simples, do assunto principal das fotos desse ramo, sem adjetivos (ex.: 'popcorn', 'cake', 'beauty salon', 'party decoration')",
  "objetos_en": ["3 objetos concretos e típicos desse negócio, 1 ou 2 palavras em inglês cada (ex.: 'popcorn machine', 'popcorn bucket', 'candy')"],
  "reacao": "1 frase da Lulu reagindo ao que o negócio faz, citando um detalhe"}`);
@@ -76,6 +89,7 @@ Devolva SOMENTE este JSON:
 {"reacao": "1 ou 2 frases curtas da Lulu", "aprofundar": "", "sentimento": "positivo|neutro|negativo",
  "eixos": {"S":0,"C":0,"D":0,"F":0,"A":0}, "palavras": ["até 4 palavras-chave em português tiradas da resposta"],
  "imagem_en": "se a resposta descreve uma cena visual, 2 ou 3 palavras simples em inglês pra buscar uma foto dessa cena; senão vazio",
+ "nota": "a ideia principal da resposta reescrita em primeira pessoa, clara e bonita, com no máximo 12 palavras, sem inventar nada (vai num bilhete do scrapbook; ex.: resposta 'nada, mal mal o imovel haha' → 'ainda não tenho nem o espaço, tô começando do zero')",
  "objeto_en": "se a resposta cita um objeto concreto (ex.: pipoqueira, balão, bolo, embalagem), esse objeto em 1 ou 2 palavras em inglês; senão vazio"}`);
 }
 
