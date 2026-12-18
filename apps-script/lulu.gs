@@ -34,15 +34,22 @@ const PERSONA = 'Você é a Lulu, a fada madrinha do estúdio The Delulu Labs (G
 
 function gemini(prompt) {
   const key = P.getProperty('GEMINI_KEY'); if (!key) throw 'sem GEMINI_KEY';
-  const modelo = P.getProperty('MODELO') || 'gemini-2.5-flash';
-  const r = UrlFetchApp.fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${key}`, {
-    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-    payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.7 } }),
-  });
-  const j = JSON.parse(r.getContentText());
-  const txt = j.candidates && j.candidates[0] && j.candidates[0].content.parts[0].text;
-  if (!txt) throw 'gemini: ' + r.getContentText().slice(0, 160);
-  return JSON.parse(txt);
+  // tenta o modelo salvo, depois os apelidos "latest" (não morrem quando o Google aposenta uma versão)
+  const modelos = [P.getProperty('MODELO'), 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite'].filter(Boolean);
+  let ultimo = '';
+  for (const modelo of modelos) {
+    const r = UrlFetchApp.fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${key}`, {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      payload: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } }),
+    });
+    const j = JSON.parse(r.getContentText());
+    const parts = j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts;
+    const txt = parts && parts.filter((x) => x.text && !x.thought).map((x) => x.text).join('');
+    if (txt) { if (P.getProperty('MODELO') !== modelo) P.setProperty('MODELO', modelo); return JSON.parse(txt.replace(/^```json\s*|```$/g, '')); }
+    ultimo = modelo + ': ' + r.getContentText().slice(0, 200);
+    if (P.getProperty('MODELO') === modelo) P.deleteProperty('MODELO');
+  }
+  throw 'gemini: ' + ultimo;
 }
 
 function setor(d) {
