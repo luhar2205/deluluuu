@@ -132,3 +132,40 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .aviso.mostra { opacity: 1; translate: none; }
 .topo__ver { white-space: nowrap; }
 @media (max-width: 560px) { .topo__etq { display: none; } }
+
+/* v3: letras em etiqueta, jeito de escrever, referências, recortes */
+.duelo .letra, .escrita .letra { display: grid; place-items: center; padding: 14px; text-align: center; border-radius: 18px; }
+.escrita { display: grid; gap: 8px; }
+.escrita > button { border-radius: 18px; box-shadow: 0 0 0 1.5px var(--tinta); transition: scale .35s var(--mola), box-shadow .2s; }
+.escrita > button:hover { scale: 1.015; box-shadow: 0 0 0 3px var(--verde); }
+.escrita .letra { min-height: 74px; }
+.escrita .letra span { font-size: clamp(24px, 4vw, 36px); line-height: 1.05; overflow-wrap: anywhere; }
+
+.refs { display: grid; gap: 10px; }
+.refs__sel { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; align-items: center; }
+.refs__sel small { color: var(--cinza); font: 500 13px var(--tit); }
+.ref__tag { padding: 6px 12px; border-radius: 99px; background: var(--tinta); color: var(--papel); font: 600 13px var(--tit); }
+.refs__busca { width: 100%; padding: 13px 16px; border-radius: 14px; border: 0; box-shadow: 0 0 0 1.5px var(--tinta); background: #fff; font: 500 16px var(--tit); }
+.refs__cats { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.refs__cats button { flex: none; padding: 6px 12px; border-radius: 99px; font: 600 13px var(--tit); box-shadow: 0 0 0 1px var(--linha); background: #fff; }
+.refs__cats button[aria-pressed="true"] { background: var(--amarelo); box-shadow: 0 0 0 1.5px var(--tinta); }
+.refs__lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; max-height: 34vh; overflow-y: auto; padding: 2px; }
+.ref { text-align: left; padding: 10px 12px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--linha); display: grid; gap: 2px; transition: box-shadow .2s, background .2s; }
+.ref b { font: 700 14px var(--tit); }
+.ref small { font: 500 12px/1.25 var(--tit); color: var(--cinza); }
+.ref[aria-pressed="true"] { background: var(--rosa); box-shadow: 0 0 0 1.5px var(--tinta); }
+.ref--nova { background: var(--amarelo); }
+.refs__ok { width: 100%; height: auto; padding: 14px; border-radius: 99px; font: 700 16px var(--tit); }
+.refs__ok:disabled { opacity: .4; }
+
+.peca--solta { background: none !important; box-shadow: none !important; padding: 0 !important; }
+.recorte { margin: 0; text-align: center; }
+.recorte img { width: 100%; max-height: 230px; object-fit: contain; filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 6px 8px rgba(0,0,0,.22)); }
+.recorte figcaption { font: 700 20px var(--mao); margin-top: -4px; }
+
+.revista { --rc: var(--tinta); padding: 14px 16px 16px; background: #fff; border-top: 6px solid var(--rc); }
+.revista small { display: block; font: 500 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--cinza); }
+.revista b { display: block; font: 400 30px/1 'DM Serif Display', serif; margin: 6px 0 4px; }
+.revista p { margin: 0; font: 600 13px/1.3 var(--tit); }
+.revista__cores { display: flex; gap: 4px; margin-top: 8px; }
+.revista__cores i { width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 0 0 1px var(--linha); }

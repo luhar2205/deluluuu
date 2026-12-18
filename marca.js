@@ -10,6 +10,7 @@ const CEREBRO = new URLSearchParams(location.search).get('cerebro') || 'https://
 const WHATS = '5527988847354';
 
 const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -48,46 +49,51 @@ function reacaoLocal(txt) {
 
 /* ---------- fotos: Pixabay pelo cérebro, Openverse como reserva ---------- */
 const cacheFotos = {};
-async function buscarFotos(q, n = 12) {
-  if (cacheFotos[q]) return cacheFotos[q];
+async function buscarFotos(q, n = 12, tipo = 'foto') {
+  const ck = tipo + ':' + q; if (cacheFotos[ck]) return cacheFotos[ck];
   let lista = [];
-  const j = await cerebro('fotos', { q, n }, 12000);
+  const j = await cerebro('fotos', { q, n, tipo, orient: tipo === 'recorte' ? 'all' : 'portrait' }, 15000);
   if (j?.fotos?.length) lista = j.fotos.map((f) => ({ ...f, fonte: f.fonte || 'Pixabay' }));
-  else {
+  else if (tipo === 'foto') {
     try { const r = await fetch(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&page_size=${n}&mature=false`); const o = await r.json();
       lista = (o.results || []).filter((x) => x.thumbnail).map((x) => ({ id: x.id, src: x.thumbnail, mini: x.thumbnail, cor: null, autor: x.creator, link: x.foreign_landing_url, fonte: 'Openverse' })); } catch {}
   }
-  cacheFotos[q] = lista; return lista;
+  if (lista.length) cacheFotos[ck] = lista; return lista;
 }
 const usadas = new Set();
-async function umaFoto(q) { const l = await buscarFotos(q); const livres = l.filter((f) => !usadas.has(f.id)); const f = livres.length ? sorteio(livres.slice(0, 8)) : null; if (f) usadas.add(f.id); return f; }
+async function umaFoto(q, tipo = 'foto') { const l = await buscarFotos(q, 12, tipo); const livres = l.filter((f) => !usadas.has(f.id)); const f = livres.length ? sorteio(livres.slice(0, 8)) : null; if (f) usadas.add(f.id); return f; }
+async function colarObjeto(q, legenda) { if (!q) return; const f = await umaFoto(q, 'recorte'); if (f) colarRecorte(f, legenda); }
 
 /* polos de cada eixo em palavras de busca (em inglês, porque os bancos indexam assim) */
-const POLOS = {
-  S: ['soft pastel light', 'vibrant colorful saturated'],
-  C: ['classic vintage elegant', 'modern contemporary'],
-  D: ['delicate floral', 'bold graphic'],
-  F: ['calm serene neutral', 'playful fun'],
-  A: ['handmade rustic texture', 'clean minimal'],
+const POLOS = { // uma palavra por polo: o banco exige todas as palavras, então quanto mais simples, mais foto
+  S: ['pastel', 'colorful'],
+  C: ['vintage', 'modern'],
+  D: ['delicate', 'bold'],
+  F: ['elegant', 'fun'],
+  A: ['handmade', 'minimal'],
 };
 
 /* ---------- letras (duelos de tipografia) ---------- */
-const LETRAS = [
-  { n: 'Great Vibes', css: "'Great Vibes'", w: 400, t: { C: -.9, D: -.8, F: 0 } },
-  { n: 'Cormorant itálico', css: "'Cormorant Garamond'", w: 500, it: 1, t: { C: -.8, D: -.6, F: -.4 } },
-  { n: 'Bodoni itálico', css: "'Bodoni Moda'", w: 500, it: 1, t: { C: -.7, D: -.2, F: -.5 } },
-  { n: 'Italiana', css: "'Italiana'", w: 400, t: { C: -.4, D: -.9, F: -.6 } },
-  { n: 'Playfair', css: "'Playfair Display'", w: 600, t: { C: -.6, D: .1, F: -.3 } },
-  { n: 'Abril Fatface', css: "'Abril Fatface'", w: 400, t: { C: -.5, D: .8, F: .2 } },
-  { n: 'Fraunces', css: "'Fraunces'", w: 600, t: { C: -.1, D: .3, F: .3 } },
-  { n: 'Josefin Sans light', css: "'Josefin Sans'", w: 300, t: { C: .2, D: -.7, F: -.3 } },
-  { n: 'Montserrat', css: "'Montserrat'", w: 700, t: { C: .4, D: .3, F: -.3 } },
-  { n: 'Space Grotesk', css: "'Space Grotesk'", w: 500, t: { C: .8, D: .1, F: -.2 } },
-  { n: 'Syne', css: "'Syne'", w: 800, t: { C: .9, D: .8, F: .2 } },
-  { n: 'Unbounded', css: "'Unbounded'", w: 700, t: { C: 1, D: .9, F: .6 } },
-  { n: 'Fredoka', css: "'Fredoka'", w: 600, t: { C: .3, D: .1, F: .9 } },
-  { n: 'Baloo', css: "'Baloo 2'", w: 700, t: { C: .1, D: .5, F: .8 } },
-  { n: 'Pacifico', css: "'Pacifico'", w: 400, t: { C: -.3, D: .3, F: .9 } },
+const LETRAS = [ // fam = família tipográfica; t = onde ela puxa nos eixos
+  { n: 'Cormorant itálico', fam: 'clássica', css: "'Cormorant Garamond'", w: 500, it: 1, t: { C: -.8, D: -.6, F: -.4 } },
+  { n: 'Bodoni itálico', fam: 'clássica', css: "'Bodoni Moda'", w: 500, it: 1, t: { C: -.7, D: -.2, F: -.5 } },
+  { n: 'Italiana', fam: 'clássica', css: "'Italiana'", w: 400, t: { C: -.4, D: -.9, F: -.6 } },
+  { n: 'Playfair', fam: 'clássica', css: "'Playfair Display'", w: 600, t: { C: -.6, D: .1, F: -.3 } },
+  { n: 'Abril Fatface', fam: 'vitrine', css: "'Abril Fatface'", w: 400, t: { C: -.5, D: .8, F: .2 } },
+  { n: 'DM Serif', fam: 'vitrine', css: "'DM Serif Display'", w: 400, t: { C: -.3, D: .4, F: 0 } },
+  { n: 'Fraunces', fam: 'vitrine', css: "'Fraunces'", w: 600, t: { C: -.1, D: .3, F: .3 } },
+  { n: 'Josefin Sans light', fam: 'limpa', css: "'Josefin Sans'", w: 300, t: { C: .2, D: -.7, F: -.3 } },
+  { n: 'Montserrat', fam: 'limpa', css: "'Montserrat'", w: 700, t: { C: .4, D: .3, F: -.3 } },
+  { n: 'Space Grotesk', fam: 'limpa', css: "'Space Grotesk'", w: 500, t: { C: .8, D: .1, F: -.2 } },
+  { n: 'Syne', fam: 'pop', css: "'Syne'", w: 800, t: { C: .9, D: .8, F: .2 } },
+  { n: 'Unbounded', fam: 'pop', css: "'Unbounded'", w: 700, t: { C: 1, D: .9, F: .6 } },
+  { n: 'Archivo Black', fam: 'pop', css: "'Archivo Black'", w: 400, t: { C: .7, D: 1, F: .3 } },
+  { n: 'Fredoka', fam: 'redonda', css: "'Fredoka'", w: 600, t: { C: .3, D: .1, F: .9 } },
+  { n: 'Baloo', fam: 'redonda', css: "'Baloo 2'", w: 700, t: { C: .1, D: .5, F: .8 } },
+  { n: 'Bagel Fat One', fam: 'redonda', css: "'Bagel Fat One'", w: 400, t: { C: .4, D: .8, F: 1 } },
+  { n: 'Great Vibes', fam: 'escrita', css: "'Great Vibes'", w: 400, t: { C: -.9, D: -.8, F: 0 } },
+  { n: 'Pacifico', fam: 'escrita', css: "'Pacifico'", w: 400, t: { C: -.3, D: .3, F: .9 } },
+  { n: 'Caveat', fam: 'escrita', css: "'Caveat'", w: 700, t: { C: .1, D: -.2, F: .6 } },
 ];
 const placar = Object.fromEntries(LETRAS.map((l) => [l.n, 0]));
 const estiloLetra = (l) => `font-family:${l.css},serif;font-weight:${l.w};${l.it ? 'font-style:italic;' : ''}`;
@@ -125,7 +131,8 @@ function colarAdesivo(txt, cor) { colar(`<span class="adesivo" style="--c:${cor 
 function colarTinta(cores, nome = 'paleta') {
   colar(`<div class="tinta"><div class="tinta__faixas">${cores.map((c) => `<i style="background:${c};color:${luz(c) > .6 ? '#0F0F10' : '#fff'}"><span>${c.toUpperCase()}</span></i>`).join('')}</div><b>${esc(nome)}</b></div>`);
 }
-function colarLetra(l) { colar(`<div class="letreiro"><p style="${estiloLetra(l)}">${esc(D.marca)}</p><small>${esc(l.n)}</small></div>`); }
+function colarLetra(l, txt = D.marca) { colar(`<div class="letreiro"><p style="${estiloLetra(l)}">${esc(txt)}</p><small>${esc(l.n)}</small></div>`); }
+function colarRecorte(f, legenda) { colar(`<figure class="recorte"><img src="${esc(f.src)}" alt="" referrerpolicy="no-referrer">${legenda ? `<figcaption>${esc(legenda)}</figcaption>` : ''}</figure>`, 'peca--solta', false); }
 function nomeScrap() { $('.scrap__nome').textContent = D.marca || 'tua marca'; }
 
 /* ---------- cores ---------- */
@@ -210,7 +217,8 @@ async function aberta(id, pergunta, { pular = false, aprofundar = true, colarCom
   if (ia) { item.leitura = ia; puxa(ia.eixos, 1, id); (ia.palavras || []).forEach((p) => D.palavras.push(p)); }
   await lulu(esc(ia?.reacao || reacaoLocal(r.texto)));
   if (colarComo) colarComo(r.texto, ia);
-  if (ia?.imagem_en) umaFoto(ia.imagem_en).then((f) => f && colarFoto(f, (ia.palavras || [])[0]));
+  if (ia?.objeto_en) colarObjeto(ia.objeto_en, (ia.palavras || [])[0]);
+  else if (ia?.imagem_en) umaFoto(ia.imagem_en).then((f) => f && colarFoto(f, (ia.palavras || [])[0]));
   let pergunta2 = aprofundar ? (ia ? ia.aprofundar : (r.texto.split(/\s+/).length < 10 ? 'me conta um pouquinho mais? por que isso importa pra você?' : '')) : '';
   if (pergunta2) {
     await lulu(esc(pergunta2));
@@ -240,9 +248,10 @@ async function prepararDuelo(base) {
   if (Math.random() < .5) lados.reverse();
   return { eixo, lados };
 }
-async function duelosFoto(total = 8) {
-  const base = D.busca_en || 'small business';
-  let proximo = prepararDuelo(base);
+let proximoDuelo = null;
+async function duelosFoto(total = 6) {
+  const base = D.busca_en || 'shop';
+  let proximo = proximoDuelo || prepararDuelo(base);
   for (let n = 0; n < total; n++) {
     if (n === 3) { resp.innerHTML = ''; await lulu('tô começando a ver a tua cara aqui… 👀'); }
     const duelo = await proximo; if (n < total - 1) proximo = prepararDuelo(base);
@@ -263,36 +272,165 @@ async function duelosFoto(total = 8) {
   resp.innerHTML = '';
 }
 
-/* ---------- duelos de letra ---------- */
+/* ---------- duelos de letra: família → letra → jeito de escrever ---------- */
 const dL = (l, v) => (l.t.C - (v.C || 0)) ** 2 + (l.t.D - (v.D || 0)) ** 2 + (l.t.F - (v.F || 0)) ** 2;
-async function duelosLetra(total = 4) {
-  const v = vetor(); let vivas = [...LETRAS].sort((a, b) => dL(a, v) - dL(b, v)).slice(0, 8);
-  for (let n = 0; n < total && vivas.length >= 2; n++) {
-    const a = vivas[0], b = vivas[vivas.length - 1];
-    resp.innerHTML = `<div class="duelo__cont"><span>qual letra combina mais?</span><span>${n + 1}/${total}</span></div><div class="duelo">${[a, b].map((l, i) => `<button type="button" data-l="${i}"><span class="letra"><span style="${estiloLetra(l)}">${esc(D.marca)}</span></span></button>`).join('')}</div>`;
-    const t0 = performance.now();
-    const i = await new Promise((ok) => { resp.onclick = (e) => { const bt = e.target.closest('[data-l]'); if (bt) { resp.onclick = null; ok(+bt.dataset.l); } }; });
-    const ganhou = i ? b : a, perdeu = i ? a : b; placar[ganhou.n] += 1; placar[perdeu.n] -= .5;
-    D.duelos_letra.push({ ganhou: ganhou.n, perdeu: perdeu.n, ms: Math.round(performance.now() - t0) });
-    puxa(ganhou.t, .5, 'letra');
-    vivas = vivas.filter((l) => l !== perdeu).sort((x, y) => dL(x, ganhou.t) - dL(y, ganhou.t));
+function corRotulo() { // o nome aparece nas cores que ela escolheu, como se fosse uma etiqueta de verdade
+  const amo = D.cores?.amo || []; const fundo = amo.find((c) => luz(c) < .85) || '#0F0F10';
+  return { fundo, tinta: luz(fundo) > .6 ? '#0F0F10' : '#FFFFFF' };
+}
+const cartaoLetra = (l, i, txt = D.marca) => { const k = corRotulo(); return `<button type="button" data-l="${i}"><span class="letra" style="background:${k.fundo};color:${k.tinta}"><span style="${estiloLetra(l)}">${esc(txt)}</span></span></button>`; };
+async function duelo2(a, b, rotulo, n, total, txtA, txtB) {
+  resp.innerHTML = `<div class="duelo__cont"><span>${rotulo}</span><span>${n}/${total}</span></div><div class="duelo">${cartaoLetra(a, 0, txtA)}${cartaoLetra(b, 1, txtB)}</div>`;
+  const t0 = performance.now();
+  const i = await new Promise((ok) => { resp.onclick = (e) => { const bt = e.target.closest('[data-l]'); if (bt) { resp.onclick = null; ok(+bt.dataset.l); } }; });
+  return { i, ms: Math.round(performance.now() - t0) };
+}
+async function duelosLetra() {
+  const v = vetor(); const total = 6; let n = 0;
+  const fams = [...new Set(LETRAS.map((l) => l.fam))];
+  const rep = (f) => LETRAS.filter((l) => l.fam === f).sort((a, b) => dL(a, v) - dL(b, v))[0];
+  // 1) famílias: 3 duelos eliminatórios, mais 1 final entre as que sobraram
+  let vivas = fams.map(rep).sort(() => Math.random() - .5);
+  while (vivas.length > 1 && n < 4) {
+    const [a, b] = vivas; n++;
+    const r = await duelo2(a, b, 'qual tem mais a cara da marca?', n, total);
+    const ganhou = r.i ? b : a, perdeu = r.i ? a : b;
+    placar[ganhou.n] += 1; placar[perdeu.n] -= .5; puxa(ganhou.t, .5, 'letra');
+    D.duelos_letra.push({ etapa: 'família', ganhou: `${ganhou.fam} (${ganhou.n})`, perdeu: `${perdeu.fam} (${perdeu.n})`, ms: r.ms });
+    vivas = [...vivas.slice(2), ganhou];
   }
+  const fam = vivas[0].fam; D.familia_letra = fam;
+  // 2) dentro da família vencedora
+  const irmas = LETRAS.filter((l) => l.fam === fam);
+  let campea = vivas[0];
+  const rival = irmas.filter((l) => l !== campea).sort((a, b) => dL(a, v) - dL(b, v))[0];
+  if (rival) {
+    n++; await lulu(`família <b>${esc(fam)}</b> ✦ agora dentro dela:`);
+    const r = await duelo2(campea, rival, 'e entre essas duas?', n, total);
+    const ganhou = r.i ? rival : campea; placar[ganhou.n] += 1;
+    D.duelos_letra.push({ etapa: 'dentro da família', ganhou: ganhou.n, perdeu: (r.i ? campea : rival).n, ms: r.ms });
+    campea = ganhou;
+  }
+  // 3) jeito de escrever (maiúscula, minúscula, normal)
+  n++;
+  const formas = [['MAIÚSCULA', D.marca.toUpperCase()], ['minúscula', D.marca.toLowerCase()], ['Normal', D.marca]];
+  const k = corRotulo();
+  resp.innerHTML = `<div class="duelo__cont"><span>qual jeito de escrever?</span><span>${n}/${total}</span></div><div class="escrita">${formas.map(([, t], i) => `<button type="button" data-l="${i}"><span class="letra" style="background:${k.fundo};color:${k.tinta}"><span style="${estiloLetra(campea)}">${esc(t)}</span></span></button>`).join('')}</div>`;
+  const t0 = performance.now();
+  const iw = await new Promise((ok) => { resp.onclick = (e) => { const bt = e.target.closest('[data-l]'); if (bt) { resp.onclick = null; ok(+bt.dataset.l); } }; });
+  D.escrita = { forma: formas[iw][0], ms: Math.round(performance.now() - t0) };
   resp.innerHTML = '';
-  const top = Object.entries(placar).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([n]) => LETRAS.find((l) => l.n === n));
-  D.letras = top.map((l) => l.n); top.forEach(colarLetra);
+  const top = Object.entries(placar).sort((a, b) => b[1] - a[1]).map(([nm]) => LETRAS.find((l) => l.n === nm));
+  const segunda = top.find((l) => l !== campea);
+  D.letras = [campea.n, segunda?.n].filter(Boolean);
+  colarLetra(campea, formas[iw][1]); if (segunda) colarLetra(segunda);
+}
+
+/* ---------- referências: marcas e pessoas que têm a cara da marca ---------- */
+const REFS = [
+  { t: 'Wepink', c: 'beleza', d: 'perfumes e cosméticos, rosa e glam', m: { S: .6, C: .6, D: .6, F: .6, A: .1 } },
+  { t: 'Natura', c: 'beleza', d: 'cosméticos com natureza brasileira', m: { S: -.3, D: -.3, A: -.5 } },
+  { t: 'O Boticário', c: 'beleza', d: 'perfumaria de shopping', m: { C: -.1, F: .1, A: .3 } },
+  { t: 'Granado', c: 'beleza', d: 'farmácia antiga, vintage carioca', m: { S: -.3, C: -.9, D: -.5, F: -.2, A: -.3 } },
+  { t: 'Boca Rosa Beauty', c: 'beleza', d: 'maquiagem jovem e rosa', m: { S: .5, C: .6, D: .4, F: .6, A: .3 } },
+  { t: 'Sallve', c: 'beleza', d: 'skincare limpinho e colorido', m: { S: .3, C: .8, D: .2, F: .4, A: .7 } },
+  { t: 'Glossier', c: 'beleza', d: 'rosinha minimalista', m: { S: -.6, C: .7, D: -.4, F: .2, A: .8 } },
+  { t: 'Aesop', c: 'beleza', d: 'botica sóbria e editorial', m: { S: -.5, C: -.3, D: -.2, F: -.8, A: .2 } },
+  { t: 'Farm Rio', c: 'moda', d: 'estampa tropical alegre', m: { S: .8, C: .1, D: .3, F: .8, A: -.6 } },
+  { t: 'Melissa', c: 'moda', d: 'plástico pop e colorido', m: { S: .6, C: .7, D: .5, F: .8, A: .4 } },
+  { t: 'Osklen', c: 'moda', d: 'praia chique e minimalista', m: { S: -.4, C: .5, F: -.5, A: .5 } },
+  { t: 'Havaianas', c: 'moda', d: 'solar, simples e brasileira', m: { S: .6, C: .2, D: .3, F: .7, A: .3 } },
+  { t: 'Animale', c: 'moda', d: 'sofisticada e sensual', m: { C: .2, D: .4, F: -.5, A: .4 } },
+  { t: 'Zara', c: 'moda', d: 'moda de vitrine editorial', m: { S: -.2, C: .6, D: .2, F: -.5, A: .8 } },
+  { t: 'Nike', c: 'moda', d: 'esporte, atitude e contraste', m: { S: .7, C: .8, D: .9, F: .2, A: .7 } },
+  { t: 'Cacau Show', c: 'comida', d: 'chocolate de presente popular', m: { S: .4, C: -.2, D: .1, F: .4 } },
+  { t: 'Kopenhagen', c: 'comida', d: 'chocolate de presente premium', m: { S: .1, C: -.6, F: -.3, A: .2 } },
+  { t: 'Starbucks', c: 'comida', d: 'café de rede aconchegante', m: { C: .2, A: .3 } },
+  { t: 'Coca-Cola', c: 'comida', d: 'vermelho clássico de festa', m: { S: .9, C: -.4, D: .6, F: .8, A: .2 } },
+  { t: 'Guaraná Antarctica', c: 'comida', d: 'refri brasileiro de festa', m: { S: .8, D: .5, F: .8, A: .1 } },
+  { t: 'Magnum', c: 'comida', d: 'sorvete com cara de luxo', m: { S: .4, C: -.2, D: .5, F: -.1, A: .4 } },
+  { t: "McDonald's", c: 'comida', d: 'fast food vermelho e amarelo', m: { S: .9, C: .1, D: .7, F: .7, A: .6 } },
+  { t: 'Ladurée', c: 'comida', d: 'macarons pastel parisienses', m: { S: -.6, C: -.8, D: -.8, F: .2, A: .1 } },
+  { t: 'Imaginarium', c: 'infantil', d: 'presentes criativos e lúdicos', m: { S: .5, C: .4, D: .2, F: .9 } },
+  { t: 'Lego', c: 'infantil', d: 'blocos coloridos e criativos', m: { S: .9, C: .3, D: .6, F: .9, A: .6 } },
+  { t: 'Barbie', c: 'infantil', d: 'rosa choque e glamour', m: { S: .9, C: .2, D: .7, F: .8, A: .3 } },
+  { t: 'Disney', c: 'infantil', d: 'magia e conto de fadas', m: { S: .4, C: -.5, D: -.2, F: .6, A: .2 } },
+  { t: 'Mundo Bita', c: 'infantil', d: 'desenho brasileiro suave', m: { S: .2, C: .3, D: -.4, F: .8, A: -.2 } },
+  { t: 'Tok&Stok', c: 'casa', d: 'móveis jovens e funcionais', m: { C: .6, F: .2, A: .6 } },
+  { t: 'IKEA', c: 'casa', d: 'design escandinavo acessível', m: { S: .1, C: .7, F: .2, A: .8 } },
+  { t: 'Westwing', c: 'casa', d: 'decoração de revista', m: { S: -.3, F: -.3, A: .3 } },
+  { t: 'Chanel', c: 'luxo', d: 'preto e branco atemporal', m: { S: -.4, C: -.8, D: .2, F: -.9, A: .7 } },
+  { t: 'Tiffany & Co.', c: 'luxo', d: 'azul icônico de joalheria', m: { S: -.4, C: -.7, D: -.4, F: -.5, A: .6 } },
+  { t: 'Louis Vuitton', c: 'luxo', d: 'monograma e tradição', m: { C: -.8, D: .3, F: -.6, A: .3 } },
+  { t: 'Nubank', c: 'tech', d: 'roxo, simples e direto', m: { S: .4, C: .9, D: .4, F: .2, A: .9 } },
+  { t: 'Apple', c: 'tech', d: 'minimalismo absoluto', m: { S: -.5, C: .8, F: -.6, A: 1 } },
+  { t: 'iFood', c: 'tech', d: 'delivery vermelho e divertido', m: { S: .8, C: .6, D: .5, F: .8, A: .5 } },
+  { t: 'Xuxa', c: 'gente', d: 'rainha dos baixinhos, nostalgia', m: { S: .5, C: -.2, D: -.4, F: .6, A: -.2 } },
+  { t: 'Anitta', c: 'gente', d: 'pop ousado e internacional', m: { S: .8, C: .7, D: .8, F: .6, A: .2 } },
+  { t: 'Ivete Sangalo', c: 'gente', d: 'alegria e carnaval', m: { S: .8, C: .2, D: .6, F: .9 } },
+  { t: 'Virginia Fonseca', c: 'gente', d: 'influencer de família, rosa', m: { S: .4, C: .5, D: .2, F: .5, A: .4 } },
+  { t: 'Bruna Marquezine', c: 'gente', d: 'moda e elegância jovem', m: { C: .5, D: .3, A: .5 } },
+  { t: 'Sabrina Sato', c: 'gente', d: 'extravagante e divertida', m: { S: .9, C: .5, D: .8, F: .9 } },
+  { t: 'Fernanda Montenegro', c: 'gente', d: 'sabedoria e clássico', m: { S: -.4, C: -.9, F: -.6 } },
+  { t: 'Pabllo Vittar', c: 'gente', d: 'drag pop colorido', m: { S: 1, C: .8, D: .9, F: .9 } },
+  { t: 'Taylor Swift', c: 'gente', d: 'pop romântico e nostálgico', m: { S: .2, C: -.1, D: .1, F: .4, A: .1 } },
+  { t: 'Gisele Bündchen', c: 'gente', d: 'natural, elegante e global', m: { S: -.3, C: .1, D: .1, F: -.4, A: .5 } },
+  { t: 'Rita Lee', c: 'gente', d: 'rock irreverente brasileiro', m: { S: .6, C: .2, D: .8, F: .8, A: -.4 } },
+];
+const CATS = ['tudo', 'beleza', 'moda', 'comida', 'infantil', 'casa', 'luxo', 'tech', 'gente'];
+const semAcento = (x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function pedirRefs(max = 3) {
+  return new Promise((ok) => {
+    const sel = []; let cat = 'tudo', busca = ''; const t0 = performance.now();
+    resp.innerHTML = `<div class="refs"><div class="refs__sel"></div><input class="refs__busca" type="text" placeholder="busca ou escreve qualquer marca, loja ou pessoa"><div class="refs__cats">${CATS.map((c) => `<button type="button" data-cat="${c}">${c}</button>`).join('')}</div><div class="refs__lista"></div><button type="button" class="enviar refs__ok" disabled>pronto</button></div>`;
+    const lista = $('.refs__lista', resp), selEl = $('.refs__sel', resp), okB = $('.refs__ok', resp), inp = $('.refs__busca', resp);
+    const desenha = () => {
+      $$('[data-cat]', resp).forEach((b) => b.setAttribute('aria-pressed', b.dataset.cat === cat));
+      const q = semAcento(busca.trim());
+      let itens = REFS.filter((r) => (cat === 'tudo' || r.c === cat) && (!q || semAcento(r.t).includes(q)));
+      const exato = REFS.some((r) => semAcento(r.t) === q);
+      lista.innerHTML = (q && !exato ? `<button type="button" class="ref ref--nova" data-nova="${esc(busca.trim())}"><b>+ “${esc(busca.trim())}”</b><small>adicionar essa</small></button>` : '')
+        + itens.map((r) => `<button type="button" class="ref" data-t="${esc(r.t)}" aria-pressed="${sel.some((x) => x.t === r.t)}"><b>${esc(r.t)}</b><small>${esc(r.d)}</small></button>`).join('');
+      selEl.innerHTML = sel.length ? sel.map((r, i) => `<button type="button" class="ref__tag" data-tira="${i}">${esc(r.t)} ✕</button>`).join('') : `<small>escolhe até ${max}</small>`;
+      okB.disabled = !sel.length;
+    };
+    const add = (r) => { if (sel.some((x) => x.t === r.t)) sel.splice(sel.findIndex((x) => x.t === r.t), 1); else if (sel.length < max) sel.push(r); desenha(); };
+    inp.oninput = () => { busca = inp.value; desenha(); };
+    inp.onkeydown = (e) => { if (e.key === 'Enter' && busca.trim()) { e.preventDefault(); const r = REFS.find((x) => semAcento(x.t) === semAcento(busca.trim())) || { t: busca.trim(), nova: true }; add(r); inp.value = busca = ''; desenha(); } };
+    resp.onclick = (e) => {
+      const c = e.target.closest('[data-cat]'); if (c) { cat = c.dataset.cat; desenha(); return; }
+      const t = e.target.closest('[data-t]'); if (t) { add(REFS.find((r) => r.t === t.dataset.t)); return; }
+      const nv = e.target.closest('[data-nova]'); if (nv) { add({ t: nv.dataset.nova, nova: true }); inp.value = busca = ''; desenha(); return; }
+      const tr = e.target.closest('[data-tira]'); if (tr) { sel.splice(+tr.dataset.tira, 1); desenha(); return; }
+      if (e.target.closest('.refs__ok') && sel.length) { resp.onclick = null; resp.innerHTML = ''; eu(sel.map((r) => r.t).join(' · ')); ok({ sel, ms: Math.round(performance.now() - t0) }); }
+    };
+    desenha();
+  });
+}
+function colarRef(r) {
+  colar(`<div class="revista"${r.cores?.length ? ` style="--rc:${esc(r.cores[0])}"` : ''}><small>referência</small><b>${esc(r.t)}</b>${r.d ? `<p>${esc(r.d)}</p>` : ''}${r.cores?.length ? `<span class="revista__cores">${r.cores.map((c) => `<i style="background:${esc(c)}"></i>`).join('')}</span>` : ''}</div>`, '', true);
+}
+async function referencias() {
+  const { sel, ms } = await pedirRefs(3);
+  D.refs = [];
+  const parar = pensando();
+  const lidas = await Promise.all(sel.map((r) => cerebro('referencia', { nome: r.t, marca: D.marca, setor: D.setor }, 15000)));
+  parar();
+  sel.forEach((r, i) => {
+    const ia = lidas[i];
+    const m = r.m || (ia?.conhecida ? ia.eixos : null);
+    if (m) puxa(m, 1.2 / sel.length, 'ref');
+    const item = { nome: r.t, do_banco: !r.nova, descricao: r.d || ia?.descricao || '', vibe: ia?.vibe || '', cores: (ia?.cores || []).filter((c) => /^#[0-9a-f]{6}$/i.test(c)), conhecida: r.nova ? !!ia?.conhecida : true,
+      busca: { behance: `https://www.behance.net/search/projects?search=${encodeURIComponent(r.t + ' branding')}`, pinterest: `https://br.pinterest.com/search/pins/?q=${encodeURIComponent(r.t + ' identidade visual')}` } };
+    D.refs.push(item);
+    colarRef({ t: r.t, d: item.vibe || item.descricao, cores: item.cores });
+  });
+  D.refs_ms = ms;
+  const vibes = D.refs.filter((x) => x.vibe).map((x) => `<b>${esc(x.nome)}</b>: ${esc(x.vibe)}`);
+  await lulu(vibes.length ? `anotei a energia de cada uma:<br>${vibes.join('<br>')}` : 'anotei! vou usar isso de régua.');
 }
 
 /* ---------- roteiro ---------- */
-const CONVIDADAS = [
-  { t: 'Xuxa', arq: 'Inocente', m: { D: -.6, F: .5, S: -.4, C: -.2 } },
-  { t: 'Anitta', arq: 'Rebelde / Amante', m: { D: .8, C: .7, S: .7, F: .5 } },
-  { t: 'Fátima Bernardes', arq: 'Cuidadora', m: { D: -.3, F: .1, S: -.2 } },
-  { t: 'Gisele Bündchen', arq: 'Governante', m: { C: -.2, A: .7, F: -.6, D: .2 } },
-  { t: 'Ivete Sangalo', arq: 'Bobo da corte', m: { F: .9, S: .7, D: .6 } },
-  { t: 'Fernanda Montenegro', arq: 'Sábia', m: { C: -.9, F: -.7 } },
-  { t: 'Pabllo Vittar', arq: 'Criador', m: { D: .9, S: .9, C: .8, F: .8 } },
-];
-
 async function conversa() {
   await lulu('oiii ✦ eu sou a Lulu, a fada madrinha do <b>the delulu labs</b>.', 'isso aqui não é formulário. é um papo, e enquanto você conversa comigo eu vou colando o universo da tua marca naquele scrapbook.', 'não existe resposta certa. responde do jeito que você falaria com uma amiga.');
   await lulu('como você chama?');
@@ -305,21 +443,38 @@ async function conversa() {
   const neg = await pedirTexto({ ph: 'ex.: faço bolos de aniversário em casa' });
   D.respostas.push({ id: 'negocio', pergunta: 'o que a marca faz', ...neg });
   const parar = pensando(); const s = await cerebro('setor', { marca: D.marca, texto: neg.texto }); parar();
-  if (s) { D.setor = s.setor; D.busca_en = s.busca_en; await lulu(esc(s.reacao)); }
-  else { D.setor = neg.texto; D.busca_en = 'small business'; await lulu('entendi! já tô imaginando.'); }
+  if (s) { D.setor = s.setor; D.busca_en = s.busca_en; D.objetos = s.objetos_en || []; await lulu(esc(s.reacao)); }
+  else { D.setor = neg.texto; D.busca_en = 'shop'; D.objetos = []; await lulu('entendi! já tô imaginando.'); }
   colarAdesivo(D.setor.slice(0, 32));
+  D.objetos.slice(0, 2).forEach((o) => colarObjeto(o));
+  proximoDuelo = prepararDuelo(D.busca_en); // já vai buscando as fotos enquanto ela responde
 
   await lulu('agora usa a imaginação comigo:', `eu tô chegando na porta da ${esc(D.marca)} <b>hoje</b>. você abre a porta. o que eu vejo lá dentro?`);
   await aberta('porta_hoje', 'eu chego na porta da marca hoje e você abre: o que eu vejo lá dentro?', { colarComo: (t) => colarBilhete('hoje, lá dentro', t) });
 
+  await lulu('agora a parte divertida ✦', `vou te mostrar fotos do mundo da ${esc(D.marca)}. toca na que tem mais a tua cara, no instinto.`, 'se nenhuma servir, tem o “nenhuma das duas”.');
+  await duelosFoto(6);
+
   await lulu('agora pula um ano. eu volto e você abre a porta de novo.', 'o que você <b>quer</b> que eu veja?');
   await aberta('porta_sonho', 'daqui a um ano, o que você quer que eu veja ao abrir a porta?', { colarComo: (t) => colarBilhete('daqui a 1 ano', t) });
 
-  await lulu('e se eu voltar daqui a <b>5 anos</b>? a marca vende o quê?', 'tem alguma coisa que você ainda não faz e quer começar a fazer?');
-  await aberta('futuro_5anos', 'daqui a 5 anos a marca vende o quê? tem algo novo que quer começar?');
+  await lulu('agora as cores. sem pensar muito.');
+  D.cores = await pedirCores(); colarTinta(D.cores.amo, 'cores que eu amo');
+
+  await lulu(`quem tem a <b>cara</b> que você quer pra ${esc(D.marca)}?`, 'pode ser marca de qualquer ramo, loja, perfil ou pessoa. se não tiver na lista, escreve que eu procuro.');
+  await referencias();
+
+  await lulu(`agora a letra. vou te mostrar o nome da ${esc(D.marca)} escrito de jeitos diferentes, já nas tuas cores.`);
+  await duelosLetra();
 
   await lulu(`agora sincerona: se a ${esc(D.marca)} ficasse perfeita amanhã, o que <b>mudaria</b> no teu trabalho?`, 'tipo cobrar mais, atender outro tipo de gente, parar de explicar o que você faz… o que for verdade.');
   await aberta('funcao_real', 'se a marca ficasse perfeita, o que mudaria no trabalho (a função real do projeto)');
+
+  await lulu('e quem você <b>mais quer</b> atender? me descreve essa pessoa como se fosse uma amiga: idade, onde mora, o que ela valoriza na hora de fechar.', '“todo mundo” não vale 😅');
+  await aberta('publico', 'quem você mais quer atender (idade, onde mora, o que valoriza)');
+
+  await lulu('e se eu voltar daqui a <b>5 anos</b>? a marca vende o quê?', 'tem alguma coisa que você ainda não faz e quer começar a fazer?');
+  await aberta('futuro_5anos', 'daqui a 5 anos a marca vende o quê? tem algo novo que quer começar?', { aprofundar: false });
 
   await lulu('me conta do último trabalho que te deixou <b>orgulhosa</b> de verdade. o que aconteceu?');
   await aberta('orgulho', 'último trabalho que te deixou orgulhosa');
@@ -328,32 +483,13 @@ async function conversa() {
   await aberta('esquecer', 'trabalho que você queria esquecer', { pular: true, aprofundar: false });
 
   await lulu('pensa na última pessoa que fechou com você.', 'ela chegou falando o quê? como ela te achou?');
-  await aberta('ultimo_cliente', 'como o último cliente chegou e o que falou', { aprofundar: false });
+  await aberta('ultimo_cliente', 'como o último cliente chegou e o que falou', { pular: true, aprofundar: false });
 
-  await lulu('e quem você <b>mais quer</b> atender? me descreve essa pessoa como se fosse uma amiga: idade, onde mora, o que ela valoriza na hora de fechar.', '“todo mundo” não vale 😅');
-  await aberta('publico', 'quem você mais quer atender (idade, onde mora, o que valoriza)');
-
-  await lulu('me fala até 3 marcas (ou @) que fazem o mesmo que você aqui por perto.', 'pode ser quem você admira ou quem você acha que faz feio, tanto faz.');
+  await lulu('quase acabando ✦ me fala até 3 marcas (ou @) que fazem o mesmo que você aqui por perto.', 'se você não acompanha ninguém, tudo bem, só fala isso.');
   await aberta('concorrentes', 'até 3 concorrentes (nomes ou @)', { aprofundar: false });
 
-  await lulu('e fora do teu ramo: alguma marca, loja ou perfil que você olha e pensa “queria que a minha tivesse essa energia”?');
-  await aberta('admira', 'marcas fora do ramo que admira', { pular: true, aprofundar: false });
-
-  await lulu('pergunta chata mas importante: na hora de aprovar a marca nova, quem dá a palavra final?', 'só você? tem sócia, marido, filha, mãe dando pitaco?');
+  await lulu('na hora de aprovar a marca nova, quem dá a palavra final?', 'só você? tem sócia, marido, filha, mãe dando pitaco?');
   await aberta('decisor', 'quem aprova / quem dá pitaco na decisão', { aprofundar: false });
-
-  await lulu(`se a ${esc(D.marca)} desse uma festa, quem você chamaria pra ser a <b>anfitriã</b>?`);
-  const conv = await pedirChips(CONVIDADAS); D.anfitria = { nome: conv.t, arquetipo: conv.arq, ms: conv.ms }; puxa(conv.m, 1.3, 'anfitria');
-  colarAdesivo(`anfitriã: ${conv.t}`, '#FF9ED8');
-
-  await lulu('agora as cores. sem pensar muito.');
-  D.cores = await pedirCores(); colarTinta(D.cores.amo, 'cores que eu amo');
-
-  await lulu('agora a parte divertida ✦', `vou te mostrar fotos de verdade do mundo da ${esc(D.marca)}. toca na que tem mais a tua cara, no instinto.`, 'se nenhuma servir, tem o “nenhuma das duas”.');
-  await duelosFoto(6);
-
-  await lulu(`e agora: qual letra tem mais a cara da ${esc(D.marca)}?`);
-  await duelosLetra(4);
 
   await lulu('última: tem alguma coisa que você <b>nunca</b> quer ver na tua marca?');
   await aberta('nunca', 'o que você nunca quer ver na tua marca', { pular: true, aprofundar: false, colarComo: (t) => colarBilhete('nunca!', t) });
@@ -383,9 +519,9 @@ async function fim() {
 function dossieTexto() {
   const L = [`DOSSIÊ LULU · ${D.codigo}`, `nome: ${D.nome} · marca: ${D.marca} · ramo: ${D.setor}`, ''];
   D.respostas.forEach((r) => { if (r.texto) L.push(`[${r.id}] ${r.texto}${r.aprofundamento?.texto ? `\n  ↳ ${r.aprofundamento.pergunta}: ${r.aprofundamento.texto}` : ''}`); });
-  L.push('', `anfitriã: ${D.anfitria?.nome || '-'}`, `cores amo: ${(D.cores?.amo || []).join(' ')} · odeia: ${D.cores?.odeio || '-'}`);
+  L.push('', `referências: ${(D.refs || []).map((r) => `${r.nome}${r.vibe ? ` (${r.vibe})` : ''}`).join(' · ') || '-'}`, `cores amo: ${(D.cores?.amo || []).join(' ')} · odeia: ${D.cores?.odeio || '-'}`);
   L.push(`fotos: ${D.duelos_foto.map((d) => `${d.eixo}${d.escolha == null ? '∅' : d.escolha > 0 ? '+' : '-'}${(d.ms / 1000).toFixed(1)}s`).join(' ')}`);
-  L.push(`letras: ${(D.letras || []).join(', ')}`, `eixos: ${Object.entries(D.eixos || {}).map(([k, v]) => `${k}${v.toFixed(2)}`).join(' ')}`);
+  L.push(`letras: ${(D.letras || []).join(', ')} · família ${D.familia_letra || '-'} · escrita ${D.escrita?.forma || '-'}`, `eixos: ${Object.entries(D.eixos || {}).map(([k, v]) => `${k}${v.toFixed(2)}`).join(' ')}`);
   L.push(`tempos (s): ${D.respostas.filter((r) => r.ms_total).map((r) => `${r.id}=${Math.round(r.ms_total / 1000)}${r.apagou ? `(apagou ${r.apagou})` : ''}`).join(' ')}`);
   return L.join('\n');
 }
