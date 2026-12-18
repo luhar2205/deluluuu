@@ -230,7 +230,7 @@ async function aberta(id, pergunta, { pular = false, aprofundar = true, colarCom
 /* ---------- duelos de fotos reais (adaptativos) ---------- */
 const agenda = Object.fromEntries(EIXOS.map((e) => [e.id, 0]));
 async function prepararDuelo(base) {
-  const eixo = [...EIXOS].sort((a, b) => (certeza(a.id) + agenda[a.id] * .8) - (certeza(b.id) + agenda[b.id] * .8) || Math.random() - .5)[0].id;
+  const eixo = [...EIXOS].sort((a, b) => (agenda[a.id] * 10 + certeza(a.id)) - (agenda[b.id] * 10 + certeza(b.id)) || Math.random() - .5)[0].id;
   agenda[eixo]++; // reserva o eixo pra não repetir no pré-carregamento
   const qs = POLOS[eixo].map((p) => `${base} ${p}`);
   const [fa, fb] = await Promise.all(qs.map((q) => umaFoto(q)));
@@ -244,7 +244,7 @@ async function duelosFoto(total = 8) {
   const base = D.busca_en || 'small business';
   let proximo = prepararDuelo(base);
   for (let n = 0; n < total; n++) {
-    if (n === 4) { resp.innerHTML = ''; await lulu('tô começando a ver a tua cara aqui… 👀'); }
+    if (n === 3) { resp.innerHTML = ''; await lulu('tô começando a ver a tua cara aqui… 👀'); }
     const duelo = await proximo; if (n < total - 1) proximo = prepararDuelo(base);
     if (!duelo) { await lulu('a internet tá lenta pra buscar fotos, vamos seguir sem elas.'); break; }
     const { eixo, lados } = duelo;
@@ -315,6 +315,12 @@ async function conversa() {
   await lulu('agora pula um ano. eu volto e você abre a porta de novo.', 'o que você <b>quer</b> que eu veja?');
   await aberta('porta_sonho', 'daqui a um ano, o que você quer que eu veja ao abrir a porta?', { colarComo: (t) => colarBilhete('daqui a 1 ano', t) });
 
+  await lulu('e se eu voltar daqui a <b>5 anos</b>? a marca vende o quê?', 'tem alguma coisa que você ainda não faz e quer começar a fazer?');
+  await aberta('futuro_5anos', 'daqui a 5 anos a marca vende o quê? tem algo novo que quer começar?');
+
+  await lulu(`agora sincerona: se a ${esc(D.marca)} ficasse perfeita amanhã, o que <b>mudaria</b> no teu trabalho?`, 'tipo cobrar mais, atender outro tipo de gente, parar de explicar o que você faz… o que for verdade.');
+  await aberta('funcao_real', 'se a marca ficasse perfeita, o que mudaria no trabalho (a função real do projeto)');
+
   await lulu('me conta do último trabalho que te deixou <b>orgulhosa</b> de verdade. o que aconteceu?');
   await aberta('orgulho', 'último trabalho que te deixou orgulhosa');
 
@@ -324,6 +330,18 @@ async function conversa() {
   await lulu('pensa na última pessoa que fechou com você.', 'ela chegou falando o quê? como ela te achou?');
   await aberta('ultimo_cliente', 'como o último cliente chegou e o que falou', { aprofundar: false });
 
+  await lulu('e quem você <b>mais quer</b> atender? me descreve essa pessoa como se fosse uma amiga: idade, onde mora, o que ela valoriza na hora de fechar.', '“todo mundo” não vale 😅');
+  await aberta('publico', 'quem você mais quer atender (idade, onde mora, o que valoriza)');
+
+  await lulu('me fala até 3 marcas (ou @) que fazem o mesmo que você aqui por perto.', 'pode ser quem você admira ou quem você acha que faz feio, tanto faz.');
+  await aberta('concorrentes', 'até 3 concorrentes (nomes ou @)', { aprofundar: false });
+
+  await lulu('e fora do teu ramo: alguma marca, loja ou perfil que você olha e pensa “queria que a minha tivesse essa energia”?');
+  await aberta('admira', 'marcas fora do ramo que admira', { pular: true, aprofundar: false });
+
+  await lulu('pergunta chata mas importante: na hora de aprovar a marca nova, quem dá a palavra final?', 'só você? tem sócia, marido, filha, mãe dando pitaco?');
+  await aberta('decisor', 'quem aprova / quem dá pitaco na decisão', { aprofundar: false });
+
   await lulu(`se a ${esc(D.marca)} desse uma festa, quem você chamaria pra ser a <b>anfitriã</b>?`);
   const conv = await pedirChips(CONVIDADAS); D.anfitria = { nome: conv.t, arquetipo: conv.arq, ms: conv.ms }; puxa(conv.m, 1.3, 'anfitria');
   colarAdesivo(`anfitriã: ${conv.t}`, '#FF9ED8');
@@ -332,7 +350,7 @@ async function conversa() {
   D.cores = await pedirCores(); colarTinta(D.cores.amo, 'cores que eu amo');
 
   await lulu('agora a parte divertida ✦', `vou te mostrar fotos de verdade do mundo da ${esc(D.marca)}. toca na que tem mais a tua cara, no instinto.`, 'se nenhuma servir, tem o “nenhuma das duas”.');
-  await duelosFoto(8);
+  await duelosFoto(6);
 
   await lulu(`e agora: qual letra tem mais a cara da ${esc(D.marca)}?`);
   await duelosLetra(4);
@@ -362,13 +380,29 @@ async function fim() {
   $('.final').hidden = false; resp.innerHTML = '';
   setTimeout(() => $('.final').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }), 300);
 }
+function dossieTexto() {
+  const L = [`DOSSIÊ LULU · ${D.codigo}`, `nome: ${D.nome} · marca: ${D.marca} · ramo: ${D.setor}`, ''];
+  D.respostas.forEach((r) => { if (r.texto) L.push(`[${r.id}] ${r.texto}${r.aprofundamento?.texto ? `\n  ↳ ${r.aprofundamento.pergunta}: ${r.aprofundamento.texto}` : ''}`); });
+  L.push('', `anfitriã: ${D.anfitria?.nome || '-'}`, `cores amo: ${(D.cores?.amo || []).join(' ')} · odeia: ${D.cores?.odeio || '-'}`);
+  L.push(`fotos: ${D.duelos_foto.map((d) => `${d.eixo}${d.escolha == null ? '∅' : d.escolha > 0 ? '+' : '-'}${(d.ms / 1000).toFixed(1)}s`).join(' ')}`);
+  L.push(`letras: ${(D.letras || []).join(', ')}`, `eixos: ${Object.entries(D.eixos || {}).map(([k, v]) => `${k}${v.toFixed(2)}`).join(' ')}`);
+  L.push(`tempos (s): ${D.respostas.filter((r) => r.ms_total).map((r) => `${r.id}=${Math.round(r.ms_total / 1000)}${r.apagou ? `(apagou ${r.apagou})` : ''}`).join(' ')}`);
+  return L.join('\n');
+}
 $('[data-enviar]').onclick = async (e) => {
   const b = e.currentTarget; b.disabled = true; b.textContent = 'enviando…';
   const ok = await cerebro('salvar', D, 20000);
-  if (!ok) $('[data-baixar]').hidden = false;
-  const t = `oi Harley! terminei o papo com a Lulu ✦\n\n*${D.marca}* (${D.setor})\ncódigo: ${D.codigo}\n${ok ? 'o dossiê já foi pro teu e-mail.' : 'vou te mandar o arquivo aqui.'}`;
-  open(`https://wa.me/${WHATS}?text=${encodeURIComponent(t)}`, '_blank', 'noopener');
-  b.textContent = ok ? 'enviado ✦' : 'mandar pro Harley'; b.disabled = false;
+  if (ok) {
+    open(`https://wa.me/${WHATS}?text=${encodeURIComponent(`oi Harley! terminei o papo com a Lulu ✦\n\n*${D.marca}* (${D.setor})\ncódigo: ${D.codigo}\no dossiê já foi pro teu e-mail.`)}`, '_blank', 'noopener');
+    b.textContent = 'enviado ✦'; b.disabled = false; return;
+  }
+  $('[data-baixar]').hidden = false;
+  const arq = new File([JSON.stringify(D, null, 2)], `${D.codigo}-${(D.marca || 'marca').replace(/\W+/g, '-')}.json`, { type: 'application/json' });
+  try {
+    if (navigator.canShare?.({ files: [arq] })) { await navigator.share({ files: [arq], text: `dossiê da ${D.marca} pro Harley ✦` }); b.textContent = 'enviado ✦'; b.disabled = false; return; }
+  } catch (_) { /* cancelou ou não deu: cai no texto */ }
+  open(`https://wa.me/${WHATS}?text=${encodeURIComponent(dossieTexto())}`, '_blank', 'noopener');
+  b.textContent = 'mandar de novo'; b.disabled = false;
 };
 $('[data-baixar]').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(D, null, 2)], { type: 'application/json' })); a.download = `${D.codigo}-${D.marca.replace(/\W+/g, '-')}.json`; a.click(); };
 $('[data-refazer]').onclick = () => location.reload();

@@ -59,7 +59,7 @@ Marca: "${d.marca}" · ramo: ${d.setor || 'não informado'}.
 Contexto das respostas anteriores: ${JSON.stringify(d.contexto || {}).slice(0, 1500)}
 Pergunta que você fez: "${d.pergunta}"
 Resposta da pessoa: "${d.resposta}"
-${d.podeAprofundar ? 'Se a resposta for curta ou vaga (menos de ~12 palavras, ou genérica), crie UMA pergunta de aprofundamento curta e específica, no estilo "e por que isso importa pra você?" ou pedindo um exemplo concreto. Se já estiver rica, deixe vazio.' : 'Não aprofunde: "aprofundar" deve ser "".'}
+${d.podeAprofundar ? 'Se a resposta for curta ou vaga (menos de ~12 palavras), genérica, ou um clichê que qualquer concorrente diria ("atendimento ótimo", "qualidade", "carinho", "todo mundo"), crie UMA pergunta de aprofundamento curta e específica: peça um exemplo concreto ou provoque com leveza ("todo mundo fala isso, né? tirando isso, o que sobra que só você faz?"). Se já estiver rica, deixe vazio.' : 'Não aprofunde: "aprofundar" deve ser "".'}
 Leia também o que a resposta revela sobre a personalidade desejada pra marca, em 5 eixos de -1 a 1 (0 = a resposta não diz nada sobre isso; seja conservadora):
 S suave(-1)↔intensa(1) · C clássica(-1)↔moderna(1) · D delicada(-1)↔ousada(1) · F sóbria(-1)↔divertida(1) · A artesanal(-1)↔limpa(1).
 Devolva SOMENTE este JSON:
