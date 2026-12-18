@@ -3,7 +3,8 @@
  * Um Web App do Google Apps Script que fica entre o site e as APIs.
  * As chaves ficam em Propriedades do script (nunca no site):
  *   GEMINI_KEY  → chave do Google AI Studio (grátis)
- *   PEXELS_KEY  → chave da API do Pexels (grátis)
+ *   PIXABAY_KEY → chave da API do Pixabay (grátis; pixabay.com/api/docs)
+ *   PEXELS_KEY  → opcional, se um dia tiver chave do Pexels
  *   EMAIL       → pra onde vai o dossiê de cada diagnóstico
  *   MODELO      → opcional (padrão: gemini-2.5-flash)
  * Implantar: Implantar > Nova implantação > App da Web > Executar como: eu > Quem pode acessar: Qualquer pessoa.
@@ -80,14 +81,23 @@ Devolva SOMENTE este JSON:
  "tres_palavras": ["3 palavras que resumem a marca que ela quer ser"]}`);
 }
 
-/* ---------------- Pexels ---------------- */
+/* ---------------- fotos: Pixabay (ou Pexels, se tiver chave) ---------------- */
 function fotos(q, n, orient) {
-  const key = P.getProperty('PEXELS_KEY'); if (!key) throw 'sem PEXELS_KEY';
-  const cache = CacheService.getScriptCache(); const ck = 'px:' + orient + ':' + q;
+  const pix = P.getProperty('PIXABAY_KEY'), pex = P.getProperty('PEXELS_KEY');
+  if (!pix && !pex) throw 'sem PIXABAY_KEY';
+  const cache = CacheService.getScriptCache(); const ck = (pix ? 'pb:' : 'px:') + orient + ':' + q;
   const c = cache.get(ck); if (c) return JSON.parse(c);
-  const r = UrlFetchApp.fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&per_page=${Math.min(n, 30)}&orientation=${orient}`, { headers: { Authorization: key }, muteHttpExceptions: true });
-  const j = JSON.parse(r.getContentText());
-  const out = { fotos: (j.photos || []).map((p) => ({ id: p.id, src: p.src.large, mini: p.src.medium, cor: p.avg_color, autor: p.photographer, link: p.url, alt: p.alt || '' })) };
+  let out;
+  if (pix) {
+    const ori = orient === 'portrait' ? 'vertical' : orient === 'landscape' ? 'horizontal' : 'all';
+    const r = UrlFetchApp.fetch(`https://pixabay.com/api/?key=${pix}&q=${encodeURIComponent(q).slice(0, 100)}&image_type=photo&orientation=${ori}&safesearch=true&per_page=${Math.max(3, Math.min(n, 40))}`, { muteHttpExceptions: true });
+    const j = JSON.parse(r.getContentText());
+    out = { fotos: (j.hits || []).map((h) => ({ id: h.id, src: h.largeImageURL || h.webformatURL, mini: h.webformatURL, cor: '', autor: h.user, link: h.pageURL, alt: h.tags || '', fonte: 'Pixabay' })) };
+  } else {
+    const r = UrlFetchApp.fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&per_page=${Math.min(n, 30)}&orientation=${orient}`, { headers: { Authorization: pex }, muteHttpExceptions: true });
+    const j = JSON.parse(r.getContentText());
+    out = { fotos: (j.photos || []).map((p) => ({ id: p.id, src: p.src.large, mini: p.src.medium, cor: p.avg_color, autor: p.photographer, link: p.url, alt: p.alt || '', fonte: 'Pexels' })) };
+  }
   try { cache.put(ck, JSON.stringify(out), 21600); } catch (e) {}
   return out;
 }

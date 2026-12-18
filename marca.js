@@ -1,6 +1,6 @@
 /* o universo da tua marca · the delulu labs — v2
    A Lulu lê cada resposta (Gemini, pelo Apps Script), reage ao sentimento e decide se aprofunda.
-   Os duelos usam fotos reais do ramo da pessoa (Pexels). O scrapbook se monta com o que ela escolhe.
+   Os duelos usam fotos reais do ramo da pessoa (Pixabay). O scrapbook se monta com o que ela escolhe.
    No fim, a cliente recebe uma cartinha; o Harley recebe o dossiê completo (planilha + e-mail).
    Técnicas: incidente crítico, perguntas sobre comportamento real, escada de porquês,
    metáfora/projeção (ZMET), escolha forçada adaptativa com tempo de resposta. */
@@ -46,13 +46,13 @@ function reacaoLocal(txt) {
   return sorteio(['anotado ✦', 'entendi.', 'hmm, faz sentido.']);
 }
 
-/* ---------- fotos: Pexels pelo cérebro, Openverse como reserva ---------- */
+/* ---------- fotos: Pixabay pelo cérebro, Openverse como reserva ---------- */
 const cacheFotos = {};
 async function buscarFotos(q, n = 12) {
   if (cacheFotos[q]) return cacheFotos[q];
   let lista = [];
   const j = await cerebro('fotos', { q, n }, 12000);
-  if (j?.fotos?.length) lista = j.fotos.map((f) => ({ ...f, fonte: 'Pexels' }));
+  if (j?.fotos?.length) lista = j.fotos.map((f) => ({ ...f, fonte: f.fonte || 'Pixabay' }));
   else {
     try { const r = await fetch(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&page_size=${n}&mature=false`); const o = await r.json();
       lista = (o.results || []).filter((x) => x.thumbnail).map((x) => ({ id: x.id, src: x.thumbnail, mini: x.thumbnail, cor: null, autor: x.creator, link: x.foreign_landing_url, fonte: 'Openverse' })); } catch {}
