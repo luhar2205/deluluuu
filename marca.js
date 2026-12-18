@@ -6,7 +6,7 @@
    metáfora/projeção (ZMET), escolha forçada adaptativa com tempo de resposta. */
 
 // URL do Web App do Apps Script (apps-script/lulu.gs). Vazio = modo sem IA (reações neutras + Openverse).
-const CEREBRO = new URLSearchParams(location.search).get('cerebro') || '';
+const CEREBRO = new URLSearchParams(location.search).get('cerebro') || 'https://script.google.com/macros/s/AKfycbzU1f9cA11GrN-7CeYTmW2i1mSCKmi6IzhpiU_RwVxLgzilH_oJVfjGtGBzd2hu_oPyRA/exec';
 const WHATS = '5527988847354';
 
 const $ = (s, r = document) => r.querySelector(s);
