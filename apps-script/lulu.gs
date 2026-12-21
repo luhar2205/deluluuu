@@ -47,7 +47,7 @@ const PERSONA = 'Você é a Lulu, a fada madrinha do estúdio The Delulu Labs (G
 function gemini(prompt) {
   const key = P.getProperty('GEMINI_KEY'); if (!key) throw 'sem GEMINI_KEY';
   // tenta o modelo salvo, depois os apelidos "latest" (não morrem quando o Google aposenta uma versão)
-  const modelos = [P.getProperty('MODELO'), 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite'].filter(Boolean);
+  const modelos = [...new Set([P.getProperty('MODELO'), 'gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-3.5-flash-lite'].filter(Boolean))];
   let ultimo = ''; let rapido = !P.getProperty('SEM_THINKING');
   for (const modelo of modelos) {
     const r = UrlFetchApp.fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${key}`, {
@@ -60,6 +60,7 @@ function gemini(prompt) {
     const txt = parts && parts.filter((x) => x.text && !x.thought).map((x) => x.text).join('');
     if (txt) { if (P.getProperty('MODELO') !== modelo) P.setProperty('MODELO', modelo); return JSON.parse(txt.replace(/^```json\s*|```$/g, '')); }
     ultimo = modelo + ': ' + r.getContentText().slice(0, 200);
+    if ([429, 500, 503].indexOf(r.getResponseCode()) >= 0) { Utilities.sleep(800); continue; } // modelo lotado: tenta o próximo da lista
     if (P.getProperty('MODELO') === modelo) P.deleteProperty('MODELO');
   }
   throw 'gemini: ' + ultimo;
