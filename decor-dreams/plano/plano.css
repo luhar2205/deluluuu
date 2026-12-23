@@ -63,3 +63,5 @@ table,thead,tbody,tr{display:block}thead{display:none}tr{display:grid;grid-templ
 .tar label{grid-template-columns:40px 1fr 46px;gap:14px;align-items:start}.tar p{padding-left:54px}.cena{grid-template-columns:1fr;gap:8px}.tp{font-weight:700}
 .portas span{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+div.av li{margin-top:6px}

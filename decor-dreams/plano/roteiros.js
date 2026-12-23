@@ -293,71 +293,6 @@ const ROT=[
   "legenda": "Qual dessas é a cara do seu filho? Me conta o número e a data da festa. No WhatsApp eu já te mando um rabisco."
  },
  {
-  "id": "orcamento",
-  "n": "Quanto é uma festinha simples?",
-  "m": "d",
-  "f": "Trivial",
-  "d": "50 segundos",
-  "quando": "Quarta, 27 de janeiro, 18h",
-  "ideia": "Você separa peça e explica por que não manda preço seco.",
-  "prende": "É a pergunta que todo mundo já fez, respondida sem bronca.",
-  "ref": [
-   "A confeiteira que não deu o desconto, da Sol Dantas. 309 mil views",
-   "https://www.instagram.com/reel/DhLzq6AxFtY/"
-  ],
-  "precisa": [
-   "Uma tarefa de verdade pra fazer enquanto fala",
-   "Papel e caneta do lado"
-  ],
-  "c": [
-   [
-    "0–5s",
-    "Você separando peça, sem parar o que tá fazendo.",
-    "Me perguntaram de novo quanto é uma festinha simples.",
-    "",
-    "Na tela: “quanto é uma festinha simples?”"
-   ],
-   [
-    "5–15s",
-    "Continua separando.",
-    "E eu fico assim, olhando pro celular. Porque tem simples que é um bolo e dez pessoas. E tem simples que é cento e vinte convidados e um arco na entrada.",
-    "",
-    "Corta os respiros."
-   ],
-   [
-    "15–24s",
-    "Para, pega o papel.",
-    "Aí eu pergunto a data, o lugar, e deixo a pessoa falar. Pode falar à vontade. Enquanto isso, eu vou desenhando.",
-    "",
-    "Mostra a mão riscando."
-   ],
-   [
-    "24–33s",
-    "Vira o papel pra câmera.",
-    "O desenho é horrível, eu sei. Mas ele vai junto com o orçamento.",
-    "",
-    "Close. Dois segundos."
-   ],
-   [
-    "33–43s",
-    "Volta pras peças.",
-    "E é ótimo, porque a pessoa olha e já fala: é isso. Ou então: não, Fran, não é nada disso. Aí a gente acerta antes, e não no dia.",
-    ""
-   ],
-   [
-    "43–50s",
-    "Olha pra câmera.",
-    "Quer ver o seu? Me manda um áudio com a data. Pode enrolar.",
-    "",
-    "Botão do WhatsApp. Depois, o símbolo."
-   ]
-  ],
-  "outras": [
-   "Abrir com o desenho horrível na câmera: “isso aqui é um orçamento.”"
-  ],
-  "nota": "Só vai pro ar se o orçamento for mesmo com o desenho. É o melhor candidato pra virar anúncio."
- },
- {
   "id": "voto",
   "n": "1 ou 2?",
   "m": "k",
@@ -567,6 +502,485 @@ const ROT=[
     "",
     "Botão do WhatsApp. O desenho vai junto na mensagem."
    ]
+  ]
+ },
+ {
+  "id": "igual",
+  "n": "Você faz igualzinho a essa foto?",
+  "m": "d",
+  "f": "Pergunta de cliente",
+  "d": "35 segundos",
+  "quando": "Quarta, 13 de janeiro, 18h",
+  "ideia": "A pergunta que toda cliente faz, respondida com duas festas suas que usaram quase as mesmas peças.",
+  "prende": "Todo mundo já mandou foto do Pinterest pra alguém. A pessoa fica pra saber se dá.",
+  "ref": [
+   "A decoradora da Liz Festas respondendo a mesma pergunta. Fez 6 vezes o normal do perfil dela",
+   "https://www.instagram.com/reel/DewVmY_R_Zk/"
+  ],
+  "precisa": [
+   "Duas fotos de festas suas com peças parecidas, em lugares diferentes",
+   "As fotos impressas ou abertas em dois celulares",
+   "O sim das clientes pra mostrar"
+  ],
+  "c": [
+   [
+    "0–4s",
+    "Sua mão põe a primeira foto na mesa.",
+    "Me mandaram uma foto e perguntaram: você faz igualzinho?",
+    "",
+    "Na tela, desde o primeiro segundo: “você faz igualzinho a essa foto?”"
+   ],
+   [
+    "4–8s",
+    "Você olha pra câmera.",
+    "Igualzinho, não. E é melhor eu te falar agora do que no dia.",
+    ""
+   ],
+   [
+    "8–14s",
+    "Sua mão põe a segunda foto do lado.",
+    "Essas duas são minhas. As peças são quase as mesmas. Olha como ficou diferente.",
+    "",
+    "As duas fotos enchem a tela."
+   ],
+   [
+    "14–20s",
+    "O dedo na parede de uma, depois na da outra.",
+    "Aqui a parede era alta. Aqui não, aí o painel teve que ser menor.",
+    "",
+    "Troca pela diferença de verdade das suas fotos."
+   ],
+   [
+    "20–26s",
+    "O dedo na luz.",
+    "E essa foi de dia. Essa foi com luz amarela de salão. Muda até a cor da flor.",
+    "",
+    "Também com o que for verdade."
+   ],
+   [
+    "26–35s",
+    "Você junta as fotos.",
+    "Então manda a foto, sim. Mas me fala o que você mais gostou nela. Isso é o que não pode faltar na sua.",
+    "",
+    "O símbolo. Botão do WhatsApp."
+   ]
+  ],
+  "outras": [
+   "Começar já com as duas fotos: “essas duas festas têm as mesmas peças.”"
+  ],
+  "confere": [
+   "Tem duas festas suas com peças parecidas em lugares diferentes? Quais?",
+   "O que mudou de uma pra outra: parede, luz, tamanho?"
+  ],
+  "nota": "Não usa foto de outra decoradora. As duas têm que ser suas."
+ },
+ {
+  "id": "data",
+  "n": "Antes de fechar, parte 1: a data",
+  "m": "d",
+  "f": "Série curta",
+  "d": "20 segundos",
+  "quando": "Segunda, 18 de janeiro, 18h",
+  "ideia": "Você marca o sábado a lápis e apaga. Depois marca de caneta.",
+  "prende": "É curto, tem uma coisa acontecendo no papel e avisa que tem parte 2.",
+  "ref": [
+   "O que a maioria das decoradoras não fala, da Sônia. Vídeo de 17 segundos, em série",
+   "https://www.instagram.com/reel/DcEKUYHBgBM/"
+  ],
+  "precisa": [
+   "Uma folha de calendário limpa, sem nome de ninguém",
+   "Lápis, borracha e caneta"
+  ],
+  "c": [
+   [
+    "0–3s",
+    "De cima: o calendário e a mão com o lápis.",
+    "Antes de fechar decoração, comigo ou com qualquer pessoa.",
+    "",
+    "Na tela: “antes de fechar, parte 1”"
+   ],
+   [
+    "3–8s",
+    "Você circula um sábado a lápis.",
+    "Quando você fala “pode fechar, Fran”, sua data tá assim.",
+    "",
+    "Close no lápis."
+   ],
+   [
+    "8–11s",
+    "Você apaga.",
+    "Se outra pessoa assina antes, acabou.",
+    "",
+    "Só o som da borracha."
+   ],
+   [
+    "11–16s",
+    "Você circula de caneta.",
+    "Com contrato e sinal, ela fica assim.",
+    ""
+   ],
+   [
+    "16–20s",
+    "Você tampa a caneta.",
+    "Gostou, pede o contrato. Segunda que vem eu te mostro o que some do orçamento.",
+    "",
+    "“parte 2 na segunda”. O símbolo."
+   ]
+  ],
+  "confere": [
+   "Com você é assim mesmo: a data só é da pessoa com contrato e sinal?"
+  ]
+ },
+ {
+  "id": "entra",
+  "n": "Antes de fechar, parte 2: o que some do orçamento",
+  "m": "d",
+  "f": "Série curta",
+  "d": "25 segundos",
+  "quando": "Segunda, 25 de janeiro, 18h",
+  "ideia": "Dois orçamentos na mesa e um marca-texto. Você ensina o que procurar, sem falar valor.",
+  "prende": "Quem tá orçando vai pegar o próprio papel e conferir na hora.",
+  "ref": [
+   "A mesma série da Sônia. A segunda dica dela é essa",
+   "https://www.instagram.com/reel/DcEKUYHBgBM/"
+  ],
+  "precisa": [
+   "Dois orçamentos de mentira, sem nome e sem valor",
+   "Marca-texto"
+  ],
+  "c": [
+   [
+    "0–4s",
+    "De cima: os dois papéis lado a lado.",
+    "Você pediu dois orçamentos e um veio bem mais barato.",
+    "",
+    "Na tela: “antes de fechar, parte 2”"
+   ],
+   [
+    "4–7s",
+    "Você destampa o marca-texto.",
+    "Antes de comemorar, procura três palavras.",
+    ""
+   ],
+   [
+    "7–15s",
+    "Você marca uma por uma no primeiro papel.",
+    "Transporte. Montagem. Desmontagem.",
+    "",
+    "Cada palavra aparece quando você marca."
+   ],
+   [
+    "15–20s",
+    "Você procura no segundo papel e não acha.",
+    "Aqui não tem. Então pergunta agora, porque pode aparecer depois.",
+    ""
+   ],
+   [
+    "20–25s",
+    "Você vira pra câmera.",
+    "Tá com um orçamento aí? Confere e me conta o que faltou.",
+    "",
+    "“parte 3 na segunda”. O símbolo."
+   ]
+  ],
+  "confere": [
+   "O seu orçamento já inclui transporte, montagem e desmontagem?",
+   "O que mais costuma ficar de fora dos orçamentos por aí?"
+  ],
+  "nota": "Não cita nem mostra orçamento de outra decoradora."
+ },
+ {
+  "id": "salao",
+  "n": "Antes de fechar, parte 3: o salão",
+  "m": "d",
+  "f": "Série curta",
+  "d": "25 segundos",
+  "quando": "Segunda, 1 de fevereiro, 18h",
+  "ideia": "Três perguntas escritas à mão, pra pessoa tirar print e mandar pro salão.",
+  "prende": "A pessoa sai com uma lista pronta. É o tipo de vídeo que se guarda.",
+  "ref": [
+   "O que perguntar antes de contratar o espaço, do Casamentos.com.br",
+   "https://www.casamentos.com.br/artigos/8-coisas-que-devera-perguntar-antes-de-contratar-o-espaco-do-casamento--c6509"
+  ],
+  "precisa": [
+   "Papel e a sua caneta grossa"
+  ],
+  "c": [
+   [
+    "0–4s",
+    "De cima: o papel em branco e a sua mão.",
+    "Vai assinar com o salão? Manda essas três pra ele antes.",
+    "",
+    "Na tela: “antes de fechar, parte 3”"
+   ],
+   [
+    "4–9s",
+    "Você escreve a primeira.",
+    "Posso levar a minha decoradora?",
+    "",
+    "A escrita acelerada, a voz normal."
+   ],
+   [
+    "9–14s",
+    "Escreve a segunda.",
+    "Que horas ela pode entrar pra montar?",
+    ""
+   ],
+   [
+    "14–19s",
+    "Escreve a terceira.",
+    "O que não pode prender na parede e no teto?",
+    ""
+   ],
+   [
+    "19–25s",
+    "Você vira a folha pra câmera e segura.",
+    "Tira print. E me conta qual salão você tá olhando.",
+    "",
+    "A folha parada por três segundos, pra dar tempo do print."
+   ]
+  ],
+  "confere": [
+   "Você perguntaria mais alguma coisa pro salão?"
+  ]
+ },
+ {
+  "id": "quinze",
+  "n": "15 anos: já tô atrasada?",
+  "m": "d",
+  "f": "Pergunta de cliente",
+  "d": "30 segundos",
+  "quando": "Quarta, 20 de janeiro, 18h",
+  "ideia": "A mãe da debutante manda o áudio desesperada. Você põe tudo em ordem na mesa.",
+  "prende": "Mãe de debutante vive com medo do prazo, e quase ninguém ensina isso falando.",
+  "ref": [
+   "Um vídeo em que as mães contaram o desespero nos comentários",
+   "https://www.instagram.com/reel/DgX1NRmBsSq/"
+  ],
+  "precisa": [
+   "Seis papéis escritos à mão: data, salão, decoração, comida, foto, lembrancinha",
+   "O celular tocando o áudio"
+  ],
+  "c": [
+   [
+    "0–4s",
+    "O celular na mesa e os papéis embaralhados.",
+    "",
+    "“Fran, minha filha faz 15 esse ano. Já tô atrasada?”",
+    "Na tela: “15 anos: já tô atrasada?”"
+   ],
+   [
+    "4–7s",
+    "Sua mão afasta o celular.",
+    "Calma. Quase sempre o que atrasa é a ordem.",
+    ""
+   ],
+   [
+    "7–14s",
+    "Você puxa “data” e “salão” pra cima.",
+    "Primeiro a data e o salão. Sem saber o lugar, eu não sei nem o tamanho do painel.",
+    ""
+   ],
+   [
+    "14–20s",
+    "Puxa “decoração”, “comida” e “foto”.",
+    "Depois decoração, comida e foto. Cada um pega poucas festas por dia, então lota.",
+    ""
+   ],
+   [
+    "20–24s",
+    "Puxa “lembrancinha” por último.",
+    "Lembrancinha pode esperar. Eu sei que é a parte que ela já escolheu.",
+    ""
+   ],
+   [
+    "24–30s",
+    "Tudo em ordem na mesa.",
+    "Me fala o mês da festa que eu te digo por onde começar.",
+    "",
+    "O símbolo. Responde todo comentário."
+   ]
+  ],
+  "confere": [
+   "A ordem que você faria é essa mesma?",
+   "Com quantos meses você gosta de fechar 15 anos? E casamento?"
+  ],
+  "nota": "O áudio da mãe é encenado."
+ },
+ {
+  "id": "arranjo",
+  "n": "Um arranjo vira cinco",
+  "m": "d",
+  "f": "Mão na massa, sem fala",
+  "d": "35 segundos",
+  "quando": "Quarta, 27 de janeiro, 18h",
+  "ideia": "Você montando arranjo na mesa de casa. O primeiro devagar, os outros rápido, e no fim a mesa posta.",
+  "prende": "É gostoso de olhar e a pessoa quer ver a mesa pronta. Foi o formato que mais longe chegou na pesquisa.",
+  "ref": [
+   "A florista da Florir montando arranjo sem falar nada. 49 mil views",
+   "https://www.instagram.com/reel/DdRQENFRq56/"
+  ],
+  "precisa": [
+   "Flores e folhagem pra cinco arranjos pequenos",
+   "Cinco vasos iguais e uma mesa",
+   "Celular apoiado de lado, sem mexer",
+   "Uma tarde inteira, pra luz mudar"
+  ],
+  "c": [
+   [
+    "0–2s",
+    "Bem de perto: a tesoura cortando o primeiro caule.",
+    "",
+    "",
+    "Som de verdade. Na tela: “1”"
+   ],
+   [
+    "2–12s",
+    "O primeiro arranjo, inteiro, sem pular etapa.",
+    "",
+    "",
+    "Escreve o nome da flor quando ela entra."
+   ],
+   [
+    "12–22s",
+    "O segundo, o terceiro, o quarto e o quinto.",
+    "",
+    "",
+    "Cada vez mais rápido. “2, 3, 4, 5”"
+   ],
+   [
+    "22–27s",
+    "A luz da janela já mudou. Você varre as folhas da mesa.",
+    "",
+    "",
+    "Deixa a bagunça aparecer."
+   ],
+   [
+    "27–35s",
+    "Os cinco na mesa posta. Você ajeita um e sai.",
+    "",
+    "",
+    "Na tela: “qual flor não pode faltar na sua?”"
+   ]
+  ],
+  "legenda": "Cinco arranjos, uma tarde e muita folha no chão. Qual flor não pode faltar na sua festa?",
+  "confere": [
+   "Qual flor tá bonita e aguenta calor no começo de janeiro?"
+  ]
+ },
+ {
+  "id": "soneca",
+  "n": "Que horas começa festa de criança?",
+  "m": "k",
+  "f": "Pergunta de mãe",
+  "d": "30 segundos",
+  "quando": "Terça, 19 de janeiro, 18h",
+  "ideia": "Você marca a festa pelo horário da soneca, num relógio de papel.",
+  "prende": "Mãe tem opinião forte sobre isso e vai discutir nos comentários.",
+  "ref": [
+   "O vídeo em que as mães brigaram pelo horário da festa",
+   "https://www.instagram.com/reel/DfmULcaRHtY/"
+  ],
+  "precisa": [
+   "Um prato de papel, dois palitos e caneta, pra fazer o relógio"
+  ],
+  "c": [
+   [
+    "0–4s",
+    "O relógio de papel na sua mão.",
+    "Que horas eu marco a festa do meu filho?",
+    "",
+    "Na tela: “que horas começa festa de criança?”"
+   ],
+   [
+    "4–9s",
+    "Você pinta um pedaço do relógio.",
+    "Que horas ele dorme? Então aqui não pode.",
+    "",
+    "Escreve “soneca” no pedaço pintado."
+   ],
+   [
+    "9–16s",
+    "Você põe o ponteiro logo depois.",
+    "Deixa ele acordar, comer alguma coisa e aí começa.",
+    ""
+   ],
+   [
+    "16–23s",
+    "Você põe a velinha no relógio.",
+    "E o parabéns não fica pro final. No final ele já tá chorando sem sapato.",
+    ""
+   ],
+   [
+    "23–30s",
+    "Você vira o relógio pra câmera.",
+    "Que horas foi a do seu? Deu certo?",
+    "",
+    "O símbolo da Kids."
+   ]
+  ],
+  "confere": [
+   "Nas suas festas, que horário funciona melhor pra criança pequena?",
+   "Que horas você faria o parabéns?"
+  ]
+ },
+ {
+  "id": "pecas",
+  "n": "Separa uma festa comigo",
+  "m": "k",
+  "f": "Mão na massa, sem fala",
+  "d": "30 segundos",
+  "quando": "Quinta, 21 de janeiro, 18h",
+  "ideia": "Um tema, a prateleira e você escolhendo peça por peça até encher a caixa.",
+  "prende": "A pessoa tenta adivinhar o tema antes de ele aparecer.",
+  "ref": [
+   "A mesma ideia da florista: trabalho de verdade, sem falar",
+   "https://www.instagram.com/reel/DdRQENFRq56/"
+  ],
+  "precisa": [
+   "Um tema do seu acervo",
+   "A prateleira e uma caixa vazia"
+  ],
+  "c": [
+   [
+    "0–2s",
+    "A caixa vazia. Sua mão põe a primeira peça.",
+    "",
+    "",
+    "Na tela: “adivinha o tema”"
+   ],
+   [
+    "2–12s",
+    "Você pega peça por peça.",
+    "",
+    "",
+    "Som das peças. Nada escrito ainda."
+   ],
+   [
+    "12–17s",
+    "Você põe uma, olha, tira e troca por outra.",
+    "",
+    "",
+    "Na tela: “essa não”"
+   ],
+   [
+    "17–24s",
+    "Tudo na mesa, do jeito que vai pra festa.",
+    "",
+    "",
+    "O tema aparece escrito."
+   ],
+   [
+    "24–30s",
+    "Você fecha a caixa e leva.",
+    "",
+    "",
+    "Na tela: “acertou em qual peça?”"
+   ]
+  ],
+  "legenda": "Em qual peça você descobriu o tema? Sem mentir.",
+  "confere": [
+   "Qual tema seu dá pra ir adivinhando aos poucos?"
   ]
  }
 ];
