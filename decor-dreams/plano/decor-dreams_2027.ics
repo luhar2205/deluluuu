@@ -1,0 +1,4416 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Decor Dreams//plano//PT
+X-WR-CALNAME:Decor Dreams 2027
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:g0@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Fazer: Pedir a revisão da conta de anúncios
+DESCRIPTION:Só você consegue pedir. Me chama que a gente faz junto.
+END:VEVENT
+BEGIN:VEVENT
+UID:g1@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Fazer: Ligar a resposta automática do WhatsApp
+DESCRIPTION:O texto já tá comigo.
+END:VEVENT
+BEGIN:VEVENT
+UID:g2@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Fazer: Criar o perfil no Google
+DESCRIPTION:Um só. Como empresa que vai até o cliente\, seu endereç
+ o não aparece.
+END:VEVENT
+BEGIN:VEVENT
+UID:g3@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Fazer: Responder as perguntas em áudio
+DESCRIPTION:Tão na tela “Você”\, no amarelo. É o mais important
+ e da lista.
+END:VEVENT
+BEGIN:VEVENT
+UID:g4@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Fazer: Separar as fotos boas
+DESCRIPTION:Foto com criança\, só com autorização dos pais.
+END:VEVENT
+BEGIN:VEVENT
+UID:g5@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Fazer: Mandar mensagem pra clientes antigas e parceiros
+DESCRIPTION:Quem pediu orçamento e sumiu também entra.
+END:VEVENT
+BEGIN:VEVENT
+UID:g6@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Fazer: Mesa da cozinha\, às 9h
+DESCRIPTION:É tudo a sua mão no papel. Rende mais do que parece.
+END:VEVENT
+BEGIN:VEVENT
+UID:g7@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Fazer: Parede branca\, às 9h
+DESCRIPTION:Uma arrumação só\, trocando a mesa.
+END:VEVENT
+BEGIN:VEVENT
+UID:g8@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Fazer: Praça\, às 16h30
+DESCRIPTION:Seis pessoas bastam. Aborda dez.
+END:VEVENT
+BEGIN:VEVENT
+UID:g9@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Fazer: Flores\, à tarde
+DESCRIPTION:Compra de manhã\, monta na luz boa.
+END:VEVENT
+BEGIN:VEVENT
+UID:g10@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Fazer: Aprovar os vídeos da estreia
+DESCRIPTION:Eu mostro\, você fala o que muda.
+END:VEVENT
+BEGIN:VEVENT
+UID:g11@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Fazer: Conferir foto\, nome\, bio e destaques
+DESCRIPTION:Dos dois perfis. Fica pronto\, sem trocar ainda.
+END:VEVENT
+BEGIN:VEVENT
+UID:g12@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Fazer: Acervo\, às 9h
+DESCRIPTION:Prateleira\, caixa e a porta baixa.
+END:VEVENT
+BEGIN:VEVENT
+UID:g13@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Fazer: A cena final do casamento
+DESCRIPTION:Com o que o povo pediu na praça.
+END:VEVENT
+BEGIN:VEVENT
+UID:g14@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Fazer: Trocar os dois perfis às 9h
+DESCRIPTION:Foto\, nome\, bio\, destaques e link.
+END:VEVENT
+BEGIN:VEVENT
+UID:g15@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Fazer: Responder os comentários à noite
+DESCRIPTION:Todos\, do seu jeito.
+END:VEVENT
+BEGIN:VEVENT
+UID:g16@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Fazer: Ligar o anúncio que leva pro WhatsApp
+DESCRIPTION:Se a conta já estiver liberada.
+END:VEVENT
+BEGIN:VEVENT
+UID:g17@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Fazer: Olhar os números comigo
+DESCRIPTION:Quantas chamaram\, quantas fecharam e de qual perfil viera
+ m.
+END:VEVENT
+BEGIN:VEVENT
+UID:g18@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Fazer: Gravar fevereiro
+DESCRIPTION:O domingo do mês. De manhã\, a mesa da cozinha. À tarde
+ \, flores e montagem.
+END:VEVENT
+BEGIN:VEVENT
+UID:g19@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:Fazer: Aprovar os vídeos de fevereiro
+DESCRIPTION:Eu mostro no celular\, você fala o que muda.
+END:VEVENT
+BEGIN:VEVENT
+UID:g20@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Fazer: Gravar março
+DESCRIPTION:O domingo do mês. De manhã\, a mesa da cozinha. À tarde
+ \, flores e montagem.
+END:VEVENT
+BEGIN:VEVENT
+UID:g21@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Fazer: Olhar os números juntos
+DESCRIPTION:22 pessoas chamando no mês. É isso que a gente confere.
+END:VEVENT
+BEGIN:VEVENT
+UID:g22@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270303
+DTEND;VALUE=DATE:20270304
+SUMMARY:Fazer: Aprovar os vídeos de março
+DESCRIPTION:Eu mostro no celular\, você fala o que muda.
+END:VEVENT
+BEGIN:VEVENT
+UID:g23@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Fazer: Gravar abril
+DESCRIPTION:O domingo do mês. De manhã\, a mesa da cozinha. À tarde
+ \, flores e montagem.
+END:VEVENT
+BEGIN:VEVENT
+UID:g24@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270324
+DTEND;VALUE=DATE:20270325
+SUMMARY:Fazer: Aprovar os vídeos de abril
+DESCRIPTION:Eu mostro no celular\, você fala o que muda.
+END:VEVENT
+BEGIN:VEVENT
+UID:g25@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Fazer: Olhar os números juntos
+DESCRIPTION:6 avaliações novas no Google. É isso que a gente confer
+ e.
+END:VEVENT
+BEGIN:VEVENT
+UID:g26@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Fazer: Gravar maio
+DESCRIPTION:O domingo do mês. De manhã\, a mesa da cozinha. À tarde
+ \, flores e montagem.
+END:VEVENT
+BEGIN:VEVENT
+UID:g27@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270429
+SUMMARY:Fazer: Aprovar os vídeos de maio
+DESCRIPTION:Eu mostro no celular\, você fala o que muda.
+END:VEVENT
+BEGIN:VEVENT
+UID:g28@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Fazer: Olhar os números juntos
+DESCRIPTION:1 festa vinda de cliente antiga ou indicação. É isso qu
+ e a gente confere.
+END:VEVENT
+BEGIN:VEVENT
+UID:g29@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+SUMMARY:Fazer: Gravar junho
+DESCRIPTION:O domingo do mês. De manhã\, a mesa da cozinha. À tarde
+ \, flores e montagem.
+END:VEVENT
+BEGIN:VEVENT
+UID:g30@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:Fazer: Olhar os números juntos
+DESCRIPTION:30 pessoas marcando o perfil com a foto da mãe. É isso q
+ ue a gente confere.
+END:VEVENT
+BEGIN:VEVENT
+UID:g31@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270603
+SUMMARY:Fazer: Aprovar os vídeos de junho
+DESCRIPTION:Eu mostro no celular\, você fala o que muda.
+END:VEVENT
+BEGIN:VEVENT
+UID:g32@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270627
+DTEND;VALUE=DATE:20270628
+SUMMARY:Fazer: Gravar julho
+DESCRIPTION:O domingo do mês. De manhã\, a mesa da cozinha. À tarde
+ \, flores e montagem.
+END:VEVENT
+BEGIN:VEVENT
+UID:g33@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Fazer: Aprovar os vídeos de julho
+DESCRIPTION:Eu mostro no celular\, você fala o que muda.
+END:VEVENT
+BEGIN:VEVENT
+UID:g34@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Fazer: Olhar os números juntos
+DESCRIPTION:45% das visualizações de quem não segue. É isso que a 
+ gente confere.
+END:VEVENT
+BEGIN:VEVENT
+UID:g35@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Fazer: Rever o semestre
+DESCRIPTION:O que fica\, o que sai e o que muda de julho a dezembro.
+END:VEVENT
+BEGIN:VEVENT
+UID:g36@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270725
+DTEND;VALUE=DATE:20270726
+SUMMARY:Fazer: Gravar agosto
+DESCRIPTION:O domingo do mês. De manhã\, a mesa da cozinha. À tarde
+ \, flores e montagem.
+END:VEVENT
+BEGIN:VEVENT
+UID:g37@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270728
+DTEND;VALUE=DATE:20270729
+SUMMARY:Fazer: Aprovar os vídeos de agosto
+DESCRIPTION:Eu mostro no celular\, você fala o que muda.
+END:VEVENT
+BEGIN:VEVENT
+UID:g38@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:Fazer: Olhar os números juntos
+DESCRIPTION:Metade dos fins de semana de outubro fechada. É isso que 
+ a gente confere.
+END:VEVENT
+BEGIN:VEVENT
+UID:g39@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270829
+DTEND;VALUE=DATE:20270830
+SUMMARY:Fazer: Gravar setembro
+DESCRIPTION:O domingo do mês. De manhã\, a mesa da cozinha. À tarde
+ \, flores e montagem.
+END:VEVENT
+BEGIN:VEVENT
+UID:g40@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:Fazer: Olhar os números juntos
+DESCRIPTION:10 empresas contatadas\, 2 pedindo orçamento. É isso que
+  a gente confere.
+END:VEVENT
+BEGIN:VEVENT
+UID:g41@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:Fazer: Aprovar os vídeos de setembro
+DESCRIPTION:Eu mostro no celular\, você fala o que muda.
+END:VEVENT
+BEGIN:VEVENT
+UID:g42@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270926
+DTEND;VALUE=DATE:20270927
+SUMMARY:Fazer: Gravar outubro
+DESCRIPTION:O domingo do mês. De manhã\, a mesa da cozinha. À tarde
+ \, flores e montagem.
+END:VEVENT
+BEGIN:VEVENT
+UID:g43@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270929
+DTEND;VALUE=DATE:20270930
+SUMMARY:Fazer: Aprovar os vídeos de outubro
+DESCRIPTION:Eu mostro no celular\, você fala o que muda.
+END:VEVENT
+BEGIN:VEVENT
+UID:g44@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:Fazer: Olhar os números juntos
+DESCRIPTION:2 em cada 10 fechando. É isso que a gente confere.
+END:VEVENT
+BEGIN:VEVENT
+UID:g45@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:Fazer: Gravar novembro
+DESCRIPTION:O domingo do mês. De manhã\, a mesa da cozinha. À tarde
+ \, flores e montagem.
+END:VEVENT
+BEGIN:VEVENT
+UID:g46@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:Fazer: Olhar os números juntos
+DESCRIPTION:8 pessoas chamando pra Kids em uma semana. É isso que a g
+ ente confere.
+END:VEVENT
+BEGIN:VEVENT
+UID:g47@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271103
+DTEND;VALUE=DATE:20271104
+SUMMARY:Fazer: Aprovar os vídeos de novembro
+DESCRIPTION:Eu mostro no celular\, você fala o que muda.
+END:VEVENT
+BEGIN:VEVENT
+UID:g48@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271128
+DTEND;VALUE=DATE:20271129
+SUMMARY:Fazer: Gravar dezembro
+DESCRIPTION:O domingo do mês. De manhã\, a mesa da cozinha. À tarde
+ \, flores e montagem.
+END:VEVENT
+BEGIN:VEVENT
+UID:g49@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271130
+DTEND;VALUE=DATE:20271201
+SUMMARY:Fazer: Olhar os números juntos
+DESCRIPTION:3 datas de 2028 fechadas. É isso que a gente confere.
+END:VEVENT
+BEGIN:VEVENT
+UID:g50@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271202
+SUMMARY:Fazer: Aprovar os vídeos de dezembro
+DESCRIPTION:Eu mostro no celular\, você fala o que muda.
+END:VEVENT
+BEGIN:VEVENT
+UID:g51@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271218
+DTEND;VALUE=DATE:20271219
+SUMMARY:Fazer: Olhar os números juntos
+DESCRIPTION:Toda cliente do ano recebeu o rabisco. É isso que a gente
+  confere.
+END:VEVENT
+BEGIN:VEVENT
+UID:a2027-01-05@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Story (Decor e Kids): O símbolo se montando
+DESCRIPTION:Só o desenho\, em silêncio\, e “11.01” na tela. Term
+ ina com: Ativa o lembrete no story.
+END:VEVENT
+BEGIN:VEVENT
+UID:a2027-01-07@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Story (Decor e Kids): Uma caixa fechada
+DESCRIPTION:Sua mão passa fita numa caixa. Na tela: “segunda eu abr
+ o”. Termina com: Ativa o lembrete no story.
+END:VEVENT
+BEGIN:VEVENT
+UID:a2027-01-09@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Story (Decor e Kids): A caneta riscando o arco
+DESCRIPTION:Quinze segundos de som de caneta. Na tela: “11.01”. Te
+ rmina com: Ativa o lembrete no story.
+END:VEVENT
+BEGIN:VEVENT
+UID:a2027-01-10@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Story (Decor e Kids): É amanhã
+DESCRIPTION:O salão pronto\, de luz apagada. A luz acende e corta. Te
+ rmina com: Ativa o lembrete no story.
+END:VEVENT
+BEGIN:VEVENT
+UID:filme@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270111T210000Z
+DTEND:20270111T213000Z
+SUMMARY:Postar (Decor): A festa já começou
+DESCRIPTION:Os áudios da cliente vão mudando tudo\, e você vai mont
+ ando assim mesmo. Termina com: Qual foi o pedido mais confuso que voc
+ ê já fez? Conta aqui.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:filmekids@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270111T220000Z
+DTEND:20270111T223000Z
+SUMMARY:Postar (Kids): A festa já começou\, versão Kids
+DESCRIPTION:O tema muda três vezes\, e o desenho vai virando outra co
+ isa. Termina com: Qual tema maluco o seu filho pediria? Escreve aqui.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:releitura1@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270113T210000Z
+DTEND:20270113T213000Z
+SUMMARY:Postar (Decor): Releitura: meio arco com flor
+DESCRIPTION:Você pega uma foto do Pinterest\, monta a sua versão e e
+ xplica o porquê de cada mudança. Termina com: Manda a sua referênci
+ a com a data e o lugar. Eu rabisco a versão que dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mesa@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270114T220000Z
+DTEND:20270114T223000Z
+SUMMARY:Postar (Kids): 1 mesa\, 5 festas
+DESCRIPTION:A mesma mesa vira cinco aniversários\, sem você falar na
+ da. Termina com: Me conta o número e a data da festa no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:simbolo@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270115T210000Z
+DTEND:20270115T213000Z
+SUMMARY:Postar (Decor): Um painel\, um arco e uma bola
+DESCRIPTION:Em casa\, com três peças de verdade\, você monta o sím
+ bolo novo e fala o nome da marca. Termina com: Se você fosse desenhar
+  a sua festa com três peças\, quais seriam?
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s1@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270118T210000Z
+DTEND:20270118T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 1: a data
+DESCRIPTION:Você marca o sábado a lápis e apaga. Depois marca de ca
+ neta. Termina com: Salva. Amanhã tem outra. Quer saber se o seu dia t
+ á livre? Me chama no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s2@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270119T210000Z
+DTEND:20270119T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 2: o que some
+DESCRIPTION:Dois orçamentos e um marca-texto. Você ensina o que proc
+ urar\, sem falar valor. Termina com: Salva. Amanhã tem outra. Tá com
+  um orçamento e ficou na dúvida? Me chama.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:soneca@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270119T220000Z
+DTEND:20270119T223000Z
+SUMMARY:Postar (Kids): Que horas começa festa de criança?
+DESCRIPTION:Você marca a festa pelo horário da soneca\, num relógio
+  de papel. Termina com: Que horas foi a do seu? Deu certo? Conta aqui.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s3@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270120T210000Z
+DTEND:20270120T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 3: o salão
+DESCRIPTION:Três perguntas escritas à mão\, pra pessoa tirar print 
+ e mandar pro salão. Termina com: Tira print e salva. Amanhã tem outr
+ a. Me conta qual salão você tá olhando.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s4@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270121T210000Z
+DTEND:20270121T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 4: a porta
+DESCRIPTION:Um painel lindo que não passa na porta. Você mede antes 
+ e mostra por quê. Termina com: Salva. Amanhã tem a última da semana
+ . Manda a foto do seu salão que eu te falo o que medir.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pecas@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270121T220000Z
+DTEND:20270121T223000Z
+SUMMARY:Postar (Kids): Adivinha o tema
+DESCRIPTION:Peça por peça na caixa\, até o tema aparecer. Termina c
+ om: Em qual peça você descobriu? E qual tema você quer ver no próx
+ imo?
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s5@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270122T210000Z
+DTEND:20270122T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 5: até quando muda
+DESCRIPTION:O desenho muda na frente da pessoa. Você ensina a combina
+ r o prazo da mudança. Termina com: Salva as cinco. Toda segunda tem u
+ ma nova. Quer o seu rabisco? Me chama com a data e o lugar.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-01-22@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-01-23@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:quinze@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270125T210000Z
+DTEND:20270125T213000Z
+SUMMARY:Postar (Decor): 15 anos: já tô atrasada?
+DESCRIPTION:A mãe da debutante manda o áudio desesperada. Você põe
+  tudo em ordem na mesa. Termina com: Me fala o mês da festa que eu te
+  digo por onde começar.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:voto@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270126T220000Z
+DTEND:20270126T223000Z
+SUMMARY:Postar (Kids): 1 ou 2? Festa de criança
+DESCRIPTION:Situação que divide família. Você lê e o povo vota. T
+ ermina com: Vota aí. E manda a próxima\, que eu julgo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:flor1@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270127T210000Z
+DTEND:20270127T213000Z
+SUMMARY:Postar (Decor): Antúrio: isso não é a flor
+DESCRIPTION:Enquanto monta o arranjo\, você conta o que quase ningué
+ m sabe sobre ele e onde ele funciona. Termina com: Qual flor você que
+ r que eu conte na próxima? Comenta o nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a2027-01-27@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:Story (Decor e Kids): Amanhã começa
+DESCRIPTION:A Bola na prateleira olha pra câmera. Na tela: “quinta\
+ , 19h”. Termina com: Ativa o lembrete no story.
+END:VEVENT
+BEGIN:VEVENT
+UID:nov1@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270128T220000Z
+DTEND:20270128T223000Z
+SUMMARY:Postar (Kids): Cadê a mãe? Ep. 1: O remendo
+DESCRIPTION:A Bola rasga na festa da Nina. A avó costura e guarda uma
+  coisa lá dentro. À noite\, a Nina percebe que falta alguém na foto
+ . Termina com: Procura na foto: onde tá a mãe da Nina? Segue\, que q
+ uinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casamento@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270129T210000Z
+DTEND:20270129T213000Z
+SUMMARY:Postar (Decor): O casamento perfeito: homens x mulheres
+DESCRIPTION:No papel só tem uma cadeira. O povo fala o que falta e vo
+ cê desenha tudo\, até o absurdo. Termina com: E no seu\, o que não 
+ pode faltar? A melhor resposta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-01-30@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-02-01d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270201T210000Z
+DTEND:20270201T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 6: a hora de montar
+DESCRIPTION:Você desenha a linha do dia: chegada\, montagem\, foto\, 
+ convidado. Termina com: Salva\, segunda tem outra. Tá com essa dúvid
+ a agora? Me chama no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-02-02k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270202T220000Z
+DTEND:20270202T223000Z
+SUMMARY:Postar (Kids): Quanto tempo antes começar?
+DESCRIPTION:Cartões coloridos em ordem na mesa: data\, lugar\, tema\,
+  bolo. Termina com: Como foi na festa do seu? Me conta.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-02-03d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270203T210000Z
+DTEND:20270203T213000Z
+SUMMARY:Postar (Decor): Releitura: mesa comprida com vela
+DESCRIPTION:Vela vai pro vidro\, e a fila diminui\, por causa do vento
+ . Termina com: Manda a sua referência com a data e o lugar. Eu rabisc
+ o a versão que dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-02-04k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270204T220000Z
+DTEND:20270204T223000Z
+SUMMARY:Postar (Kids): Cadê a mãe? Ep. 2: A vizinha
+DESCRIPTION:A vizinha vê a mesa de papelão que a Rosa fez e pede uma
+  igual. É a primeira encomenda. Termina com: Ela tem com o que fazer?
+  Conta aqui e segue\, que quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-02-05d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270205T210000Z
+DTEND:20270205T213000Z
+SUMMARY:Postar (Decor): O áudio mais confuso do mês
+DESCRIPTION:Você ouve um pedaço\, com autorização\, e desenha na h
+ ora. Termina com: Conta aqui embaixo. A melhor resposta vira rabisco n
+ o story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-02-05@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-02-06@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-02-08d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270208T210000Z
+DTEND:20270208T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 7: a parede do fundo
+DESCRIPTION:No rabisco\, você tira o extintor e a porta do banheiro d
+ e trás do bolo. Termina com: Salva\, segunda tem outra. Tá com essa 
+ dúvida agora? Me chama no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-02-09k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270209T220000Z
+DTEND:20270209T223000Z
+SUMMARY:Postar (Kids): A fantasia virou tema
+DESCRIPTION:Você abre a fantasia na mesa e tira dela as cores da fest
+ a. Termina com: Me conta o tema e a data no WhatsApp. Eu rabisco.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-02-10d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270210T210000Z
+DTEND:20270210T213000Z
+SUMMARY:Postar (Decor): Girassol: ele acompanha mesmo o sol?
+DESCRIPTION:Você monta um vaso baixo e conta por que ele pesa e pede 
+ vaso firme. Termina com: Qual flor eu conto na próxima? Comenta o nom
+ e.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-02-11k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270211T220000Z
+DTEND:20270211T223000Z
+SUMMARY:Postar (Kids): Cadê a mãe? Ep. 3: Três lençóis
+DESCRIPTION:Não tem painel. Tem lençol\, varal e a flor do quintal. 
+ Fica lindo. Termina com: De quem era o lençol bordado? Conta aqui e s
+ egue\, que quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-02-13@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-02-15d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270215T210000Z
+DTEND:20270215T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 8: a tomada
+DESCRIPTION:Você marca no desenho onde liga cada coisa. Termina com: 
+ Salva\, segunda tem outra. Tá com essa dúvida agora? Me chama no Wha
+ tsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-02-16k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270216T220000Z
+DTEND:20270216T223000Z
+SUMMARY:Postar (Kids): A festa perfeita: pais x mães
+DESCRIPTION:Na prancheta\, primeiro as mães\, depois os pais. No fim\
+ , a festa dos dois. Termina com: Conta aqui embaixo. A melhor resposta
+  vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-02-17d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270217T210000Z
+DTEND:20270217T213000Z
+SUMMARY:Postar (Decor): Releitura: altar com pampas
+DESCRIPTION:Ela vai só pro fundo\, longe da mesa\, por causa do bolo.
+  Termina com: Manda a sua referência com a data e o lugar. Eu rabisco
+  a versão que dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-02-18k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270218T220000Z
+DTEND:20270218T223000Z
+SUMMARY:Postar (Kids): Cadê a mãe? Ep. 4: A chuva
+DESCRIPTION:Chove em cima da festa. A Rosa muda tudo pra garagem\, e f
+ ica melhor do que era. Termina com: Quem apagou a luz? Conta aqui e se
+ gue\, que quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-02-19d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270219T210000Z
+DTEND:20270219T213000Z
+SUMMARY:Postar (Decor): Cada um desenha a sua
+DESCRIPTION:Os desenhos viram de uma vez\, e você junta os dois num s
+ ó. Termina com: Conta aqui embaixo. A melhor resposta vira rabisco no
+  story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-02-19@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-02-20@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-02-22d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270222T210000Z
+DTEND:20270222T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 9: quem desmonta
+DESCRIPTION:Você escreve o horário da saída do lado do da chegada. 
+ Termina com: Salva\, segunda tem outra. Tá com essa dúvida agora? Me
+  chama no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-02-23k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270223T220000Z
+DTEND:20270223T223000Z
+SUMMARY:Postar (Kids): Adivinha o tema: jardim
+DESCRIPTION:Peça por peça na caixa\, até aparecer. Termina com: Em 
+ qual peça você acertou? E qual tema eu faço no próximo?
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-02-24d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270224T210000Z
+DTEND:20270224T213000Z
+SUMMARY:Postar (Decor): Hortênsia: a cor vem da terra
+DESCRIPTION:A acidez da terra muda a cor. Você mostra que ela tem sed
+ e e murcha rápido fora da água. Termina com: Qual flor eu conto na p
+ róxima? Comenta o nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-02-25k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270225T220000Z
+DTEND:20270225T223000Z
+SUMMARY:Postar (Kids): Cadê a mãe? Ep. 5: Seis velas\, uma só
+DESCRIPTION:A Rosa trabalhou o dia todo. À meia-noite\, na cozinha\, 
+ tem um bolinho e um balão que sobrou. Termina com: O que a Nina escre
+ veu atrás da foto? Conta aqui e segue\, que quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-02-27@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-01d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270301T210000Z
+DTEND:20270301T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 10: a foto que mostraram
+DESCRIPTION:Duas fotos da mesma mesa: uma do fotógrafo\, outra do seu
+  celular. Termina com: Salva\, segunda tem outra. Tá com essa dúvida
+  agora? Me chama no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-02k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270302T220000Z
+DTEND:20270302T223000Z
+SUMMARY:Postar (Kids): Festa de 1 ano: pra quem é?
+DESCRIPTION:Você separa os objetos em duas caixas. Termina com: Como 
+ foi na festa do seu? Me conta.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-03d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270303T210000Z
+DTEND:20270303T213000Z
+SUMMARY:Postar (Decor): Releitura: painel redondo
+DESCRIPTION:O balão vai de um lado só\, por causa da porta. Termina 
+ com: Manda a sua referência com a data e o lugar. Eu rabisco a versã
+ o que dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-04k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270304T220000Z
+DTEND:20270304T223000Z
+SUMMARY:Postar (Kids): Cadê a mãe? Ep. 6: A caixa de fotos
+DESCRIPTION:A Nina faz 10 anos e espalha as fotos no chão. Em nenhuma
+  tem a mãe. Termina com: Será que a mãe se esconde? Conta aqui e se
+ gue\, que quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-05d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270305T210000Z
+DTEND:20270305T213000Z
+SUMMARY:Postar (Decor): Do rabisco à festa
+DESCRIPTION:O papel antigo encaixa na foto da festa pronta. Termina co
+ m: Conta aqui embaixo. A melhor resposta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-03-05@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-03-06@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-08d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270308T210000Z
+DTEND:20270308T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 11: a avaliação
+DESCRIPTION:Você mostra como ler: reclamaram do quê\, e o que a pess
+ oa respondeu. Termina com: Salva\, segunda tem outra. Tá com essa dú
+ vida agora? Me chama no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-09k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270309T220000Z
+DTEND:20270309T223000Z
+SUMMARY:Postar (Kids): 1 ou 2? Lembrancinha
+DESCRIPTION:Você lê\, o povo vota. Termina com: Vota aí e manda a p
+ róxima\, que eu julgo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-10d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270310T210000Z
+DTEND:20270310T213000Z
+SUMMARY:Postar (Decor): Mosquitinho: o que não morre
+DESCRIPTION:Você faz um maço\, pendura de cabeça pra baixo e mostra
+  um já seco. Termina com: Qual flor eu conto na próxima? Comenta o n
+ ome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-11k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270311T220000Z
+DTEND:20270311T223000Z
+SUMMARY:Postar (Kids): Cadê a mãe? Ep. 7: A fotógrafa
+DESCRIPTION:A Nina passa a festa correndo atrás da mãe com a câmera
+ . Só sai borrão e bandeja. Termina com: O que tem em todas as fotos?
+  Conta aqui e segue\, que quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-03-13@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-15d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270315T210000Z
+DTEND:20270315T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 12: as duas vias
+DESCRIPTION:Dois contratos na mesa\, um vai pra pasta da cliente. Term
+ ina com: Salva\, segunda tem outra. Tá com essa dúvida agora? Me cha
+ ma no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-16k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270316T220000Z
+DTEND:20270316T223000Z
+SUMMARY:Postar (Kids): Uma caixa de papelão\, três usos
+DESCRIPTION:Vira castelo\, forno de pizza e carro na mesma mesa. Termi
+ na com: Me conta o tema e a data no WhatsApp. Eu rabisco.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-17d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270317T210000Z
+DTEND:20270317T213000Z
+SUMMARY:Postar (Decor): Releitura: branco e verde
+DESCRIPTION:Entra um tom de palha\, por causa da parede branca. Termin
+ a com: Manda a sua referência com a data e o lugar. Eu rabisco a vers
+ ão que dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-18k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270318T220000Z
+DTEND:20270318T223000Z
+SUMMARY:Postar (Kids): Cadê a mãe? Ep. 8: A porta
+DESCRIPTION:O painel do casamento não passa na porta. A Nina corta no
+  papel antes de cortar de verdade. Termina com: Quem ensinou ela a des
+ enhar? Conta aqui e segue\, que quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-19d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270319T210000Z
+DTEND:20270319T213000Z
+SUMMARY:Postar (Decor): A cliente conta
+DESCRIPTION:A cliente conta como foi\, sem texto decorado\, e você s
+ ó escuta. Termina com: Conta aqui embaixo. A melhor resposta vira rab
+ isco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-03-19@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270320
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-03-20@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-22d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270322T210000Z
+DTEND:20270322T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 13: quem vai no dia
+DESCRIPTION:Você escreve os nomes de quem trabalha com você na festa
+ . Termina com: Salva\, segunda tem outra. Tá com essa dúvida agora? 
+ Me chama no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-23k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270323T220000Z
+DTEND:20270323T223000Z
+SUMMARY:Postar (Kids): Páscoa com o que tem em casa
+DESCRIPTION:Uma mesa pequena montada em quinze segundos. Termina com: 
+ Me conta o tema e a data no WhatsApp. Eu rabisco.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-24d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270324T210000Z
+DTEND:20270324T213000Z
+SUMMARY:Postar (Decor): Lírio: tira esse pozinho
+DESCRIPTION:Você tira o pólen com papel e explica por que ele vai lo
+ nge da noiva. Termina com: Qual flor eu conto na próxima? Comenta o n
+ ome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-25k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270325T220000Z
+DTEND:20270325T223000Z
+SUMMARY:Postar (Kids): Cadê a mãe? Ep. 9: A cadeira da avó
+DESCRIPTION:A festa é da avó. Ela não pode levantar nem pra pegar c
+ afé\, e quase não aguenta. Termina com: O que ela cochichou pra Bola
+ ? Conta aqui e segue\, que quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-03-27@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-29d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270329T210000Z
+DTEND:20270329T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 14: a visita na hora certa
+DESCRIPTION:Duas fotos do mesmo canto: com sol e com lâmpada. Termina
+  com: Salva\, segunda tem outra. Tá com essa dúvida agora? Me chama 
+ no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-30k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270330T220000Z
+DTEND:20270330T223000Z
+SUMMARY:Postar (Kids): Em casa ou no salão?
+DESCRIPTION:Fita no chão da sala marcando a mesa e a corrida. Termina
+  com: Como foi na festa do seu? Me conta.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-03-31d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270331T210000Z
+DTEND:20270331T213000Z
+SUMMARY:Postar (Decor): Releitura: 15 anos com céu de estrela
+DESCRIPTION:Sai a luz\, entra tecido escuro\, por causa do sol. Termin
+ a com: Manda a sua referência com a data e o lugar. Eu rabisco a vers
+ ão que dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-01k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270401T220000Z
+DTEND:20270401T223000Z
+SUMMARY:Postar (Kids): Cadê a mãe? Ep. 10: O desenho
+DESCRIPTION:Um cliente cancela\, e a Rosa pensa em parar. A Nina entre
+ ga um desenho: uma oficina com o nome da mãe. Termina com: Qual é o 
+ nome na porta? Conta aqui e segue\, que quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-04-02@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-04-03@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-05d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270405T210000Z
+DTEND:20270405T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 15: o que dá pra usar duas ve
+ zes
+DESCRIPTION:Você puxa uma seta do altar pra mesa do bolo. Termina com
+ : Salva\, segunda tem outra. Tá com essa dúvida agora? Me chama no W
+ hatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-06k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270406T220000Z
+DTEND:20270406T223000Z
+SUMMARY:Postar (Kids): O que ele pediu x o que eu entendi
+DESCRIPTION:Você desenha o que entendeu e depois monta. Termina com: 
+ E o seu\, já pediu o quê? Escreve aqui.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-07d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270407T210000Z
+DTEND:20270407T213000Z
+SUMMARY:Postar (Decor): Astromélia: a que mais dura
+DESCRIPTION:Você monta um vaso e mostra a mesma flor uma semana depoi
+ s. Termina com: Qual flor eu conto na próxima? Comenta o nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-08k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270408T220000Z
+DTEND:20270408T223000Z
+SUMMARY:Postar (Kids): Cadê a mãe? Ep. 11: O segredo da Nina
+DESCRIPTION:Quase 15. A Nina não quer festa. Quer outra coisa\, e só
+  conta pra avó. Termina com: O que ela quer no lugar? Conta aqui e se
+ gue\, que quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-09d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270409T210000Z
+DTEND:20270409T213000Z
+SUMMARY:Postar (Decor): A mesma família\, outra festa
+DESCRIPTION:As duas festas lado a lado\, com autorização. Termina co
+ m: Conta aqui embaixo. A melhor resposta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-04-10@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-12d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270412T210000Z
+DTEND:20270412T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 16: pra onde vai a flor
+DESCRIPTION:Você separa o que dá pra levar pra casa e o que não agu
+ enta. Termina com: Salva\, segunda tem outra. Tá com essa dúvida ago
+ ra? Me chama no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-13k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270413T220000Z
+DTEND:20270413T223000Z
+SUMMARY:Postar (Kids): Como fazer o povo confirmar
+DESCRIPTION:Você escreve a mensagem na tela\, pronta pra copiar. Term
+ ina com: Como foi na festa do seu? Me conta.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-14d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270414T210000Z
+DTEND:20270414T213000Z
+SUMMARY:Postar (Decor): Releitura: casamento no quintal
+DESCRIPTION:O arco faz o papel da árvore\, por causa do espaço. Term
+ ina com: Manda a sua referência com a data e o lugar. Eu rabisco a ve
+ rsão que dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-15k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270415T220000Z
+DTEND:20270415T223000Z
+SUMMARY:Postar (Kids): Cadê a mãe? Ep. 12: A Bola sumiu
+DESCRIPTION:A oficina inteira de pernas pro ar. A Bola não tá em lug
+ ar nenhum. Termina com: Com quem ela tá? Conta aqui e segue\, que qui
+ nta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-04-16@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-04-17@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-19d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270419T210000Z
+DTEND:20270419T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 17: o bolo e a mesa
+DESCRIPTION:Você desenha o mesmo bolo em duas mesas. Termina com: Sal
+ va\, segunda tem outra. Tá com essa dúvida agora? Me chama no WhatsA
+ pp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-20k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270420T220000Z
+DTEND:20270420T223000Z
+SUMMARY:Postar (Kids): O mesmo tema com 1 e com 6 anos
+DESCRIPTION:A mesma mesa\, uma fofa e uma de menino grande. Termina co
+ m: Me conta o tema e a data no WhatsApp. Eu rabisco.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-21d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270421T210000Z
+DTEND:20270421T213000Z
+SUMMARY:Postar (Decor): Crisântemo: a injustiçada
+DESCRIPTION:Você põe ele numa mesa colorida e muda a cara dele. Term
+ ina com: Qual flor eu conto na próxima? Comenta o nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-22k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270422T220000Z
+DTEND:20270422T223000Z
+SUMMARY:Postar (Kids): Cadê a mãe? Ep. 13: O remendo abre
+DESCRIPTION:Dentro tem uma foto: a Rosa pequena no colo da avó. Atrá
+ s\, um recado: “procura as mãos”. Termina com: Você vai olhar as
+  fotos de novo? Conta aqui e segue\, que quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-23d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270423T210000Z
+DTEND:20270423T213000Z
+SUMMARY:Postar (Decor): Quem me indicou
+DESCRIPTION:Você agradece e mostra o que foi montado. Termina com: Co
+ nta aqui embaixo. A melhor resposta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-04-24@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-26d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270426T210000Z
+DTEND:20270426T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 18: a cadeira do salão
+DESCRIPTION:Você pinta no papel uma paleta que aceita a cadeira. Term
+ ina com: Salva\, segunda tem outra. Tá com essa dúvida agora? Me cha
+ ma no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-27k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270427T220000Z
+DTEND:20270427T223000Z
+SUMMARY:Postar (Kids): Adivinha o tema: fundo do mar
+DESCRIPTION:Peça por peça\, até aparecer. Termina com: Em qual peç
+ a você acertou? E qual tema eu faço no próximo?
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-28d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270428T210000Z
+DTEND:20270428T213000Z
+SUMMARY:Postar (Decor): Releitura: parede de flor
+DESCRIPTION:As flores vão pra onde o rosto fica\, por causa da foto. 
+ Termina com: Manda a sua referência com a data e o lugar. Eu rabisco 
+ a versão que dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-04-29k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270429T220000Z
+DTEND:20270429T223000Z
+SUMMARY:Postar (Kids): Cadê a mãe? Ep. 14: A festa ao contrário
+DESCRIPTION:A rua inteira monta uma festa escondida\, igual ao desenho
+  de cinco anos atrás. É pra Rosa. Termina com: Ela vai chegar a temp
+ o? Conta aqui e segue\, que quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-04-30@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-05-01@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-03d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270503T210000Z
+DTEND:20270503T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 19: a mãe na foto
+DESCRIPTION:Você escreve no roteiro do dia: “16h10\, foto com a mã
+ e”. Termina com: Salva\, segunda tem outra. Tá com essa dúvida ago
+ ra? Me chama no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-04k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270504T220000Z
+DTEND:20270504T223000Z
+SUMMARY:Postar (Kids): Põe o celular no timer
+DESCRIPTION:Você apoia o celular no bolo\, corre e entra na foto. Ter
+ mina com: Conta aqui embaixo. A melhor resposta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-05d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270505T210000Z
+DTEND:20270505T213000Z
+SUMMARY:Postar (Decor): Rosa: isso não é espinho
+DESCRIPTION:O nome é acúleo\, e sai fácil com o dedo. Você limpa a
+  haste e monta. Termina com: Qual flor eu conto na próxima? Comenta o
+  nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-06k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270506T220000Z
+DTEND:20270506T223000Z
+SUMMARY:Postar (Kids): Cadê a mãe? Ep. 15: A foto
+DESCRIPTION:O timer tá correndo. A Rosa vai ajeitar um balão\, e a N
+ ina puxa ela pra dentro da foto. Termina com: Domingo é dia delas. Ca
+ dê a sua foto com a sua mãe? Conta aqui.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-07d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270507T210000Z
+DTEND:20270507T213000Z
+SUMMARY:Postar (Decor): Procura as mãos
+DESCRIPTION:Fotos de festa em que só a mão da mãe aparece. A últim
+ a é com ela inteira. Termina com: Conta aqui embaixo. A melhor respos
+ ta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-05-08@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-10d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270510T210000Z
+DTEND:20270510T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 20: o atraso
+DESCRIPTION:Você risca no papel o que some primeiro: a foto da mesa i
+ ntacta. Termina com: Salva\, segunda tem outra. Tá com essa dúvida a
+ gora? Me chama no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-11k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270511T220000Z
+DTEND:20270511T223000Z
+SUMMARY:Postar (Kids): Tem bebê de colo na festa?
+DESCRIPTION:Você desenha um canto quieto perto da mesa. Termina com: 
+ Como foi na festa do seu? Me conta.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-12d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270512T210000Z
+DTEND:20270512T213000Z
+SUMMARY:Postar (Decor): Releitura: café da manhã em família
+DESCRIPTION:Sai o arranjo alto\, por causa da conversa. Termina com: M
+ anda a sua referência com a data e o lugar. Eu rabisco a versão que 
+ dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-13k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270513T220000Z
+DTEND:20270513T223000Z
+SUMMARY:Postar (Kids): Vocês escolhem
+DESCRIPTION:Três personagens novos na tela\, e o povo vota. Termina c
+ om: Marca quem assiste com você.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-05-14@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270515
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-05-15@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-17d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270517T210000Z
+DTEND:20270517T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 21: o vento
+DESCRIPTION:Você acende uma vela na janela aberta e outra dentro do v
+ idro. Termina com: Salva\, segunda tem outra. Tá com essa dúvida ago
+ ra? Me chama no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-18k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270518T220000Z
+DTEND:20270518T223000Z
+SUMMARY:Postar (Kids): Dois irmãos\, uma festa
+DESCRIPTION:A mesa dividida no meio\, e o meio é a melhor parte. Term
+ ina com: Me conta o tema e a data no WhatsApp. Eu rabisco.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-19d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270519T210000Z
+DTEND:20270519T213000Z
+SUMMARY:Postar (Decor): Cravo: a flor de quem cuida
+DESCRIPTION:Dura muito e fica rica quando vem em bola. Você faz uma. 
+ Termina com: Qual flor eu conto na próxima? Comenta o nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-20k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270520T220000Z
+DTEND:20270520T223000Z
+SUMMARY:Postar (Kids): As mãos que vocês acharam
+DESCRIPTION:Os melhores comentários de quem achou a mão da mãe. Ter
+ mina com: Marca quem assiste com você.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-21d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270521T210000Z
+DTEND:20270521T213000Z
+SUMMARY:Postar (Decor): Ela vendo pela primeira vez
+DESCRIPTION:A cliente entra no salão\, com autorização\, e você fi
+ ca atrás da câmera. Termina com: Conta aqui embaixo. A melhor respos
+ ta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-05-22@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-24d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270524T210000Z
+DTEND:20270524T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 22: se chover
+DESCRIPTION:Você desenha o plano B do lado do plano A. Termina com: S
+ alva\, segunda tem outra. Tá com essa dúvida agora? Me chama no What
+ sApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-25k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270525T220000Z
+DTEND:20270525T223000Z
+SUMMARY:Postar (Kids): 1 ou 2? O parabéns
+DESCRIPTION:Você lê\, o povo vota. Termina com: Vota aí e manda a p
+ róxima\, que eu julgo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-26d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270526T210000Z
+DTEND:20270526T213000Z
+SUMMARY:Postar (Decor): Releitura: arraial chique
+DESCRIPTION:Entra chita e palha\, por causa do teto baixo. Termina com
+ : Manda a sua referência com a data e o lugar. Eu rabisco a versão q
+ ue dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-27k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270527T220000Z
+DTEND:20270527T223000Z
+SUMMARY:Postar (Kids): Vem aí: Um pai\, uma festa
+DESCRIPTION:Trinta segundos da nova história. Termina com: Marca quem
+  assiste com você.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-05-28@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270529
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-05-29@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270530
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-05-31d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270531T210000Z
+DTEND:20270531T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 23: o sol das cinco
+DESCRIPTION:Você desenha a mesa e gira até a sombra ajudar. Termina 
+ com: Salva\, segunda tem outra. Tá com essa dúvida agora? Me chama n
+ o WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-01k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270601T220000Z
+DTEND:20270601T223000Z
+SUMMARY:Postar (Kids): Festa junina pequenininha
+DESCRIPTION:Uma mesa de caixote com chita. Termina com: Me conta o tem
+ a e a data no WhatsApp. Eu rabisco.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-02d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270602T210000Z
+DTEND:20270602T213000Z
+SUMMARY:Postar (Decor): Copo-de-leite: cuidado com criança
+DESCRIPTION:A planta é tóxica se morder. Você mostra onde ela pode 
+ ir. Termina com: Qual flor eu conto na próxima? Comenta o nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-03k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270603T220000Z
+DTEND:20270603T223000Z
+SUMMARY:Postar (Kids): Um pai\, uma festa Ep. 1: Eu faço
+DESCRIPTION:O Theo pede uma festa. O pai diz que faz e não sabe por o
+ nde começar. Termina com: Ele vai pedir ajuda? Conta aqui e segue\, q
+ ue quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-04d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270604T210000Z
+DTEND:20270604T213000Z
+SUMMARY:Postar (Decor): Três pessoas\, uma mesa
+DESCRIPTION:Fotógrafo\, cerimonial e você em volta da mesma mesa. Te
+ rmina com: Conta aqui embaixo. A melhor resposta vira rabisco no story
+ .
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-06-05@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270606
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-07d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270607T210000Z
+DTEND:20270607T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 24: todo mundo se falou?
+DESCRIPTION:Três nomes no papel e as linhas ligando. Termina com: Sal
+ va\, segunda tem outra. Tá com essa dúvida agora? Me chama no WhatsA
+ pp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-08k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270608T220000Z
+DTEND:20270608T223000Z
+SUMMARY:Postar (Kids): Balão no sol
+DESCRIPTION:Um balão no sol e outro na sombra\, lado a lado. Termina 
+ com: Como foi na festa do seu? Me conta.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-09d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270609T210000Z
+DTEND:20270609T213000Z
+SUMMARY:Postar (Decor): Releitura: mesa pra dois
+DESCRIPTION:Três coisas só\, por causa do tamanho da mesa. Termina c
+ om: Manda a sua referência com a data e o lugar. Eu rabisco a versão
+  que dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-10k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270610T220000Z
+DTEND:20270610T223000Z
+SUMMARY:Postar (Kids): Um pai\, uma festa Ep. 2: O tutorial
+DESCRIPTION:O vídeo dura três minutos. Já são quatro da manhã. Te
+ rmina com: O que é aquilo na parede? Conta aqui e segue\, que quinta 
+ tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-06-11@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270611
+DTEND;VALUE=DATE:20270612
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-06-12@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-14d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270614T210000Z
+DTEND:20270614T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 25: a mesa do DJ
+DESCRIPTION:Você desenha o DJ no salão e tudo muda de lugar. Termina
+  com: Salva\, segunda tem outra. Tá com essa dúvida agora? Me chama 
+ no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-15k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270615T220000Z
+DTEND:20270615T223000Z
+SUMMARY:Postar (Kids): Adivinha o tema: fazendinha
+DESCRIPTION:Peça por peça\, até aparecer. Termina com: Em qual peç
+ a você acertou? E qual tema eu faço no próximo?
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-16d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270616T210000Z
+DTEND:20270616T213000Z
+SUMMARY:Postar (Decor): Lisianto: parece rosa e não é
+DESCRIPTION:Não tem acúleo e é mais leve. Você põe as duas juntas
+ . Termina com: Qual flor eu conto na próxima? Comenta o nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-17k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270617T220000Z
+DTEND:20270617T223000Z
+SUMMARY:Postar (Kids): Um pai\, uma festa Ep. 3: Fita crepe
+DESCRIPTION:O arco cai\, o arco sobe\, o arco cai. O Theo bate palma t
+ oda vez. Termina com: Quem mora no apartamento de cima? Conta aqui e s
+ egue\, que quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-18d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270618T210000Z
+DTEND:20270618T213000Z
+SUMMARY:Postar (Decor): O que o fotógrafo vê
+DESCRIPTION:O fotógrafo aponta\, você muda na hora. Termina com: Con
+ ta aqui embaixo. A melhor resposta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-06-19@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-21d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270621T210000Z
+DTEND:20270621T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 26: a pista
+DESCRIPTION:Fita no chão de casa marcando dois metros. Termina com: S
+ alva\, segunda tem outra. Tá com essa dúvida agora? Me chama no What
+ sApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-22k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270622T220000Z
+DTEND:20270622T223000Z
+SUMMARY:Postar (Kids): O tema que ninguém conhece
+DESCRIPTION:Você leva a sério e monta. Termina com: E o seu\, já pe
+ diu o quê? Escreve aqui.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-23d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270623T210000Z
+DTEND:20270623T213000Z
+SUMMARY:Postar (Decor): Releitura: flor no teto
+DESCRIPTION:Vira estrutura de chão\, porque o salão não deixa prend
+ er. Termina com: Manda a sua referência com a data e o lugar. Eu rabi
+ sco a versão que dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-24k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270624T220000Z
+DTEND:20270624T223000Z
+SUMMARY:Postar (Kids): Um pai\, uma festa Ep. 4: A Bola chega
+DESCRIPTION:A Nina bate na porta com uma caixa e um conselho. Termina 
+ com: O que ela pediu em troca? Conta aqui e segue\, que quinta tem o p
+ róximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-06-25@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270626
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-06-26@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270626
+DTEND;VALUE=DATE:20270627
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-28d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270628T210000Z
+DTEND:20270628T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 27: o caminho do garçom
+DESCRIPTION:Você passa com uma bandeja entre duas cadeiras. Termina c
+ om: Salva\, segunda tem outra. Tá com essa dúvida agora? Me chama no
+  WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-29k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270629T220000Z
+DTEND:20270629T223000Z
+SUMMARY:Postar (Kids): Aniversário nas férias
+DESCRIPTION:Você mostra três datas no calendário. Termina com: Como
+  foi na festa do seu? Me conta.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-06-30d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270630T210000Z
+DTEND:20270630T213000Z
+SUMMARY:Postar (Decor): Tulipa: ela cresce no vaso
+DESCRIPTION:Você filma o mesmo vaso de manhã e à noite. Termina com
+ : Qual flor eu conto na próxima? Comenta o nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-01k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270701T220000Z
+DTEND:20270701T223000Z
+SUMMARY:Postar (Kids): Um pai\, uma festa Ep. 5: O bolo torto
+DESCRIPTION:O bolo sai torto. Ele vira um vulcão\, de propósito. Ter
+ mina com: O Theo vai perceber? Conta aqui e segue\, que quinta tem o p
+ róximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-02d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270702T210000Z
+DTEND:20270702T213000Z
+SUMMARY:Postar (Decor): Os três que mais deram conversa
+DESCRIPTION:Três rabiscos na mesa e o porquê de cada um. Termina com
+ : Conta aqui embaixo. A melhor resposta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-07-03@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270704
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-05d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270705T210000Z
+DTEND:20270705T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 28: pouca gente\, salão grand
+ e
+DESCRIPTION:Você fecha o espaço no papel com painel e luz. Termina c
+ om: Salva\, segunda tem outra. Tá com essa dúvida agora? Me chama no
+  WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-06k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270706T220000Z
+DTEND:20270706T223000Z
+SUMMARY:Postar (Kids): Festa do pijama
+DESCRIPTION:A sala vira acampamento de travesseiro. Termina com: Me co
+ nta o tema e a data no WhatsApp. Eu rabisco.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-07d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270707T210000Z
+DTEND:20270707T213000Z
+SUMMARY:Postar (Decor): Releitura: casamento no inverno
+DESCRIPTION:O quente vem do tecido e da vela\, por causa do calor. Ter
+ mina com: Manda a sua referência com a data e o lugar. Eu rabisco a v
+ ersão que dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-08k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270708T220000Z
+DTEND:20270708T223000Z
+SUMMARY:Postar (Kids): Um pai\, uma festa Ep. 6: O convite
+DESCRIPTION:Ele escreve quinze convites à mão. Erra o próprio telef
+ one. Termina com: Quem vai conseguir confirmar? Conta aqui e segue\, q
+ ue quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-07-09@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270709
+DTEND;VALUE=DATE:20270710
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-07-10@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270711
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-12d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270712T210000Z
+DTEND:20270712T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 29: o teto alto
+DESCRIPTION:O mesmo vaso na mesa baixa e num pé alto. Termina com: Sa
+ lva\, segunda tem outra. Tá com essa dúvida agora? Me chama no Whats
+ App.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-13k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270713T220000Z
+DTEND:20270713T223000Z
+SUMMARY:Postar (Kids): Outubro lota primeiro
+DESCRIPTION:O calendário de outubro com os sábados enchendo. Termina
+  com: Como foi na festa do seu? Me conta.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-14d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270714T210000Z
+DTEND:20270714T213000Z
+SUMMARY:Postar (Decor): Gérbera: pouca água
+DESCRIPTION:Dois dedos de água bastam. Você mostra o caule que entor
+ ta. Termina com: Qual flor eu conto na próxima? Comenta o nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-15k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270715T220000Z
+DTEND:20270715T223000Z
+SUMMARY:Postar (Kids): Um pai\, uma festa Ep. 7: O pedido
+DESCRIPTION:O Theo não quer presente. Quer que o pai fique até o fim
+ . Termina com: O pai trabalha no sábado? Conta aqui e segue\, que qui
+ nta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-16d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270716T210000Z
+DTEND:20270716T213000Z
+SUMMARY:Postar (Decor): 15 anos em 2028
+DESCRIPTION:Os papéis em ordem\, com os meses do lado. Termina com: C
+ onta aqui embaixo. A melhor resposta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-07-17@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-19d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270719T210000Z
+DTEND:20270719T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 30: a toalha curta
+DESCRIPTION:Você mede e mostra o que aparece embaixo. Termina com: Sa
+ lva\, segunda tem outra. Tá com essa dúvida agora? Me chama no Whats
+ App.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-20k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270720T220000Z
+DTEND:20270720T223000Z
+SUMMARY:Postar (Kids): Adivinha o tema: floresta
+DESCRIPTION:Peça por peça\, até aparecer. Termina com: Em qual peç
+ a você acertou? E qual tema eu faço no próximo?
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-21d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270721T210000Z
+DTEND:20270721T213000Z
+SUMMARY:Postar (Decor): Releitura: bodas de ouro
+DESCRIPTION:O dourado fica só na louça\, por causa da luz amarela. T
+ ermina com: Manda a sua referência com a data e o lugar. Eu rabisco a
+  versão que dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-22k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270722T220000Z
+DTEND:20270722T223000Z
+SUMMARY:Postar (Kids): Um pai\, uma festa Ep. 8: A cozinha cheia
+DESCRIPTION:Os vizinhos entram um por um\, com panela e palpite. Termi
+ na com: Quem trouxe a chave? Conta aqui e segue\, que quinta tem o pr
+ óximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-07-23@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270724
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-07-24@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270724
+DTEND;VALUE=DATE:20270725
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-26d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270726T210000Z
+DTEND:20270726T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 31: a mesa dos pais
+DESCRIPTION:Você muda a mesa deles de lugar no desenho e explica. Ter
+ mina com: Salva\, segunda tem outra. Tá com essa dúvida agora? Me ch
+ ama no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-27k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270727T220000Z
+DTEND:20270727T223000Z
+SUMMARY:Postar (Kids): A lista que não para
+DESCRIPTION:A lista de papel desenrola até o chão. Termina com: E o 
+ seu\, já pediu o quê? Escreve aqui.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-28d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270728T210000Z
+DTEND:20270728T213000Z
+SUMMARY:Postar (Decor): Eucalipto: o cheiro da festa
+DESCRIPTION:Você usa a folha pra encher espaço e deixa secar. Termin
+ a com: Qual flor eu conto na próxima? Comenta o nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-07-29k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270729T220000Z
+DTEND:20270729T223000Z
+SUMMARY:Postar (Kids): Um pai\, uma festa Ep. 9: A véspera
+DESCRIPTION:Tá tudo pronto e tudo torto. O pai senta no chão e respi
+ ra. Termina com: O que tá escrito na mão dele? Conta aqui e segue\, 
+ que quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-07-31@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-02d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270802T210000Z
+DTEND:20270802T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 32: empresa: a logo
+DESCRIPTION:Você apaga a logo de quatro lugares e deixa em um. Termin
+ a com: Salva\, segunda tem outra. Tá com essa dúvida agora? Me chama
+  no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-03k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270803T220000Z
+DTEND:20270803T223000Z
+SUMMARY:Postar (Kids): O arco que o pai fez
+DESCRIPTION:Ele faz sozinho\, e você só conserta o que precisa. Term
+ ina com: Conta aqui embaixo. A melhor resposta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-04d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270804T210000Z
+DTEND:20270804T213000Z
+SUMMARY:Postar (Decor): Releitura: festa da firma
+DESCRIPTION:A logo sai do painel\, por causa da foto. Termina com: Man
+ da a sua referência com a data e o lugar. Eu rabisco a versão que d
+ á pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-05k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270805T220000Z
+DTEND:20270805T223000Z
+SUMMARY:Postar (Kids): Um pai\, uma festa Ep. 10: A festa mais torta d
+ o mundo
+DESCRIPTION:Nada tá reto. O Theo não quer que mude nada. Termina com
+ : O que o seu pai já fez torto e você amou? Conta aqui.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-08-06@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270807
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-08-07@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270807
+DTEND;VALUE=DATE:20270808
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-09d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270809T210000Z
+DTEND:20270809T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 33: empresa: quem aprova
+DESCRIPTION:Você escreve um nome só no alto da folha. Termina com: S
+ alva\, segunda tem outra. Tá com essa dúvida agora? Me chama no What
+ sApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-10k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270810T220000Z
+DTEND:20270810T223000Z
+SUMMARY:Postar (Kids): Bolo comprado\, mesa feita
+DESCRIPTION:Você tira da embalagem e monta em volta. Termina com: Me 
+ conta o tema e a data no WhatsApp. Eu rabisco.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-11d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270811T210000Z
+DTEND:20270811T213000Z
+SUMMARY:Postar (Decor): Orquídea: a baunilha é parente
+DESCRIPTION:Você mostra por que ela funciona sozinha\, sem mais nada 
+ do lado. Termina com: Qual flor eu conto na próxima? Comenta o nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-12k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270812T220000Z
+DTEND:20270812T223000Z
+SUMMARY:Postar (Kids): Vem aí: O menino da janela
+DESCRIPTION:Trinta segundos da nova história. Termina com: Marca quem
+  assiste com você.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-13d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270813T210000Z
+DTEND:20270813T213000Z
+SUMMARY:Postar (Decor): A festa da firma perfeita: chefe x equipe
+DESCRIPTION:Na prancheta\, primeiro o chefe\, depois a equipe. No fim\
+ , a dos dois. Termina com: Conta aqui embaixo. A melhor resposta vira 
+ rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-08-14@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270815
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-16d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270816T210000Z
+DTEND:20270816T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 34: empresa: o que perguntar
+DESCRIPTION:Três linhas no papel: horário\, nota e quem recebe. Term
+ ina com: Salva\, segunda tem outra. Tá com essa dúvida agora? Me cha
+ ma no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-17k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270817T220000Z
+DTEND:20270817T223000Z
+SUMMARY:Postar (Kids): Ele mudou de tema
+DESCRIPTION:Você mostra o que dá pra aproveitar e o que muda. Termin
+ a com: Como foi na festa do seu? Me conta.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-18d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270818T210000Z
+DTEND:20270818T213000Z
+SUMMARY:Postar (Decor): Releitura: formatura com flor
+DESCRIPTION:A flor segue a cor do curso\, por causa do painel. Termina
+  com: Manda a sua referência com a data e o lugar. Eu rabisco a vers
+ ão que dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-19k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270819T220000Z
+DTEND:20270819T223000Z
+SUMMARY:Postar (Kids): O menino da janela Ep. 1: A janela
+DESCRIPTION:Tem um menino novo no terceiro andar. Ele acena e some. Te
+ rmina com: Qual é o nome dele? Conta aqui e segue\, que quinta tem o 
+ próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-08-20@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270821
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-08-21@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270821
+DTEND;VALUE=DATE:20270822
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-23d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270823T210000Z
+DTEND:20270823T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 35: formatura: o fundo da foto
+DESCRIPTION:Você desenha quarenta bonequinhos na frente do painel. Te
+ rmina com: Salva\, segunda tem outra. Tá com essa dúvida agora? Me c
+ hama no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-24k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270824T220000Z
+DTEND:20270824T223000Z
+SUMMARY:Postar (Kids): Adivinha o tema: circo
+DESCRIPTION:Peça por peça\, até aparecer. Termina com: Em qual peç
+ a você acertou? E qual tema eu faço no próximo?
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-25d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270825T210000Z
+DTEND:20270825T213000Z
+SUMMARY:Postar (Decor): Estrelícia: ela parece um pássaro
+DESCRIPTION:Você põe uma só num vaso alto e explica o tamanho. Term
+ ina com: Qual flor eu conto na próxima? Comenta o nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-26k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270826T220000Z
+DTEND:20270826T223000Z
+SUMMARY:Postar (Kids): O menino da janela Ep. 2: O bilhete
+DESCRIPTION:Um aviãozinho de papel sobe. Outro desce. Termina com: O 
+ que ele respondeu? Conta aqui e segue\, que quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-27d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270827T210000Z
+DTEND:20270827T213000Z
+SUMMARY:Postar (Decor): Do pedido à mesa
+DESCRIPTION:O e-mail da empresa vira rabisco e o rabisco vira mesa. Te
+ rmina com: Conta aqui embaixo. A melhor resposta vira rabisco no story
+ .
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-08-28@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270829
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-30d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270830T210000Z
+DTEND:20270830T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 36: formatura: a cor do curso
+DESCRIPTION:Você põe duas cores do lado e ela melhora. Termina com: 
+ Salva\, segunda tem outra. Tá com essa dúvida agora? Me chama no Wha
+ tsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-08-31k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270831T220000Z
+DTEND:20270831T223000Z
+SUMMARY:Postar (Kids): 1 ou 2? Convidado
+DESCRIPTION:Você lê\, o povo vota. Termina com: Vota aí e manda a p
+ róxima\, que eu julgo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-01d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270901T210000Z
+DTEND:20270901T213000Z
+SUMMARY:Postar (Decor): Releitura: a entrada da cerimônia
+DESCRIPTION:Quatro arranjos em vez de vinte\, por causa do tamanho. Te
+ rmina com: Manda a sua referência com a data e o lugar. Eu rabisco a 
+ versão que dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-02k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270902T220000Z
+DTEND:20270902T223000Z
+SUMMARY:Postar (Kids): O menino da janela Ep. 3: A reunião
+DESCRIPTION:Seis crianças\, um banco e uma pauta: festa. Termina com:
+  Quem vai falar com a mãe dele? Conta aqui e segue\, que quinta tem o
+  próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-03d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270903T210000Z
+DTEND:20270903T213000Z
+SUMMARY:Postar (Decor): A releitura que vocês pediram
+DESCRIPTION:A foto mais mandada do ano ganha a sua versão. Termina co
+ m: Conta aqui embaixo. A melhor resposta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-09-03@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270904
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-09-04@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270905
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-06d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270906T210000Z
+DTEND:20270906T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 37: a flor da estação
+DESCRIPTION:Você troca uma flor do rabisco por outra parecida. Termin
+ a com: Salva\, segunda tem outra. Tá com essa dúvida agora? Me chama
+  no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-07k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270907T220000Z
+DTEND:20270907T223000Z
+SUMMARY:Postar (Kids): Piquenique de aniversário
+DESCRIPTION:Tudo cabe em duas cestas. Termina com: Me conta o tema e a
+  data no WhatsApp. Eu rabisco.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-08d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270908T210000Z
+DTEND:20270908T213000Z
+SUMMARY:Postar (Decor): Margarida: não é uma flor só
+DESCRIPTION:O miolo é um monte de florzinha. Você aproxima bem e mon
+ ta um vaso simples. Termina com: Qual flor eu conto na próxima? Comen
+ ta o nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-09k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270909T220000Z
+DTEND:20270909T223000Z
+SUMMARY:Postar (Kids): O menino da janela Ep. 4: A cadeira
+DESCRIPTION:Faltam cadeiras. Cada uma traz a sua\, e nenhuma combina. 
+ Termina com: De quem é a que sobrou? Conta aqui e segue\, que quinta 
+ tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-09-11@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-13d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270913T210000Z
+DTEND:20270913T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 38: a cor no papel e na luz
+DESCRIPTION:O mesmo tecido na janela e embaixo da lâmpada. Termina co
+ m: Salva\, segunda tem outra. Tá com essa dúvida agora? Me chama no 
+ WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-14k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270914T220000Z
+DTEND:20270914T223000Z
+SUMMARY:Postar (Kids): Festa na escola
+DESCRIPTION:Você escreve as três perguntas pra mandar pra professora
+ . Termina com: Como foi na festa do seu? Me conta.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-15d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270915T210000Z
+DTEND:20270915T213000Z
+SUMMARY:Postar (Decor): Releitura: mesa tropical
+DESCRIPTION:A folha fica baixa\, por causa da conversa. Termina com: M
+ anda a sua referência com a data e o lugar. Eu rabisco a versão que 
+ dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-16k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270916T220000Z
+DTEND:20270916T223000Z
+SUMMARY:Postar (Kids): O menino da janela Ep. 5: O síndico
+DESCRIPTION:O síndico proíbe. Depois pergunta se pode ajudar. Termin
+ a com: O que ele guardava no depósito? Conta aqui e segue\, que quint
+ a tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-17d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270917T210000Z
+DTEND:20270917T213000Z
+SUMMARY:Postar (Decor): O casamento perfeito: sogra x nora
+DESCRIPTION:Na prancheta\, as duas. No fim\, a cena montada. Termina c
+ om: Conta aqui embaixo. A melhor resposta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-09-17@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270918
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-09-18@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270918
+DTEND;VALUE=DATE:20270919
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-20d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270920T210000Z
+DTEND:20270920T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 39: três cores
+DESCRIPTION:Você põe a quarta e o desenho briga. Termina com: Salva\
+ , segunda tem outra. Tá com essa dúvida agora? Me chama no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-21k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270921T220000Z
+DTEND:20270921T223000Z
+SUMMARY:Postar (Kids): A mesa jardim
+DESCRIPTION:Flor de papel\, terra de biscoito e um regador. Termina co
+ m: Me conta o tema e a data no WhatsApp. Eu rabisco.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-22d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270922T210000Z
+DTEND:20270922T213000Z
+SUMMARY:Postar (Decor): Primavera: a cor é folha
+DESCRIPTION:O colorido é folha. Você mostra a florzinha branca no me
+ io. Termina com: Qual flor eu conto na próxima? Comenta o nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-23k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270923T220000Z
+DTEND:20270923T223000Z
+SUMMARY:Postar (Kids): O menino da janela Ep. 6: A luz do pátio
+DESCRIPTION:A lâmpada queima\, e o prédio inteiro acende a janela. T
+ ermina com: Ele viu tudo? Conta aqui e segue\, que quinta tem o próxi
+ mo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-09-25@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-27d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270927T210000Z
+DTEND:20270927T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 40: o tecido e o flash
+DESCRIPTION:Duas fotos com flash\, do seu próprio celular. Termina co
+ m: Salva\, segunda tem outra. Tá com essa dúvida agora? Me chama no 
+ WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-28k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270928T220000Z
+DTEND:20270928T223000Z
+SUMMARY:Postar (Kids): Pergunta pra uma criança
+DESCRIPTION:Crianças respondem\, com autorização\, e você anota s
+ ério. Termina com: E o seu\, já pediu o quê? Escreve aqui.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-29d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270929T210000Z
+DTEND:20270929T213000Z
+SUMMARY:Postar (Decor): Releitura: casamento na praia
+DESCRIPTION:Peso na base e nada de tecido solto\, por causa do vento. 
+ Termina com: Manda a sua referência com a data e o lugar. Eu rabisco 
+ a versão que dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-09-30k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20270930T220000Z
+DTEND:20270930T223000Z
+SUMMARY:Postar (Kids): O menino da janela Ep. 7: Ele descobriu
+DESCRIPTION:O Caio desce pela primeira vez. A festa não tá pronta. T
+ ermina com: Ele vai ficar? Conta aqui e segue\, que quinta tem o próx
+ imo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-10-01d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271001T210000Z
+DTEND:20271001T213000Z
+SUMMARY:Postar (Decor): 15 anos perfeito: mãe x filha
+DESCRIPTION:Cada uma pede\, você desenha\, e as duas olham o resultad
+ o. Termina com: Conta aqui embaixo. A melhor resposta vira rabisco no 
+ story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-10-01@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-10-02@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271003
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-10-04d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271004T210000Z
+DTEND:20271004T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 41: 15 anos: a entrada
+DESCRIPTION:Você desenha o caminho e tira uma mesa da frente. Termina
+  com: Salva\, segunda tem outra. Tá com essa dúvida agora? Me chama 
+ no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-10-05k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271005T220000Z
+DTEND:20271005T223000Z
+SUMMARY:Postar (Kids): Adivinha o tema: brinquedo antigo
+DESCRIPTION:Peça por peça\, até aparecer. Termina com: Em qual peç
+ a você acertou? E qual tema eu faço no próximo?
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-10-06d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271006T210000Z
+DTEND:20271006T213000Z
+SUMMARY:Postar (Decor): Dália: a do México
+DESCRIPTION:Uma só já enche o olho. Você monta três alturas. Termi
+ na com: Qual flor eu conto na próxima? Comenta o nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-10-07k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271007T220000Z
+DTEND:20271007T223000Z
+SUMMARY:Postar (Kids): O menino da janela Ep. 8: A cadeira dele
+DESCRIPTION:A cadeira que sobrava era dele. Ele senta no meio. Termina
+  com: Quem você chamaria pra sua festa hoje? Conta aqui.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-10-09@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271010
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-10-11d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271011T210000Z
+DTEND:20271011T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 42: 15 anos: o canto da foto
+DESCRIPTION:Você põe o painel longe da porta no desenho. Termina com
+ : Salva\, segunda tem outra. Tá com essa dúvida agora? Me chama no W
+ hatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-10-12k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271012T220000Z
+DTEND:20271012T223000Z
+SUMMARY:Postar (Kids): A mesa que a criança montou
+DESCRIPTION:A criança decora sozinha\, e ninguém corrige. Termina co
+ m: Conta aqui embaixo. A melhor resposta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-10-13d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271013T210000Z
+DTEND:20271013T213000Z
+SUMMARY:Postar (Decor): Releitura: 15 anos sem rosa
+DESCRIPTION:O rosa vai pra flor\, e o resto é dela\, por causa das du
+ as. Termina com: Manda a sua referência com a data e o lugar. Eu rabi
+ sco a versão que dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-10-14k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271014T220000Z
+DTEND:20271014T223000Z
+SUMMARY:Postar (Kids): A melhor cena do ano
+DESCRIPTION:As três cenas mais comentadas. Termina com: Marca quem as
+ siste com você.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-10-15d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271015T210000Z
+DTEND:20271015T213000Z
+SUMMARY:Postar (Decor): A debutante desenha
+DESCRIPTION:Ela rabisca\, com autorização\, e você monta. Termina c
+ om: Conta aqui embaixo. A melhor resposta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-10-15@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-10-16@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271016
+DTEND;VALUE=DATE:20271017
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-10-18d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271018T210000Z
+DTEND:20271018T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 43: 15 anos: a mesa das amigas
+DESCRIPTION:Você desenha a mesa comprida e a redonda. Termina com: Sa
+ lva\, segunda tem outra. Tá com essa dúvida agora? Me chama no Whats
+ App.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-10-19k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271019T220000Z
+DTEND:20271019T223000Z
+SUMMARY:Postar (Kids): Quanto tempo dura uma festa?
+DESCRIPTION:O relógio de papel volta\, com começo e fim. Termina com
+ : Como foi na festa do seu? Me conta.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-10-20d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271020T210000Z
+DTEND:20271020T213000Z
+SUMMARY:Postar (Decor): Helicônia: flor de calor
+DESCRIPTION:Ela é daqui e gosta de calor. Você monta alto\, longe da
+  conversa. Termina com: Qual flor eu conto na próxima? Comenta o nome
+ .
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-10-21k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271021T220000Z
+DTEND:20271021T223000Z
+SUMMARY:Postar (Kids): A Bola de verdade
+DESCRIPTION:Você costura a Bola com as suas mãos. Termina com: Marca
+  quem assiste com você.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-10-23@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271024
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-10-25d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271025T210000Z
+DTEND:20271025T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 44: 15 anos: quem escolhe
+DESCRIPTION:Duas canetas\, uma pra cada uma. Termina com: Salva\, segu
+ nda tem outra. Tá com essa dúvida agora? Me chama no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-10-26k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271026T220000Z
+DTEND:20271026T223000Z
+SUMMARY:Postar (Kids): Abóbora fofa
+DESCRIPTION:Mesa de abóbora\, tule e fantasminha de tecido. Termina c
+ om: Me conta o tema e a data no WhatsApp. Eu rabisco.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-10-27d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271027T210000Z
+DTEND:20271027T213000Z
+SUMMARY:Postar (Decor): Releitura: doces em andares
+DESCRIPTION:Os andares descem\, por causa das crianças. Termina com: 
+ Manda a sua referência com a data e o lugar. Eu rabisco a versão que
+  dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-10-28k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271028T220000Z
+DTEND:20271028T223000Z
+SUMMARY:Postar (Kids): Vem aí: O Natal da rua
+DESCRIPTION:Trinta segundos da nova história. Termina com: Marca quem
+  assiste com você.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-10-29@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-10-30@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271031
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-01d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271101T210000Z
+DTEND:20271101T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 45: 2028: o sábado
+DESCRIPTION:O calendário do ano na parede e a caneta. Termina com: Sa
+ lva\, segunda tem outra. Tá com essa dúvida agora? Me chama no Whats
+ App.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-03d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271103T210000Z
+DTEND:20271103T213000Z
+SUMMARY:Postar (Decor): Flor de laranjeira: a da noiva
+DESCRIPTION:Você conta e põe um galhinho no guardanapo. Termina com:
+  Qual flor eu conto na próxima? Comenta o nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-04k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271104T220000Z
+DTEND:20271104T223000Z
+SUMMARY:Postar (Kids): O Natal da rua Ep. 1: A rua vazia
+DESCRIPTION:Cada casa acende a sua luz e fecha a porta. Termina com: Q
+ uem vai abrir primeiro? Conta aqui e segue\, que quinta tem o próximo
+ .
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-05d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271105T210000Z
+DTEND:20271105T213000Z
+SUMMARY:Postar (Decor): Abri a agenda de 2028
+DESCRIPTION:O calendário na parede e os primeiros nomes cobertos. Ter
+ mina com: Conta aqui embaixo. A melhor resposta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-11-06@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271106
+DTEND;VALUE=DATE:20271107
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-08d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271108T210000Z
+DTEND:20271108T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 46: 2028: o que segura a data
+DESCRIPTION:Você marca de caneta só o que tem contrato. Termina com:
+  Salva\, segunda tem outra. Tá com essa dúvida agora? Me chama no Wh
+ atsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-09k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271109T220000Z
+DTEND:20271109T223000Z
+SUMMARY:Postar (Kids): Adivinha o tema: sorveteria
+DESCRIPTION:Peça por peça\, até aparecer. Termina com: Em qual peç
+ a você acertou? E qual tema eu faço no próximo?
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-10d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271110T210000Z
+DTEND:20271110T213000Z
+SUMMARY:Postar (Decor): Releitura: tudo branco
+DESCRIPTION:Entra textura\, por causa da luz do salão. Termina com: M
+ anda a sua referência com a data e o lugar. Eu rabisco a versão que 
+ dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-11k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271111T220000Z
+DTEND:20271111T223000Z
+SUMMARY:Postar (Kids): O Natal da rua Ep. 2: As luzes do seu Antônio
+DESCRIPTION:Ele tem a caixa e não tem quem suba na escada. Termina co
+ m: O que tava no fundo da caixa? Conta aqui e segue\, que quinta tem o
+  próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-11-12@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271112
+DTEND;VALUE=DATE:20271113
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-11-13@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271114
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-15d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271115T210000Z
+DTEND:20271115T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 47: 2028: a ordem
+DESCRIPTION:Os papéis em fila: data\, salão\, decoração\, comida\,
+  foto. Termina com: Salva\, segunda tem outra. Tá com essa dúvida ag
+ ora? Me chama no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-16k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271116T220000Z
+DTEND:20271116T223000Z
+SUMMARY:Postar (Kids): Aniversário colado no Natal
+DESCRIPTION:Você separa o presente\, a mesa e o dia. Termina com: Com
+ o foi na festa do seu? Me conta.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-17d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271117T210000Z
+DTEND:20271117T213000Z
+SUMMARY:Postar (Decor): Samambaia: não tem flor
+DESCRIPTION:Ela não dá flor nem semente. Você pendura e mostra o qu
+ e ela resolve. Termina com: Qual flor eu conto na próxima? Comenta o 
+ nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-18k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271118T220000Z
+DTEND:20271118T223000Z
+SUMMARY:Postar (Kids): O Natal da rua Ep. 3: A mesa comprida
+DESCRIPTION:Uma mesa puxa a outra\, até a esquina. Termina com: De qu
+ em é a mesa do meio? Conta aqui e segue\, que quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-19d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271119T210000Z
+DTEND:20271119T213000Z
+SUMMARY:Postar (Decor): Um dia comigo
+DESCRIPTION:O dia inteiro de uma festa\, da caixa ao parabéns. Termin
+ a com: Conta aqui embaixo. A melhor resposta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-11-20@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271120
+DTEND;VALUE=DATE:20271121
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-22d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271122T210000Z
+DTEND:20271122T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 48: 2028: quem vai com você
+DESCRIPTION:Você risca seis nomes da lista. Termina com: Salva\, segu
+ nda tem outra. Tá com essa dúvida agora? Me chama no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-23k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271123T220000Z
+DTEND:20271123T223000Z
+SUMMARY:Postar (Kids): Um pano\, quatro temas
+DESCRIPTION:Mar\, céu\, noite e piscina com o mesmo pano. Termina com
+ : Me conta o tema e a data no WhatsApp. Eu rabisco.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-24d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271124T210000Z
+DTEND:20271124T213000Z
+SUMMARY:Postar (Decor): Releitura: mesa de Natal
+DESCRIPTION:Entra folha seca e fruta\, por causa do calor. Termina com
+ : Manda a sua referência com a data e o lugar. Eu rabisco a versão q
+ ue dá pra fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-25k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271125T220000Z
+DTEND:20271125T223000Z
+SUMMARY:Postar (Kids): O Natal da rua Ep. 4: A Bola viaja
+DESCRIPTION:Ela dorme uma noite em cada casa. Termina com: Onde ela va
+ i passar o Natal? Conta aqui e segue\, que quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-11-26@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271126
+DTEND;VALUE=DATE:20271127
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-11-27@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271127
+DTEND;VALUE=DATE:20271128
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-29d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271129T210000Z
+DTEND:20271129T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 49: 2028: o que deixar pra dep
+ ois
+DESCRIPTION:Você põe lembrancinha e convite numa caixa e fecha. Term
+ ina com: Salva\, segunda tem outra. Tá com essa dúvida agora? Me cha
+ ma no WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-11-30k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271130T220000Z
+DTEND:20271130T223000Z
+SUMMARY:Postar (Kids): 1 ou 2? Fim de ano
+DESCRIPTION:Você lê\, o povo vota. Termina com: Vota aí e manda a p
+ róxima\, que eu julgo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-12-01d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271201T210000Z
+DTEND:20271201T213000Z
+SUMMARY:Postar (Decor): Bico-de-papagaio: a do Natal
+DESCRIPTION:O vermelho é folha. Você monta um centro de mesa de Nata
+ l. Termina com: Qual flor eu conto na próxima? Comenta o nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-12-02k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271202T220000Z
+DTEND:20271202T223000Z
+SUMMARY:Postar (Kids): O Natal da rua Ep. 5: A Nina volta
+DESCRIPTION:A Nina chega com a mãe e uma mala de rabisco. Termina com
+ : O que ela desenhou? Conta aqui e segue\, que quinta tem o próximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-12-03d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271203T210000Z
+DTEND:20271203T213000Z
+SUMMARY:Postar (Decor): O ano em rabiscos
+DESCRIPTION:Os rabiscos do ano passam na mão\, um por um. Termina com
+ : Conta aqui embaixo. A melhor resposta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-12-04@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271204
+DTEND;VALUE=DATE:20271205
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-12-06d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271206T210000Z
+DTEND:20271206T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 50: os três medos do ano
+DESCRIPTION:Você mostra os três rabiscos mais comentados. Termina co
+ m: Salva\, segunda tem outra. Tá com essa dúvida agora? Me chama no 
+ WhatsApp.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-12-07k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271207T220000Z
+DTEND:20271207T223000Z
+SUMMARY:Postar (Kids): A mesa de Natal deles
+DESCRIPTION:Uma mesa baixa\, com tudo que pode pegar. Termina com: Me 
+ conta o tema e a data no WhatsApp. Eu rabisco.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-12-08d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271208T210000Z
+DTEND:20271208T213000Z
+SUMMARY:Postar (Decor): Releitura: réveillon em casa
+DESCRIPTION:Tudo no alto\, por causa do espaço. Termina com: Manda a 
+ sua referência com a data e o lugar. Eu rabisco a versão que dá pra
+  fazer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-12-09k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271209T220000Z
+DTEND:20271209T223000Z
+SUMMARY:Postar (Kids): O Natal da rua Ep. 6: Acabou a luz
+DESCRIPTION:Escuro na rua toda. Aí alguém acende uma vela. Termina c
+ om: Quem começou a cantar? Conta aqui e segue\, que quinta tem o pró
+ ximo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:l2027-12-10@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271210
+DTEND;VALUE=DATE:20271211
+SUMMARY:Story (Decor e Kids): Datas livres
+DESCRIPTION:Sua mão circula no calendário os fins de semana abertos 
+ dos próximos três meses. Termina com: Tem o seu dia aí? Me chama.
+END:VEVENT
+BEGIN:VEVENT
+UID:story2027-12-11@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271212
+SUMMARY:Story (Decor e Kids): Me conta sua festa
+DESCRIPTION:Quem só assiste manda um áudio\, e a conversa já começ
+ a pela festa. Termina com: Manda um áudio com a data e o que você im
+ aginou.
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-12-13d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271213T210000Z
+DTEND:20271213T213000Z
+SUMMARY:Postar (Decor): Antes de fechar 51: a última do ano
+DESCRIPTION:Você escreve “obrigada” na folha e assina. Termina co
+ m: Obrigada por salvar. Dia 3 de janeiro tem a 52.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-12-14k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271214T220000Z
+DTEND:20271214T223000Z
+SUMMARY:Postar (Kids): Os temas do ano
+DESCRIPTION:As peças de cada tema passam uma por uma. Termina com: Em
+  qual peça você acertou? E qual tema eu faço no próximo?
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-12-15d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271215T210000Z
+DTEND:20271215T213000Z
+SUMMARY:Postar (Decor): A flor do ano
+DESCRIPTION:Você monta o arranjo da mais comentada. Termina com: Qual
+  flor eu conto na próxima? Comenta o nome.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-12-16k@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271216T220000Z
+DTEND:20271216T223000Z
+SUMMARY:Postar (Kids): O Natal da rua Ep. 7: A foto da rua
+DESCRIPTION:Cabe todo mundo. E dessa vez a mãe aperta o botão e corr
+ e. Termina com: Quem vai estar na sua foto? Conta aqui.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2027-12-17d@decordreams-2027
+DTSTAMP:20261223T203000Z
+DTSTART:20271217T210000Z
+DTEND:20271217T213000Z
+SUMMARY:Postar (Decor): Obrigada
+DESCRIPTION:Você põe cada rabisco num envelope e escreve o nome. Ter
+ mina com: Conta aqui embaixo. A melhor resposta vira rabisco no story.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
