@@ -84,8 +84,9 @@ UID:2027-01-03-0@decordreams-plano
 DTSTAMP:20261223T180000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
-SUMMARY:Gravar: flores\, peças e o povo participando
-DESCRIPTION:Compra a flor no sábado.
+SUMMARY:Gravar: flores\, peças e o povo na rua
+DESCRIPTION:Compra a flor no sábado. A rua é melhor no fim da tarde\
+ , com sombra.
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-05-0@decordreams-plano
@@ -118,6 +119,15 @@ DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:As duas: Story: falta pouco
 DESCRIPTION:A caneta riscando o arco.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-10-0@decordreams-plano
+DTSTAMP:20261223T180000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Montar a cena do casamento perfeito
+DESCRIPTION:Com os pedidos que o povo fez na rua. Dá pra gravar junto
+  o rabisco de perto.
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-11-0@decordreams-plano
@@ -238,7 +248,7 @@ UID:2027-01-21-0@decordreams-plano
 DTSTAMP:20261223T180000Z
 DTSTART:20270121T210000Z
 DTEND:20270121T213000Z
-SUMMARY:Decor: O que tá faltando aqui?
+SUMMARY:Decor: O casamento perfeito: homens x mulheres
 DESCRIPTION:Reel às 18h. É a aposta do mês pra chegar em gente nova.
 BEGIN:VALARM
 ACTION:DISPLAY
