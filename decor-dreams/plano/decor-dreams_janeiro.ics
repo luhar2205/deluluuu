@@ -4,139 +4,142 @@ PRODID:-//Decor Dreams//plano//PT
 X-WR-CALNAME:Decor Dreams
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
-UID:2026-12-23-0@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-1@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
-SUMMARY:Conferir a conta de anúncios
-DESCRIPTION:Só você consegue pedir. Entra com o seu perfil e me cham
- a que a gente faz junto.
+SUMMARY:Fazer: Pedir a revisão da conta de anúncios
+DESCRIPTION:Só você consegue. Me chama que a gente faz junto.
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-23-1@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-2@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
-SUMMARY:Criar o perfil no Google
-DESCRIPTION:Um só\, como empresa que atende no local do cliente. Seu 
- endereço não aparece.
+SUMMARY:Fazer: Ligar a resposta automática do WhatsApp
+DESCRIPTION:O texto já tá comigo.
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-23-2@decordreams-plano
-DTSTAMP:20261223T180000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:Ligar a resposta automática do WhatsApp
-DESCRIPTION:O texto já tá pronto comigo.
+UID:v2-3@decordreams-plano
+DTSTAMP:20261223T193000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Fazer: Criar o perfil no Google
+DESCRIPTION:Um só\, como empresa que vai até o cliente. Seu endereç
+ o não aparece.
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-26-0@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-4@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
-SUMMARY:Separar as fotos
-DESCRIPTION:15 a 20 de casamento e 15 anos\, 10 a 15 de infantil e 2 o
- u 3 suas. Criança só aparece com autorização dos pais.
+SUMMARY:Fazer: Separar as fotos boas e os rabiscos antigos
+DESCRIPTION:Rabisco amassado serve. Foto com criança\, só com autori
+ zação dos pais.
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-26-1@decordreams-plano
-DTSTAMP:20261223T180000Z
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20261227
-SUMMARY:Procurar rabisco antigo
-DESCRIPTION:Amassado serve. Se tiver a foto da festa que saiu dele\, m
- elhor ainda.
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-27-0@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-5@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
-SUMMARY:Chamar clientes antigas
+SUMMARY:Fazer: Mandar mensagem pra clientes antigas e parceiros
 DESCRIPTION:Quem pediu orçamento e sumiu também entra.
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-27-1@decordreams-plano
-DTSTAMP:20261223T180000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:Chamar os parceiros
-DESCRIPTION:Pedir pra postar junto uma festa que vocês já fizeram.
+UID:v2-6@decordreams-plano
+DTSTAMP:20261223T193000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Fazer: Ler os roteiros em voz alta
+DESCRIPTION:Enroscou na boca\, troca a palavra.
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-29-0@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-7@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
-SUMMARY:Ler os roteiros
-DESCRIPTION:Troca toda palavra que você não falaria.
+SUMMARY:Fazer: Lembrar das suas histórias
+DESCRIPTION:O perrengue que deu errado e a festa do rabisco antigo.
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-02-0@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-8@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
-SUMMARY:Gravar: mesa\, papel e você falando
-DESCRIPTION:Seis vídeos no mesmo lugar\, com a mesma luz.
+SUMMARY:Fazer: Gravar em casa
+DESCRIPTION:Mesa\, papel e você falando. Começa às 9h.
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-03-0@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-9@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
-SUMMARY:Gravar: flores\, peças e o povo na rua
-DESCRIPTION:Compra a flor no sábado. A rua é melhor no fim da tarde\
- , com sombra.
+SUMMARY:Fazer: Gravar as peças e a rua
+DESCRIPTION:De manhã\, mesa e caixas. Às 16h30\, rua.
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-05-0@decordreams-plano
-DTSTAMP:20261223T180000Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-SUMMARY:As duas: Story: o símbolo se montando
-DESCRIPTION:Sem falar o nome. Só o desenho e a data.
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-07-0@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-10@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
-SUMMARY:Aprovar os vídeos
-DESCRIPTION:Eu mostro tudo\, você fala o que muda.
+SUMMARY:Fazer: Aprovar os vídeos
+DESCRIPTION:Eu mostro\, você fala o que muda.
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-08-0@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-11@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
-SUMMARY:Tudo pronto
-DESCRIPTION:Última olhada nos posts\, na bio\, nas capas e no link.
+SUMMARY:Fazer: Conferir foto\, nome\, bio\, destaques e link
+DESCRIPTION:Fica pronto\, sem trocar ainda.
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-09-0@decordreams-plano
-DTSTAMP:20261223T180000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
-SUMMARY:As duas: Story: falta pouco
-DESCRIPTION:A caneta riscando o arco.
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-10-0@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-12@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
-SUMMARY:Montar a cena do casamento perfeito
-DESCRIPTION:Com os pedidos que o povo fez na rua. Dá pra gravar junto
-  o rabisco de perto.
+SUMMARY:Fazer: Montar a cena final do casamento perfeito
+DESCRIPTION:Com o que o povo pediu na rua.
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-11-0@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-13@decordreams-plano
+DTSTAMP:20261223T193000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Postar (Decor e Kids): O símbolo se montando
+DESCRIPTION:Sem falar o nome. Só o desenho e “11.01”.
+END:VEVENT
+BEGIN:VEVENT
+UID:v2-14@decordreams-plano
+DTSTAMP:20261223T193000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Postar (Decor e Kids): A caneta riscando o arco
+DESCRIPTION:Quinze segundos\, sem explicar.
+END:VEVENT
+BEGIN:VEVENT
+UID:v2-15@decordreams-plano
+DTSTAMP:20261223T193000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Fazer: Trocar o perfil às 9h
+DESCRIPTION:Foto\, nome\, bio\, destaques e link\, nos dois.
+END:VEVENT
+BEGIN:VEVENT
+UID:v2-16@decordreams-plano
+DTSTAMP:20261223T193000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Fazer: Responder os comentários do filme à noite
+DESCRIPTION:Todos. Com a sua cara\, sem frase pronta.
+END:VEVENT
+BEGIN:VEVENT
+UID:v2-17@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART:20270111T210000Z
 DTEND:20270111T213000Z
-SUMMARY:As duas: A festa já começou
-DESCRIPTION:Reel às 18h\, nos dois perfis. De manhã trocam foto\, no
- me\, bio e destaques.
+SUMMARY:Postar (Decor): A festa já começou
+DESCRIPTION:O filme de lançamento.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Hora de postar
@@ -144,12 +147,12 @@ TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-12-0@decordreams-plano
-DTSTAMP:20261223T180000Z
-DTSTART:20270112T210000Z
-DTEND:20270112T213000Z
-SUMMARY:Decor: Como se lê isso aqui?
-DESCRIPTION:Reel às 18h.
+UID:v2-18@decordreams-plano
+DTSTAMP:20261223T193000Z
+DTSTART:20270111T210000Z
+DTEND:20270111T213000Z
+SUMMARY:Postar (Kids): A festa já começou\, versão Kids
+DESCRIPTION:Sai junto\, no perfil da Kids.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Hora de postar
@@ -157,13 +160,12 @@ TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-13-0@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-19@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART:20270113T210000Z
 DTEND:20270113T213000Z
-SUMMARY:Kids: Festa em março se rabisca agora
-DESCRIPTION:Reel às 18h. Se a conta estiver liberada\, o anúncio de 
- mensagem começa hoje.
+SUMMARY:Postar (Decor): Como se lê isso aqui?
+DESCRIPTION:O povo tentando falar o nome.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Hora de postar
@@ -171,12 +173,12 @@ TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-14-0@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-20@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART:20270114T210000Z
 DTEND:20270114T213000Z
-SUMMARY:Decor: Festa pronta: um casamento
-DESCRIPTION:Carrossel às 18h.
+SUMMARY:Postar (Kids): 1 mesa\, 5 festas
+DESCRIPTION:Sem fala. O que já nasce vendendo.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Hora de postar
@@ -184,12 +186,12 @@ TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-15-0@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-21@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART:20270115T210000Z
 DTEND:20270115T213000Z
-SUMMARY:Decor: Painel\, arco e bola
-DESCRIPTION:Reel às 18h.
+SUMMARY:Postar (Decor): Você entende alguma coisa disso?
+DESCRIPTION:Um rabisco de verdade e a festa que saiu dele.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Hora de postar
@@ -197,12 +199,28 @@ TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-16-0@decordreams-plano
-DTSTAMP:20261223T180000Z
-DTSTART:20270116T150000Z
-DTEND:20270116T153000Z
-SUMMARY:Kids: Festa pronta: um aniversário
-DESCRIPTION:Carrossel ao meio-dia.
+UID:v2-22@decordreams-plano
+DTSTAMP:20261223T193000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Fazer: Ligar o anúncio de mensagem
+DESCRIPTION:Se a conta já estiver liberada.
+END:VEVENT
+BEGIN:VEVENT
+UID:v2-23@decordreams-plano
+DTSTAMP:20261223T193000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Fazer: Mandar os rabiscos do story no WhatsApp
+DESCRIPTION:Pra cada pessoa que contou a festa.
+END:VEVENT
+BEGIN:VEVENT
+UID:v2-24@decordreams-plano
+DTSTAMP:20261223T193000Z
+DTSTART:20270118T210000Z
+DTEND:20270118T213000Z
+SUMMARY:Postar (Decor): O casamento perfeito: homens x mulheres
+DESCRIPTION:A aposta grande do mês.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Hora de postar
@@ -210,20 +228,12 @@ TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-18-0@decordreams-plano
-DTSTAMP:20261223T180000Z
-DTSTART;VALUE=DATE:20270118
-DTEND;VALUE=DATE:20270119
-SUMMARY:As duas: Me conta sua festa
-DESCRIPTION:Story\, o dia todo.
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-19-0@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-25@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART:20270119T210000Z
 DTEND:20270119T213000Z
-SUMMARY:Decor: A minha pia
-DESCRIPTION:Reel às 18h.
+SUMMARY:Postar (Kids): Pesquisa muito séria sobre festa
+DESCRIPTION:Prancheta e pergunta absurda.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Hora de postar
@@ -231,12 +241,12 @@ TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-20-0@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-26@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART:20270120T210000Z
 DTEND:20270120T213000Z
-SUMMARY:Kids: Três palavras em inglês
-DESCRIPTION:Reel às 18h.
+SUMMARY:Postar (Decor): Dá pra tirar umas coisinhas?
+DESCRIPTION:A cliente vai tirando tudo.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Hora de postar
@@ -244,12 +254,12 @@ TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-21-0@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-27@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART:20270121T210000Z
 DTEND:20270121T213000Z
-SUMMARY:Decor: O casamento perfeito: homens x mulheres
-DESCRIPTION:Reel às 18h. É a aposta do mês pra chegar em gente nova.
+SUMMARY:Postar (Kids): O dia que deu errado
+DESCRIPTION:Só entra se a história for sua.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Hora de postar
@@ -257,12 +267,12 @@ TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-22-0@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-28@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART:20270122T210000Z
 DTEND:20270122T213000Z
-SUMMARY:Decor: O orçamento vai com desenho
-DESCRIPTION:Reel às 18h. É ele que vira o anúncio.
+SUMMARY:Postar (Decor): Quanto é uma festinha simples?
+DESCRIPTION:Por que o orçamento vai com desenho.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Hora de postar
@@ -270,114 +280,70 @@ TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-23-0@decordreams-plano
-DTSTAMP:20261223T180000Z
-DTSTART:20270123T150000Z
-DTEND:20270123T153000Z
-SUMMARY:Kids: Festa pronta: outro aniversário
-DESCRIPTION:Carrossel ao meio-dia.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Hora de postar
-TRIGGER:-PT60M
-END:VALARM
+UID:v2-29@decordreams-plano
+DTSTAMP:20261223T193000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Postar (Decor e Kids): Me conta sua festa
+DESCRIPTION:Caixinha o dia inteiro.
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-24-0@decordreams-plano
-DTSTAMP:20261223T180000Z
-DTSTART:20270124T150000Z
-DTEND:20270124T153000Z
-SUMMARY:Decor: Festa pronta: 15 anos
-DESCRIPTION:Carrossel ao meio-dia.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Hora de postar
-TRIGGER:-PT60M
-END:VALARM
+UID:v2-30@decordreams-plano
+DTSTAMP:20261223T193000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Fazer: Escolher o melhor reel e pôr R$ 50 nele
+DESCRIPTION:O que foi melhor sem pagar.
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-25-0@decordreams-plano
-DTSTAMP:20261223T180000Z
-DTSTART;VALUE=DATE:20270125
-DTEND;VALUE=DATE:20270126
-SUMMARY:As duas: Me conta sua festa
-DESCRIPTION:Story\, o dia todo.
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-25-1@decordreams-plano
-DTSTAMP:20261223T180000Z
-DTSTART;VALUE=DATE:20270125
-DTEND;VALUE=DATE:20270126
-SUMMARY:Escolher o reel do mês
-DESCRIPTION:O que foi melhor sem pagar ganha R$ 50.
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-26-0@decordreams-plano
-DTSTAMP:20261223T180000Z
-DTSTART:20270126T210000Z
-DTEND:20270126T213000Z
-SUMMARY:Decor: De onde veio o nome
-DESCRIPTION:Reel às 18h.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Hora de postar
-TRIGGER:-PT60M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-27-0@decordreams-plano
-DTSTAMP:20261223T180000Z
-DTSTART:20270127T210000Z
-DTEND:20270127T213000Z
-SUMMARY:Kids: O que tem na caixa
-DESCRIPTION:Reel às 18h.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Hora de postar
-TRIGGER:-PT60M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-28-0@decordreams-plano
-DTSTAMP:20261223T180000Z
-DTSTART:20270128T210000Z
-DTEND:20270128T213000Z
-SUMMARY:Decor: Esse risco virou uma festa
-DESCRIPTION:Reel às 18h.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Hora de postar
-TRIGGER:-PT60M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-29-0@decordreams-plano
-DTSTAMP:20261223T180000Z
-DTSTART;VALUE=DATE:20270129
-DTEND;VALUE=DATE:20270130
-SUMMARY:As duas: Datas livres
-DESCRIPTION:Story com os fins de semana abertos até abril.
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-30-0@decordreams-plano
-DTSTAMP:20261223T180000Z
-DTSTART:20270130T150000Z
-DTEND:20270130T153000Z
-SUMMARY:Kids: Festa pronta: mais um aniversário
-DESCRIPTION:Carrossel ao meio-dia.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Hora de postar
-TRIGGER:-PT60M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-31-0@decordreams-plano
-DTSTAMP:20261223T180000Z
+UID:v2-31@decordreams-plano
+DTSTAMP:20261223T193000Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
-SUMMARY:Olhar os números juntos
+SUMMARY:Fazer: Olhar os números juntos
 DESCRIPTION:Quantas chamaram\, quantas fecharam\, de onde vieram e qua
  nta gente nova viu.
+END:VEVENT
+BEGIN:VEVENT
+UID:v2-32@decordreams-plano
+DTSTAMP:20261223T193000Z
+DTSTART:20270125T210000Z
+DTEND:20270125T213000Z
+SUMMARY:Postar (Kids): 1 ou 2?
+DESCRIPTION:Etiqueta de festa infantil. O povo vota.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:v2-33@decordreams-plano
+DTSTAMP:20261223T193000Z
+DTSTART:20270127T210000Z
+DTEND:20270127T213000Z
+SUMMARY:Postar (Decor): Antes\, durante e depois
+DESCRIPTION:Uma festa antiga\, no mesmo ângulo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hora de postar
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:v2-34@decordreams-plano
+DTSTAMP:20261223T193000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Postar (Decor e Kids): Datas livres
+DESCRIPTION:Os fins de semana abertos até abril.
+END:VEVENT
+BEGIN:VEVENT
+UID:v2-35@decordreams-plano
+DTSTAMP:20261223T193000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Postar (Decor e Kids): Me conta sua festa
+DESCRIPTION:A segunda rodada.
 END:VEVENT
 END:VCALENDAR
