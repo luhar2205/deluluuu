@@ -8,8 +8,8 @@ UID:g0@decordreams-2027
 DTSTAMP:20261223T203000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
-SUMMARY:Fazer: Pedir a revisão da conta de anúncios
-DESCRIPTION:Só você consegue pedir. Me chama que a gente faz junto.
+SUMMARY:Fazer: Deixar os anúncios prontos comigo
+DESCRIPTION:Me chama que a gente faz junto.
 END:VEVENT
 BEGIN:VEVENT
 UID:g1@decordreams-2027
@@ -139,7 +139,7 @@ DTSTAMP:20261223T203000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Fazer: Ligar o anúncio que leva pro WhatsApp
-DESCRIPTION:Se a conta já estiver liberada.
+DESCRIPTION:O vídeo que foi melhor sem pagar.
 END:VEVENT
 BEGIN:VEVENT
 UID:g17@decordreams-2027
