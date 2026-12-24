@@ -1,11 +1,11 @@
 const PERFIL={
 d:{nome:"Decor Dreams",faz:"A Decor Dreams ensina",frase:"Quem vai casar tá com medo de errar. Aqui você explica o que ninguém explicou pra ela, com a mão na massa.",
- bio:["Decoração de casamento, 15 anos e empresas","Do primeiro rabisco à última cadeira","Grande Vitória, ES"],
+ bio:["Decoração de casamento, 15 anos e empresas","Do primeiro rabisco até a festa pronta","📍 Grande Vitória, ES","👇 Me conta a data da sua festa"],
  ficha:[["Pra quem","Noiva, família da debutante e empresa"],["Promessa","Eu acompanho desde o primeiro rabisco"],["Jeito de falar","Amiga que entende do assunto"],["De onde parte","O perfil que você já tem. As fotos boas ficam"]],
  semana:["Antes de fechar",0,"Releitura ou flor",0,"Campanha do mês, 2 vezes","Story","Folga"],
  quadros:["Antes de fechar","Releitura","Flor com história","Campanha"]},
 k:{nome:"Decor Dreams Kids",faz:"A Kids emociona",frase:"A mãe segue o perfil que faz bem pra ela no fim do dia. Aqui tem uma novelinha toda quinta e mesa se transformando na terça.",
- bio:["Festa de criança, do tema à mesa","Novelinha nova toda quinta","Grande Vitória, ES"],
+ bio:["Festa de criança, do tema à mesa","Historinha pra quem já montou festa em casa","📍 Grande Vitória, ES","👇 Me conta o tema do aniversário"],
  ficha:[["Pra quem","Mãe, pai e avó de criança pequena"],["Promessa","A festa é dele. O cuidado é com você também"],["Jeito de falar","Leve e carinhoso. Dá pra rir e dá pra chorar"],["De onde parte","Do zero. O seu perfil pessoal é arquivado"]],
  semana:[0,"Dica, mesa ou brincadeira",0,"Novelinha",0,"Story","Folga"],
  quadros:["Novelinha","Dica","Mesa","1 ou 2"]}
@@ -29,10 +29,10 @@ const QUADRO={
 "Datas livres":{m:"a",dia:"A cada 15 dias, no story",dura:"1 tela",serve:"Dá pressa pra quem já quer.",img:"seg1-3",passos:["O calendário na mesa","Os dias livres circulados","Me chama"],cta:"Tem o seu dia aí? Me chama."}
 };
 const TAREFAS=[
-["Antes do Natal",[["2026-12-23","Deixar os anúncios prontos comigo","Me chama que a gente faz junto."],["2026-12-23","Ligar a resposta automática do WhatsApp","O texto já tá comigo."],["2026-12-24","Criar o perfil no Google","Um só. Como empresa que vai até o cliente, seu endereço não aparece."]]],
+["Antes do Natal",[["2026-12-23","Deixar os anúncios prontos comigo","Me chama que a gente faz junto."],["2026-12-23","Ligar a resposta automática do WhatsApp","O texto já tá comigo."],["2026-12-24","Pedir avaliação no Google","Pra umas 10 clientes antigas, uma por uma. A mensagem tá pronta em Perfis, na parte do Google."]]],
 ["Até terça, 29 de dezembro",[["2026-12-29","Responder as perguntas em áudio","Tão na tela “Você”, no amarelo. É o mais importante da lista."],["2026-12-29","Separar as fotos boas","Foto com criança, só com autorização dos pais."],["2026-12-29","Mandar mensagem pra clientes antigas e parceiros","Quem pediu orçamento e sumiu também entra."]]],
 ["Gravar janeiro",[["2027-01-02","Mesa da cozinha, às 9h","É tudo a sua mão no papel. Rende mais do que parece.",["s1","s2","s3","s5","quinze","soneca","filme","filmekids"]],["2027-01-03","Parede branca, às 9h","Uma arrumação só, trocando a mesa.",["releitura1","simbolo","mesa","filme","filmekids"]],["2027-01-03","Praça, às 16h30","Seis pessoas bastam. Aborda dez.",["casamento"]],["2027-01-04","Flores, à tarde","Compra de manhã, monta na luz boa.",["flor1","filme"]],["2027-01-09","Acervo, às 9h","Prateleira, caixa e a porta baixa.",["pecas","voto","s4"]],["2027-01-10","A cena final do casamento","Com o que o povo pediu na praça.",["casamento"]]]],
-["Conferir e estrear",[["2027-01-07","Aprovar os vídeos da estreia","Eu mostro, você fala o que muda."],["2027-01-08","Conferir foto, nome, bio e destaques","Dos dois perfis. Fica pronto, sem trocar ainda."],["2027-01-11","Trocar os dois perfis às 9h","Foto, nome, bio, destaques e link."],["2027-01-11","Responder os comentários à noite","Todos, do seu jeito."],["2027-01-20","Ligar o anúncio que leva pro WhatsApp","O vídeo que foi melhor sem pagar."],["2027-01-31","Olhar os números comigo","Quantas chamaram, quantas fecharam e de qual perfil vieram."]]]
+["Conferir e estrear",[["2027-01-07","Aprovar os vídeos da estreia","Eu mostro, você fala o que muda."],["2027-01-08","Conferir foto, nome, bio e destaques","Dos dois perfis. Fica pronto, sem trocar ainda."],["2027-01-11","Trocar os dois perfis às 9h","@, foto, nome, bio, destaques e link. A ordem tá em Perfis."],["2027-01-11","Responder os comentários à noite","Todos, do seu jeito."],["2027-01-20","Ligar o anúncio que leva pro WhatsApp","O vídeo que foi melhor sem pagar."],["2027-01-31","Olhar os números comigo","Quantas chamaram, quantas fecharam e de qual perfil vieram."]]]
 ];
 const COMIGO=["Editar tudo e te mostrar antes de sair","Escrever a fala final com o que você me responder","Fazer a novelinha inteira","Trocar foto, bio e destaques","Cuidar do calendário e dos anúncios","Trazer os números no último dia do mês"];
 const VERBA=[["R$ 120","Anúncio que leva pro WhatsApp"],["R$ 50","O vídeo que foi melhor sem pagar"],["R$ 30","Uma ideia nova pra testar"]];
