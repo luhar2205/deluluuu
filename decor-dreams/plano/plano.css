@@ -164,3 +164,4 @@ div.av li{margin-top:6px}
 .av3{background:#fff;border-radius:4px 60px 4px 4px;padding:28px 40px 28px 28px;max-width:760px;margin:28px 0}
 .av3 p{margin:0 0 18px!important}
 @media(max-width:760px){.dests ul{grid-template-columns:1fr 1fr;gap:34px 18px}.dests li img{width:min(100%,150px);height:auto}.dests li p{font-size:16px}.campos>div{grid-template-columns:1fr}.cop{justify-self:start;margin-top:8px}#menu a{font-size:12.5px;padding:0 1px}.fone.novo{margin:8px}}
+.voltar{position:absolute;z-index:8;right:var(--g);top:78px;font-size:16px}@media(max-width:760px){.voltar{top:14px;right:20px}}
