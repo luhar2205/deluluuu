@@ -33,11 +33,11 @@ export const FOTOS = [
 export const TIPOS = {casamento: 'casamento', '15-anos': '15 anos', empresas: 'empresa', infantil: 'infantil', adulto: 'aniversário adulto'};
 
 export const FESTAS = [
-  {id: 'casamento', nome: 'Casamento', frase: 'Cerimônia e festa com a mesma ideia, do altar até a mesa do bolo.', capa: 'rosa', fotos: ['rosa', 'lago-canto', 'rosa-flor'], pronta: 'madeira', prontas: ['madeira', 'cerimonia'],
+  {id: 'casamento', nome: 'Casamento', frase: 'Cerimônia e festa com a mesma ideia, do altar até a mesa do bolo.', capa: 'rosa', fotos: ['rosa', 'lago-canto', 'rosa-flor'], pronta: 'f-lago', prontas: ['f-lago', 'f-rosa', 'f-altar', 'f-lavanda', 'f-pink', 'f-mar'],
     abre: 'Eu gosto de começar pelo que o casal já tem: o lugar, uma cor, uma foto guardada no celular. Daí nós desenhamos no papel como vai ficar a cerimônia, a mesa e a entrada. Só depois eu faço o orçamento.',
     vai: ['Altar, arco ou pergolado', 'Passarela e cadeiras da cerimônia', 'Mesa do bolo e dos doces', 'Mesas dos convidados', 'Flores, folhagem e luz', 'Entrada e cantinho das lembranças'],
     perguntas: ['A data, mesmo que seja só o mês', 'O lugar da cerimônia e o da festa', 'Quantas pessoas vocês vão chamar', 'Uma cor que vocês gostam e uma que não querem ver']},
-  {id: '15-anos', nome: '15 anos', frase: 'A festa tem que parecer com ela, e não com a de todo mundo.', capa: '3d-quinze', fotos: ['3d-quinze', '3d-cerimonia', '3d-lounge'], pronta: 'quinze', prontas: ['quinze'],
+  {id: '15-anos', nome: '15 anos', frase: 'A festa tem que parecer com ela, e não com a de todo mundo.', capa: '3d-quinze', fotos: ['3d-quinze', '3d-cerimonia', '3d-lounge'], pronta: 'f-serenity', prontas: ['f-serenity', 'quinze'],
     abre: 'Na festa de 15 eu converso com duas pessoas: a mãe e a filha. Cada uma imagina uma coisa, e o desenho no papel ajuda as duas a verem a mesma festa. A cor preferida, a música, o vestido, tudo isso entra no projeto.',
     vai: ['Mesa do bolo', 'Painéis e cortina de luz', 'Número 15 iluminado', 'Entrada da debutante', 'Pista e lounge', 'Mesas dos convidados'],
     perguntas: ['A data e o espaço', 'O que ela mais gosta: cor, música, um lugar', 'Se já tem vestido ou uma referência dele', 'Quantos convidados, entre família e amigos']},
@@ -45,7 +45,7 @@ export const FESTAS = [
     abre: 'Evento de empresa também é gente recebendo gente. Eu penso primeiro em como a pessoa entra, onde ela senta e onde ela conversa. A marca aparece na cor e nos detalhes, sem virar propaganda no meio do jantar.',
     vai: ['Entrada e recepção', 'Mesas dos convidados', 'Lounge pra conversar', 'Palco e painel', 'Flores e folhagem', 'As cores da empresa'],
     perguntas: ['O dia, o horário e o lugar', 'Quantas pessoas vão', 'Se tem palco, jantar ou premiação', 'As cores e o logo da empresa']},
-  {id: 'infantil', nome: 'Festa infantil', kids: true, frase: 'O tema é da criança. A trabalheira é nossa.', capa: 'arca', fotos: ['arca', 'minnie-mesa', 'amarelo-balao'], pronta: 'infantil', prontas: ['infantil'],
+  {id: 'infantil', nome: 'Festa infantil', kids: true, frase: 'O tema é da criança. A trabalheira é nossa.', capa: 'arca', fotos: ['arca', 'minnie-mesa', 'amarelo-balao'], pronta: 'f-arca', prontas: ['f-arca', 'f-bolinha', 'f-amarelo', 'infantil'],
     abre: 'Eu comecei fazendo festa de criança dentro de casa, e continuo gostando de ver a cara delas quando entram. Me conta o que seu filho ama hoje. Pode ser um bicho, uma cor ou um assunto que ele repete o dia inteiro.',
     vai: ['Painéis e balões', 'Mesa do bolo e dos doces', 'Cilindros e bichos de pelúcia', 'Número ou nome iluminado', 'Lugar das lembrancinhas', 'Cantinho pra foto'],
     perguntas: ['O dia e o lugar, até se for em casa', 'Quantos anos vai fazer', 'Do que ele ou ela mais gosta agora', 'Quantas crianças vão']},
@@ -63,7 +63,7 @@ export const DUVIDAS = [
   ['Quanto custa uma decoração?', 'Cada festa é um projeto, então o valor sai depois da conversa e do desenho. Pra começar, me conta a data, o lugar e quantas pessoas vão.'],
   ['Você atende onde?', `Na Grande Vitória: ${CIDADES}. Se a sua festa é em outra cidade do Espírito Santo, me chama que nós vemos juntas.`],
   ['Preciso saber o tema antes de chamar?', 'Não. Uma foto, uma cor ou uma música já ajudam. O resto nós descobrimos na conversa.'],
-  ['O que é o montador de festa?', 'É um brinquedo sério: você arrasta as peças, troca as cores e me manda a ideia pronta. As peças do montador são ilustrativas. As de verdade eu mostro no projeto.'],
+  ['O que é o montador de festa?', 'É um jeito de me mostrar o que está na sua cabeça. Você abre uma festa pronta, troca as cores, muda as peças de lugar e me manda. As peças são ilustrativas. As de verdade eu mostro no projeto.'],
   ['Você faz festa em casa?', 'Faço. Foi assim que a Decor Dreams cresceu, com festa pequena dentro de casa.'],
   ['Decora só a cerimônia ou só a mesa?', 'Me conta o que você precisa e eu te digo como dá pra fazer.'],
 ];
@@ -109,5 +109,7 @@ export const SOBRE = {
     'Aí vieram as festas em casa. Família pequena, mesa na sala, e a vontade de comemorar mesmo assim. Foi ali que a Decor Dreams cresceu.',
     'Hoje nós fazemos casamento, 15 anos, evento de empresa e festa infantil na Grande Vitória. Meu esposo é meu braço direito. Ele comprou o meu sonho.',
     'E eu compro o sonho de quem me chama. Cada pessoa tem o seu jeitinho, então cada festa é um projeto.'],
+  casas: [['d', 'Decor Dreams', 'Casamento, 15 anos e festa de empresa. Aqui eu sento com o casal, com a mãe e a filha ou com quem cuida do evento, e nós desenhamos juntos.', 'festas/', 'ver as festas'], ['k', 'Decor Dreams Kids', 'Festa de criança. Foi por ela que tudo cresceu, com aniversário na sala de casa. Eu também sou mãe, então sei a correria que é.', 'festas/infantil/', 'ver festa infantil']],
+  credo: [['Decoração não é milagre', 'É planejamento, amor e responsabilidade. Por isso eu começo pelo papel.'], ['Eu compro o sonho de quem me chama', 'Quando eu olho pro sonho de alguém, eu entro nele. Se é importante pra você, vira importante pra mim.'], ['Cada pessoa tem o seu jeitinho', 'Então não tem festa repetida. Uma foto de referência ajuda, mas a sua festa sai com a sua cara.'], ['A festa acaba, o trabalho não', 'Tem a desmontagem, que ninguém vê. Nós voltamos, guardamos tudo e você descansa.']],
   linha: [['2020', 'Começo em janeiro. Semanas depois, a pandemia.'], ['festas em casa', 'As famílias continuaram comemorando, e nós fomos juntas.'], ['2026', 'Primeiro Workshop de Balões Orgânicos, em julho. Confraternizações de empresa no fim do ano.'], ['2027', 'Sete anos de Decor Dreams.']],
 };
