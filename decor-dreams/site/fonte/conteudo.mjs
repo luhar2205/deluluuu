@@ -23,7 +23,6 @@ export const FOTOS = [
   ['coracao', 'Mesinhas de vime com bolo branco e folhagem em forma de coração', 'casamento', 'f'],
   ['lago-altar', 'Altar com tecido branco e flores embaixo de uma árvore', 'casamento', 'f'],
   ['bela', 'Mesa de 15 anos em vermelho e dourado, com cascata de rosas no bolo', '15-anos', 'f'],
-  ['setenta', 'Aniversário de 70 anos com parede rosa, folhagem pendurada e doces na mesa de madeira', 'adulto', 'f'],
   ['gerbera', 'Três mesas ripadas com bolo de gérberas vermelhas e flores laranja', 'casamento', 'f'],
   ['arca', 'Festa Arca de Noé com balões em tons claros, mesa em forma de barco e bichos de pelúcia', 'infantil', 'f'],
   ['safari', 'Festa safári com balões pêssego e verde, samambaia e leão de pelúcia', 'infantil', 'f'],
@@ -222,7 +221,6 @@ export const FICHAS = [
   ['arca', 'infantil', 'Arca de Noé', 'Mesa em forma de barco, painel redondo, arco-íris e arco de balões, bichos de pelúcia.', 'O barco é uma mesa ripada vestida de outro jeito. O tema entrou na peça, não só no papel.'],
   ['lavanda-mesa', 'casamento', 'Fileira de lavanda', 'Mesa espelhada, flor de ponta a ponta, cestos de vime e samambaias.', 'Uma fileira de flor no lugar de vários vasos. A mesa parece maior e mais calma.'],
   ['empresa-lounge', 'empresas', 'Lounge de empresa', 'Bancos de madeira, almofadas vermelhas, mesinhas e folhagem.', 'Lugar pra sentar e conversar longe do palco. A cor da empresa fica na almofada.'],
-  ['setenta', 'adulto', 'Setenta anos em rosa', 'Parede em tecido rosa, folhagem e lâmpadas penduradas, mesa de madeira com doces.', 'O arranjo pendurado enche a parede sem ocupar o chão.'],
 ];
 export const CADERNO = [
   ['janeiro de 2020', 'cerejeira', 'O começo', 'Abri a Decor Dreams em janeiro. Semanas depois a pandemia fechou tudo, e eu achei que os meus projetos não iam dar certo.'],
