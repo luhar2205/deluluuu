@@ -115,7 +115,7 @@ export const DUVIDAS = [
   ['Quanto custa uma decoração?', 'Cada festa é um projeto, então o valor sai depois da conversa e do desenho. Pra começar, me conta a data, o lugar e quantas pessoas vão.'],
   ['Você atende onde?', `Na Grande Vitória: ${CIDADES}. Se a sua festa é em outra cidade do Espírito Santo, me chama que nós vemos juntas.`],
   ['Preciso saber o tema antes de chamar?', 'Não. Uma foto, uma cor ou uma música já ajudam. O resto nós descobrimos na conversa.'],
-  ['O que é o montador de festa?', 'É um jeito de me mostrar o que está na sua cabeça. Você abre uma festa pronta, troca as cores, muda as peças de lugar e me manda. As peças são ilustrativas. As de verdade eu mostro no projeto.'],
+  ['O que é o montador de festa?', 'É onde eu monto o seu projeto em 3D. É uma área fechada: quem já está fazendo a festa comigo recebe um código, entra, troca cor, muda peça de lugar e me devolve. As peças são ilustrativas. As de verdade eu mostro no projeto.'],
   ['Dá pra ver a festa no meu salão antes?', 'Dá. Você tira uma foto do espaço vazio e eu monto o seu projeto em 3D dentro dela. Eu libero essa parte pra quem já está fazendo a festa comigo.'],
   ['As flores são naturais?', 'Pode ser. Já trabalhei com natural, com permanente e com as duas juntas. No projeto nós vemos o que combina com a data, com o horário e com o lugar.'],
   ['Você faz festa em casa?', 'Faço. Foi assim que a Decor Dreams cresceu, com festa pequena dentro de casa.'],
