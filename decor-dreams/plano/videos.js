@@ -58,7 +58,7 @@ const VIDEOS=[
  [5,"simbolo-3","Você põe o arco do lado.","Um arco.","","arco"],
  [5,"simbolo-4","A bola entra rolando.","E uma bola, que sempre foge.","","bola"],
  [6,"simbolo-5","As três juntas, de frente.","Olha de longe. É a minha marca nova.","","decor dreams"],
- [7,"simbolo-6","O papel com o mesmo desenho na frente.","Decór dríms. Agora você já sabe falar. E na sua festa, quais seriam as três peças?","","quais são as suas três?"]],
+ [7,"simbolo-6","O papel com o mesmo desenho na frente.","Decor Dreams. Agora você já sabe falar. E na sua festa, quais seriam as três peças?","","quais são as suas três?"]],
  legenda:"Painel, arco e bola. Trabalho com isso há anos e só agora virou símbolo. Quais são as três peças da sua festa?",
  confere:["Quer contar de onde veio o nome? Se tiver história, ela entra no lugar da frase “é a minha marca nova”."]},
 {id:"s1",m:"d",q:"Antes de fechar",ep:1,data:"2027-01-18",n:"Antes de fechar 1: a data",capa:"seg1-3",
