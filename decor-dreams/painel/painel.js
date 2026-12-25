@@ -1,7 +1,7 @@
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEMO=new URLSearchParams(location.search).has('exemplo'),K='dd-painel',KN='dd-nuvem',id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:v%1?2:0}),dbr=s=>{const d=dt(s);return d?d.toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric'}).replace(/\./g,''):'sem data'};
-const TB=['clientes','festas','lanc','feito','plano','orcs','itens','agenda','recados','posts','pedidos'],vazio=()=>({...Object.fromEntries(TB.map(t=>[t,{}])),cfg:{}});let db=vazio(),nv={},tela='hoje',busca='',sujo=false;
+const TB=['clientes','festas','lanc','feito','plano','orcs','itens','agenda','recados','posts','pedidos','acessos'],vazio=()=>({...Object.fromEntries(TB.map(t=>[t,{}])),cfg:{}});let db=vazio(),nv={},tela='hoje',busca='',sujo=false;
 try{if(!DEMO){db={...vazio(),...JSON.parse(localStorage.getItem(K)||'{}')};nv=JSON.parse(localStorage.getItem(KN)||'{}')}}catch{}
 
 let falhou=false;function guarda(){if(DEMO)return;try{localStorage.setItem(K,JSON.stringify(db));falhou=false}catch{falhou=true;aviso('Não consegui salvar neste aparelho. Baixe uma cópia agora.')}sujo=true;clearTimeout(guarda.t);guarda.t=setTimeout(sinc,2500);selo()}
