@@ -39,7 +39,7 @@ function corta_(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001
 /* pedido que vem do site: entra sem chave, mas so pode criar pedido, com tamanho limitado e no maximo 40 por hora */
 function pedido_(p) {
   var c = CacheService.getScriptCache(), n = Number(c.get('pedidos') || 0); if (n >= 40) return resp_({ ok: false }); c.put('pedidos', String(n + 1), 3600);
-  p = p || {}; var v = { id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), alt: Date.now(), origem: corta_(p.origem, 20), nome: corta_(p.nome, 60), tipo: corta_(p.tipo, 20), data: /^\d{4}-\d{2}-\d{2}$/.test(p.data || '') ? p.data : '', mes: corta_(p.mes, 40), lugar: corta_(p.lugar, 120), gente: corta_(p.gente, 30), ideia: corta_(p.ideia, 600), cores: corta_(p.cores, 60), montagem: String(p.montagem || '').replace(/[^\w,;|.\-]/g, '').slice(0, 2500) };
+  p = p || {}; var v = { id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), alt: Date.now(), origem: corta_(p.origem, 20), nome: corta_(p.nome, 60), tipo: corta_(p.tipo, 20), data: /^\d{4}-\d{2}-\d{2}$/.test(p.data || '') ? p.data : '', mes: corta_(p.mes, 40), lugar: corta_(p.lugar, 120), gente: corta_(p.gente, 30), ideia: corta_(p.ideia, 600), cores: corta_(p.cores, 200), montagem: String(p.montagem || '').replace(/[^\w,;|.\-]/g, '').slice(0, 4500) };
   if (!v.nome && !v.montagem) return resp_({ ok: false });
   var t = LockService.getScriptLock(); if (!t.tryLock(10000)) return resp_({ ok: false });
   try { aba_().appendRow(linha_('pedidos', v.id, v)); } finally { t.releaseLock(); }
