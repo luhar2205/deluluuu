@@ -1,0 +1,32 @@
+/* fala = o que o narrador diz. t = o que aparece grande na tela. Quando o áudio chegar, TEMPOS troca as durações. */
+export const FALAS = {
+cliente: [
+ ['E se você montasse a sua festa antes de pedir o orçamento?', 'E se você montasse a festa antes do orçamento?', 3.9],
+ ['Esse é o site novo da Decor Dreams.', 'Esse é o site novo da Decor Dreams', 3.0],
+ ['Aqui você escolhe: casamento, quinze anos, empresa ou infantil.', 'Casamento, 15 anos, empresa ou infantil', 4.0],
+ ['E vê de perto o que a Franciana já montou.', 'Aqui, o que a Franciana já montou', 3.3],
+ ['Mas o bom mesmo tá aqui. Abre uma festa pronta em três dê, e troca a cor.', 'Abre uma festa em 3D e troca a cor', 4.9],
+ ['Depois, arrasta. Quer o urso do outro lado? Leva o urso.', 'Quer o urso do outro lado? Leva o urso', 4.3],
+ ['Gostou? Toca em mandar. Ela recebe igualzinho ao que você fez.', 'Gostou? Manda. Ela recebe igual', 4.4],
+ ['Prefere só contar? São seis perguntas rápidas.', 'Prefere só contar? São 6 perguntas', 4.4],
+ ['No fim, a mensagem já vai pronta pro WhatsApp.', 'A mensagem vai pronta pro WhatsApp', 3.5],
+ ['Decor Dreams. O link tá na bio. Conta a sua festa pra ela.', '', 4.6]],
+mae: [
+ ['Franciana, esse é o seu painel. Vou te mostrar tudo, com calma.', 'Esse é o seu painel', 4.8],
+ ['Todo dia de manhã, abre a tela hoje. Lá em cima tem quatro números.', 'De manhã, abre a tela hoje', 5.0],
+ ['Quantos orçamentos você mandou. Quantas festas fechou. Quem falta chamar. E quanto tem pra receber.', 'Quatro números pra olhar', 7.4],
+ ['Quando alguém pede pelo site, aparece aqui, em amarelo.', 'Pedido do site vem em amarelo', 4.5],
+ ['Embaixo fica quem você precisa chamar. A mensagem já tá escrita. É só tocar e mandar.', 'Quem chamar, com a mensagem pronta', 6.2],
+ ['Chegou conversa no WhatsApp? Toca em fazer um orçamento.', 'Chegou conversa? Faz um orçamento', 4.5],
+ ['Copia a conversa, cola aqui, e toca em ler.', 'Cola a conversa e toca em ler', 5.0],
+ ['Ele separa o nome, a data, o lugar, as cores e as peças. Você só confere.', 'Ele separa tudo. Você confere', 6.4],
+ ['Nas peças, usa o mais e o menos. Se ela montou em três dê, a imagem já vem junto.', 'Peças: usa o mais e o menos', 6.8],
+ ['Depois, conta o trabalho. Suas horas, ajudantes e a estrada.', 'Conta o seu trabalho', 4.8],
+ ['Aí vem o preço. O mínimo só paga as contas. O justo deixa a parte da empresa. O folgado é pra festa mais difícil.', 'Mínimo, justo ou folgado', 9.0],
+ ['Toca em fazer o pê dê éfe. Ele sai com o nome dela, as cores e o desenho da festa.', 'O PDF sai com a cara da festa', 6.8],
+ ['E dali vai direto pro WhatsApp da cliente.', 'E vai pro WhatsApp dela', 3.6],
+ ['Ela aceitou? Abre a festa e toca em fechou. Coloca o sinal e a data do resto.', 'Ela aceitou? Toca em fechou', 6.2],
+ ['Quando o dinheiro cair, toca em recebi. A conta se arruma sozinha.', 'O dinheiro caiu? Toca em recebi', 5.2],
+ ['Antes de começar, preenche duas coisas. Quanto custa cada peça. E quanto vale a sua hora.', 'Antes: custo das peças e a sua hora', 7.0],
+ ['E os aniversários? Ele lembra você antes.', 'Os aniversários, ele lembra', 4.0],
+ ['É isso. Abre a tela hoje, todo dia. O resto ele te lembra.', '', 5.6]]};

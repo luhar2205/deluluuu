@@ -1,0 +1,2 @@
+import {createRequire} from 'module';const r=createRequire('/home/claude/dd/package.json');let pw;try{pw=r('playwright')}catch{pw=createRequire('/usr/lib/node_modules/x')('playwright')}export default pw;
+export const abre=async(o={})=>{const b=await pw.chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,...o});return [b,c]};
