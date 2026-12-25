@@ -3,7 +3,7 @@ const HJ=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.
 const dt=s=>{const[a,m,d]=String(s||'').split('-').map(Number);return a&&m&&d?new Date(a,m-1,d):null};
 const iso=d=>d?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`:'';
 const dias=(a,b)=>Math.round((b-a)/864e5);
-const TIPOS={infantil:'festa infantil',casamento:'casamento','15':'15 anos',cha:'chá de bebê',outro:'outra festa'};
+const TIPOS={infantil:'festa infantil',casamento:'casamento','15':'15 anos',cha:'chá de bebê',empresa:'festa de empresa',outro:'outra festa'};
 const ST={conversa:'conversando',orcamento:'orçamento enviado',fechada:'fechada',feita:'feita',perdida:'não fechou'};
 /* próxima vez que a data (dia e mês) acontece; 29/2 vira 28/2 */
 function proxima(d,h){let f=a=>{const x=new Date(a,d.getMonth(),d.getDate());return x.getMonth()===d.getMonth()?x:new Date(a,d.getMonth()+1,0)};let x=f(h.getFullYear());if(dias(h,x)<-3)x=f(h.getFullYear()+1);return x}
@@ -55,9 +55,9 @@ const parte=v=>{const a=Math.round(v*.6/5)*5,b=Math.round(v*.25/5)*5;return[a,b,
 /* planilha colada: nome; telefone; criança; data; tipo; tema */
 function importa(t){const o=[],erros=[];t.split(/\r?\n/).forEach((l,i)=>{if(!l.trim())return;const p=l.split(/\t|;/).map(s=>s.trim());if(/^nome/i.test(p[0])&&i===0)return;const[nome,fone,pessoa,data,tipo,tema]=p,m=/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?$/.exec(data||'');if(!nome){erros.push(i+1);return}
  let d=null;if(m){const a=m[3]?(m[3].length===2?2000+ +m[3]:+m[3]):HJ().getFullYear();const x=new Date(a,m[2]-1,+m[1]);if(x.getMonth()===m[2]-1)d=x}if(data&&!d){erros.push(i+1);return}
- const s=(tipo||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),tp=/casa/.test(s)?'casamento':/15|debut/.test(s)?'15':/cha|beb/.test(s)?'cha':/infan|crian|aniv/.test(s)||pessoa?'infantil':'outro';o.push({nome,fone:fone||'',pessoa:pessoa||'',data:iso(d),tipo:tp,tema:tema||''})});return{o,erros}}
+ const s=(tipo||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),tp=/casa/.test(s)?'casamento':/15|debut/.test(s)?'15':/cha|beb/.test(s)?'cha':/empres|confra/.test(s)?'empresa':/infan|crian|aniv/.test(s)||pessoa?'infantil':'outro';o.push({nome,fone:fone||'',pessoa:pessoa||'',data:iso(d),tipo:tp,tema:tema||''})});return{o,erros}}
 const PLANO=[
-[0,'2027-01-18','A porta abriu','as duas','Lançamento da marca nova. Troca foto, bio, nome e destaques dos dois perfis no mesmo dia.',['chamar no WhatsApp quem fez festa infantil em 2025 e 2026','montar e gravar a mesa do lançamento, de 4 a 10','stories de suspense, de 11 a 17','trocar tudo dia 18 e postar o filme de abertura','anúncio da Kids a partir do dia 19'],'Kids'],
+[0,'2027-01-02','A porta abriu','as duas','Lançamento da marca nova, dia 2 ao meio-dia. Troca foto, bio, nome e destaques dos dois perfis no mesmo dia, e o site entra no ar.',['separar a lista de quem fez festa em 2025 e 2026','trocar tudo no dia 2, ao meio-dia','postar o filme de abertura','pôr o link do site na bio dos dois perfis','chamar no WhatsApp quem já é cliente e mostrar o montador'],'Kids'],
 [1,'2027-02-09','Bloquinho na sala','Kids','Carnaval pequeno, em casa ou no salão do prédio: painel, arco e confete pra fotos. Bom pra quem quer festa sem gastar muito.',['definir com ela preço e o que vai no kit','postar o kit até 25 de janeiro','chamar as famílias com aniversário de março a julho'],'Kids'],
 [2,'2027-03-28','A caça ao ovo','Kids','Cantinho de Páscoa pra casa, escola e condomínio. Uma montagem atende várias crianças.',['oferecer pra 10 condomínios e escolas até 5 de março','gravar uma montagem do vazio ao pronto','chamar as famílias com aniversário de abril a agosto'],'Kids'],
 [3,'2027-04-05','Primeiro aninho','Kids','Mês das famílias com bebê. Chamar quem fez chá de bebê entre junho e setembro de 2026.',['separar a lista de chás','carrossel: o que cabe numa festa de 1 ano','começar a abrir o segundo semestre da Decor'],'metade Kids, metade Decor'],

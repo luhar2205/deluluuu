@@ -1,0 +1,4 @@
+/* Tira a foto de uma montagem sem abrir a tela do montador. Usado pelo painel pra pôr o 3D no orçamento. */
+import {cria, PECAS, PALETAS} from './cena.js';
+let M; export function foto(m, w = 1400, h = 1050) { if (!M) { const c = document.createElement('canvas'), d = document.createElement('div'); d.append(c); M = cria(c, {fixo: true, dpr: 1}); } if (!M.abre(m)) return null; const s = new Set(M.st.itens.map(i => i.id)); M.cam.position.set(.7, 1.7, s.has('convidados') || s.has('cadeiras') ? 7.6 : 6.7); return M.foto(w, h); }
+export const lista = m => { const [a, b] = m.split('|'), c = {}; (b || '').split(';').forEach(l => { const id = l.split(',')[0]; if (PECAS[id]) c[id] = (c[id] || 0) + 1; }); return {cores: PALETAS[+a.split(',')[1]]?.slice(1) || [], nomeCores: PALETAS[+a.split(',')[1]]?.[0] || '', pecas: Object.entries(c).map(([id, q]) => [id, PECAS[id].n, q])}; };

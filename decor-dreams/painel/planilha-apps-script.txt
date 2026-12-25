@@ -1,0 +1,83 @@
+/* Painel Decor Dreams: guarda os dados na planilha da Franciana, recebe os pedidos do site e manda o resumo do dia.
+   COMO LIGAR (uns 5 minutos, na conta Google dela)
+   1. Abra uma planilha nova. Menu Extensoes > Apps Script. Apague o que tiver e cole isto tudo. Salve.
+   2. No topo, escolha a funcao "preparar" e clique em Executar. Autorize. A chave aparece no Registro de execucao.
+   3. Escolha a funcao "ligarResumo" e clique em Executar. Todo dia, perto das 7h, chega um e-mail com o que fazer.
+   4. Implantar > Nova implantacao > App da Web. Executar como: Eu. Quem pode acessar: Qualquer pessoa.
+   5. No painel, em mais > ajustes e planilha, cole o link que termina em /exec e a chave.
+   6. Pro site mandar os pedidos sozinho, o mesmo link vai no arquivo site/dados.js. So o link, NUNCA a chave.
+   A chave e a senha dos dados das clientes: nao poste, nao mande em grupo. */
+var TABELAS = ['clientes', 'festas', 'lanc', 'feito', 'plano', 'orcs', 'itens', 'agenda', 'recados', 'posts', 'pedidos', 'cfg'];
+function preparar() {
+  var p = PropertiesService.getScriptProperties();
+  p.setProperty('PLANILHA', SpreadsheetApp.getActiveSpreadsheet().getId());
+  if (!p.getProperty('CHAVE')) p.setProperty('CHAVE', (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 40));
+  aba_(); console.log('CHAVE: ' + p.getProperty('CHAVE'));
+}
+function trocarChave() { PropertiesService.getScriptProperties().deleteProperty('CHAVE'); preparar(); }
+function aba_() {
+  var s = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('PLANILHA')), a = s.getSheetByName('painel');
+  if (!a) { a = s.insertSheet('painel'); a.getRange('A:H').setNumberFormat('@'); a.appendRow(['tabela', 'id', 'alterado', 'nome', 'telefone', 'data', 'situacao', 'dados']); a.setFrozenRows(1); }
+  return a;
+}
+function resp_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function linha_(t, k, v) { return [t, String(k), String(Number(v.alt) || 0), txt_(v.nome || v.desc || v.titulo), txt_(v.fone), txt_(v.data), txt_(v.apagado ? 'apagado' : v.status || v.tipo), JSON.stringify(v)]; }
+function tudo_() { var o = {}; TABELAS.forEach(function (t) { o[t] = []; }); aba_().getDataRange().getValues().slice(1).forEach(function (l) { try { var v = JSON.parse(l[7]); if (!v.apagado && o[l[0]]) o[l[0]].push(v); } catch (x) {} }); return o; }
+/* o site le daqui so o que ela mandou publicar */
+function doGet(e) {
+  if (!e || !e.parameter || e.parameter.acao !== 'site') return resp_({ ok: false, erro: 'use o painel' });
+  var c = CacheService.getScriptCache(), g = c.get('site');
+  if (!g) { var d = tudo_(); g = JSON.stringify({ ok: true,
+    recados: d.recados.filter(function (r) { return r.pode && r.texto; }).map(function (r) { return { nome: corta_(r.nome, 40), festa: corta_(r.festa, 60), texto: corta_(r.texto, 500) }; }),
+    posts: d.posts.filter(function (p) { return p.pub && p.titulo; }).sort(function (a, b) { return a.alt - b.alt; }).map(function (p) { return { titulo: corta_(p.titulo, 90), texto: corta_(p.texto, 400), link: corta_(p.link, 200), tipo: corta_(p.tipo, 20) }; }) }); if (g.length < 95000) c.put('site', g, 300); }
+  return ContentService.createTextOutput(g).setMimeType(ContentService.MimeType.JSON);
+}
+function corta_(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, n); }
+/* pedido que vem do site: entra sem chave, mas so pode criar pedido, com tamanho limitado e no maximo 40 por hora */
+function pedido_(p) {
+  var c = CacheService.getScriptCache(), n = Number(c.get('pedidos') || 0); if (n >= 40) return resp_({ ok: false }); c.put('pedidos', String(n + 1), 3600);
+  p = p || {}; var v = { id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), alt: Date.now(), origem: corta_(p.origem, 20), nome: corta_(p.nome, 60), tipo: corta_(p.tipo, 20), data: /^\d{4}-\d{2}-\d{2}$/.test(p.data || '') ? p.data : '', mes: corta_(p.mes, 40), lugar: corta_(p.lugar, 120), gente: corta_(p.gente, 30), ideia: corta_(p.ideia, 600), cores: corta_(p.cores, 60), montagem: String(p.montagem || '').replace(/[^\w,;|.\-]/g, '').slice(0, 2500) };
+  if (!v.nome && !v.montagem) return resp_({ ok: false });
+  var t = LockService.getScriptLock(); if (!t.tryLock(10000)) return resp_({ ok: false });
+  try { aba_().appendRow(linha_('pedidos', v.id, v)); } finally { t.releaseLock(); }
+  try { MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Pedido novo no site: ' + (v.nome || 'montagem em 3D'), [v.nome, v.tipo, v.data || v.mes, v.lugar, v.gente, v.ideia].filter(String).join('\n') + '\n\nAbra o painel pra fazer o orcamento.'); } catch (x) {}
+  return resp_({ ok: true });
+}
+function doPost(e) {
+  var ch = PropertiesService.getScriptProperties().getProperty('CHAVE'), d;
+  try { d = JSON.parse(e.postData.contents); } catch (x) { return resp_({ ok: false, erro: 'pedido errado' }); }
+  if (d.acao === 'pedido') return e.postData.contents.length < 9000 ? pedido_(d.pedido) : resp_({ ok: false });
+  if (!ch || d.chave !== ch) { Utilities.sleep(800); return resp_({ ok: false, erro: 'chave errada' }); }
+  var t = LockService.getScriptLock();
+  if (!t.tryLock(15000)) return resp_({ ok: false, erro: 'planilha ocupada' });
+  try {
+    var a = aba_(), L = a.getDataRange().getValues(), onde = {}, novas = [];
+    for (var i = 1; i < L.length; i++) onde[L[i][0] + '|' + L[i][1]] = i;
+    (d.registros || []).slice(0, 5000).forEach(function (r) {
+      if (TABELAS.indexOf(r.t) < 0 || !r.k || !r.v) return;
+      var v = r.v, alt = Number(v.alt) || 0, i = onde[r.t + '|' + r.k], linha = linha_(r.t, r.k, v);
+      if (linha[7].length > 45000) throw new Error('registro grande demais');
+      if (r.t === 'recados' || r.t === 'posts') CacheService.getScriptCache().remove('site');
+      if (i === undefined) { onde[r.t + '|' + r.k] = L.length + novas.length; novas.push(linha); }
+      else if (i < L.length && alt > Number(L[i][2])) { a.getRange(i + 1, 1, 1, 8).setValues([linha]); L[i] = linha; }
+    });
+    if (novas.length) a.getRange(L.length + 1, 1, novas.length, 8).setNumberFormat('@').setValues(novas);
+    return resp_({ ok: true, registros: L.slice(1).concat(novas).map(function (l) { return { t: l[0], k: l[1], v: JSON.parse(l[7]) }; }) });
+  } catch (x) { return resp_({ ok: false, erro: String(x.message || x) }); } finally { t.releaseLock(); }
+}
+/* impede que um nome comecado por = vire formula */
+function txt_(s) { s = String(s == null ? '' : s); return /^[=+\-@]/.test(s) ? "'" + s : s; }
+/* e-mail da manha, so quando tem o que fazer */
+function ligarResumo() { ScriptApp.getProjectTriggers().forEach(function (g) { if (g.getHandlerFunction() === 'resumoDoDia') ScriptApp.deleteTrigger(g); }); ScriptApp.newTrigger('resumoDoDia').timeBased().everyDays(1).atHour(7).inTimezone('America/Sao_Paulo').create(); resumoDoDia(); }
+function resumo_(d, h) {
+  var o = [], D = function (s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }, q = function (x) { return Math.round((x - h) / 864e5); }, br = function (x) { return ('0' + x.getDate()).slice(-2) + '/' + ('0' + (x.getMonth() + 1)).slice(-2); }, nome = {}; d.clientes.forEach(function (c) { nome[c.id] = c.nome; });
+  var sec = function (t, L) { if (L.length) o.push(t + '\n' + L.map(function (l) { return '- ' + l; }).join('\n')); };
+  sec('Pedidos do site sem resposta', d.pedidos.filter(function (p) { return !p.visto; }).map(function (p) { return (p.nome || 'montagem em 3D') + (p.mes || p.data ? ', ' + (p.mes || p.data) : ''); }));
+  sec('Mensagens marcadas pra hoje', d.agenda.filter(function (a) { var x = D(a.data); return !a.ok && x && q(x) <= 0; }).map(function (a) { return (nome[a.cliente] || '') + ': ' + a.texto; }));
+  sec('Orcamentos parados ha 4 dias ou mais', d.festas.filter(function (f) { var x = D(f.mudou); return f.status === 'orcamento' && x && q(x) <= -4; }).map(function (f) { return nome[f.cliente] || ''; }));
+  sec('Festas nos proximos 7 dias', d.festas.filter(function (f) { var x = D(f.data); return f.status === 'fechada' && x && q(x) >= 0 && q(x) <= 7; }).map(function (f) { return br(D(f.data)) + ', ' + (nome[f.cliente] || '') + (f.local ? ', ' + f.local : ''); }));
+  var pg = []; d.festas.forEach(function (f) { if (f.status === 'fechada' || f.status === 'feita') (f.parc || []).forEach(function (p) { var x = D(p.d); if (!p.ok && x && q(x) <= 3) pg.push(br(x) + ', ' + (nome[f.cliente] || '') + ', R$ ' + p.v); }); }); sec('Pagamentos vencendo', pg);
+  var an = []; d.clientes.forEach(function (c) { if (!c.naochamar) (c.pessoas || []).forEach(function (p) { var x = D(p.nasc); if (!x) return; var y = new Date(h.getFullYear(), x.getMonth(), x.getDate()); if (y < h) y.setFullYear(y.getFullYear() + 1); if (q(y) === 90 || q(y) === 0) an.push(p.nome + ' (' + c.nome + '), ' + (q(y) ? 'faltam 90 dias' : 'e hoje')); }); }); sec('Aniversarios', an);
+  return o.join('\n\n');
+}
+function resumoDoDia() { var h = new Date(); h = new Date(h.getFullYear(), h.getMonth(), h.getDate()); var t = resumo_(tudo_(), h); if (t) MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Decor Dreams: o que fazer hoje', t); }
