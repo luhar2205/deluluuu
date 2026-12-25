@@ -17,6 +17,12 @@ function preparar() {
   if (!p.getProperty('CHAVE')) p.setProperty('CHAVE', (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 40));
   aba_(); console.log('CHAVE: ' + p.getProperty('CHAVE'));
 }
+/* confere se esta tudo ligado: execute e leia o Registro de execucao */
+function testar() {
+  var P = PropertiesService.getScriptProperties(); if (!P.getProperty('PLANILHA') || !P.getProperty('CHAVE')) { console.log('Falta executar a funcao preparar.'); return; }
+  var d = tudo_(), n = TABELAS.map(function (t) { return d[t].length ? t + ': ' + d[t].length : ''; }).filter(String); console.log('Planilha ligada. ' + (n.length ? 'Ja chegou do painel: ' + n.join(', ') : 'Ainda nao chegou nada do painel.'));
+  d.acessos.forEach(function (a) { console.log('Codigo de ' + a.nome + ': ' + (papel_(a.codigo) === 'cliente' ? 'vale ate ' + a.ate : 'NAO vale mais')); }); if (!d.acessos.length) console.log('Nenhum codigo liberado ainda.');
+}
 function trocarChave() { PropertiesService.getScriptProperties().deleteProperty('CHAVE'); preparar(); }
 function aba_() {
   var s = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('PLANILHA')), a = s.getSheetByName('painel');
@@ -47,7 +53,7 @@ function pedido_(p) {
   return resp_({ ok: true });
 }
 function mont_(m) { return String(m || '').replace(/[^\w\u00C0-\u00FF\u2665&+!,;|.\-]/g, '').slice(0, 4500); }
-/* area da foto do espaco: o codigo da Franciana (so a impressao digital fica aqui) e os que ela libera no painel, em "montador no espaco" */
+/* area da foto do espaco: o codigo da Franciana (so a impressao digital fica aqui) e os que ela libera no painel, em "montador em 3D" */
 var CASA = ['d84045d96d6ad6debfc555aa4b2d82c17e6b5abe13ad6a9381ea852ced4a45ea'];
 function papel_(codigo) {
   var c = String(codigo || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), k = CacheService.getScriptCache(), n = Number(k.get('codigos') || 0); if (c.length < 6 || c.length > 40 || n >= 60) return '';

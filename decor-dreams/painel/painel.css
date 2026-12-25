@@ -41,3 +41,5 @@ nav button{display:grid;justify-items:center;gap:4px;font-size:14.5px;padding:7p
 .m3 a{color:inherit}
 
 a.cheio{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;background:#5A4334;color:#F7F0E7;text-decoration:none}
+.rv{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #5A433422;margin:0}.rv b{text-align:right;font-weight:500}.rv span{opacity:.75;flex:none}
+.lig{padding-left:22px;display:grid;gap:10px;margin:10px 0}.lig button{margin-top:6px}
