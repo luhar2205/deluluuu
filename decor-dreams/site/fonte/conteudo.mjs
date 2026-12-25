@@ -115,7 +115,7 @@ export const DUVIDAS = [
   ['Quanto custa uma decoração?', 'Cada festa é um projeto, então o valor sai depois da conversa e do desenho. Pra começar, me conta a data, o lugar e quantas pessoas vão.'],
   ['Você atende onde?', `Na Grande Vitória: ${CIDADES}. Se a sua festa é em outra cidade do Espírito Santo, me chama que nós vemos juntas.`],
   ['Preciso saber o tema antes de chamar?', 'Não. Uma foto, uma cor ou uma música já ajudam. O resto nós descobrimos na conversa.'],
-  ['O que é o montador de festa?', 'É onde eu monto o seu projeto em 3D. É uma área fechada: quem já está fazendo a festa comigo recebe um código, entra, troca cor, muda peça de lugar e me devolve. As peças são ilustrativas. As de verdade eu mostro no projeto.'],
+  ['Eu consigo ver a festa pronta antes?', 'Consegue. Quem fecha comigo recebe um link só seu com o projeto em 3D. Você gira, olha cada peça e me diz se é isso. As peças do 3D são ilustrativas. As de verdade eu te mostro na nossa conversa.'],
   ['Dá pra ver a festa no meu salão antes?', 'Dá. Você tira uma foto do espaço vazio e eu monto o seu projeto em 3D dentro dela. Eu libero essa parte pra quem já está fazendo a festa comigo.'],
   ['As flores são naturais?', 'Pode ser. Já trabalhei com natural, com permanente e com as duas juntas. No projeto nós vemos o que combina com a data, com o horário e com o lugar.'],
   ['Você faz festa em casa?', 'Faço. Foi assim que a Decor Dreams cresceu, com festa pequena dentro de casa.'],
@@ -203,3 +203,55 @@ export const SOBRE = {
   credo: [['Decoração não é milagre', 'É planejamento, amor e responsabilidade. Por isso eu começo pelo papel.'], ['Eu compro o sonho de quem me chama', 'Quando eu olho pro sonho de alguém, eu entro nele. Se é importante pra você, vira importante pra mim.'], ['Cada pessoa tem o seu jeitinho', 'Então não tem festa repetida. Uma foto de referência ajuda, mas a sua festa sai com a sua cara.'], ['A festa acaba, o trabalho não', 'Tem a desmontagem, que ninguém vê. Nós voltamos, guardamos tudo e você descansa.']],
   linha: [['2020', 'Começo em janeiro. Semanas depois, a pandemia.'], ['festas em casa', 'As famílias continuaram comemorando, e nós fomos juntas.'], ['2026', 'Primeiro Workshop de Balões Orgânicos, em julho. Confraternizações de empresa no fim do ano.'], ['2027', 'Sete anos de Decor Dreams.']],
 };
+
+/* ---- home: cada parte existe por um motivo no caminho de quem chega.
+   1 entrada: entender em um segundo que a ideia vira festa. 2 comemorar: se achar. 3 fichas: ver prova.
+   4 franciana e recados: confiar em quem faz. 5 caminho: saber o que acontece depois do oi. 6 projeto em 3D: o diferencial.
+   7 guia: não se perder no site. 8 caderno: quem ainda pensa continua perto. 9 dúvidas. 10 chamada. */
+export const COMEMORAR = [
+  {id: 'casamento', nome: 'Casamento', foto: 'lilas', pra: 'Pra casal que quer cerimônia e festa com a mesma cara. Já fiz um de trinta convidados, do cartório pro almoço.',
+    resolvo: 'Altar, passarela, mesa do bolo, mesas dos convidados, flores e luz. Tudo sai de um desenho só.', recebe: 'O projeto no papel, o orçamento com cada item escrito, a montagem no dia e a desmontagem depois.', ver: 'ver casamentos'},
+  {id: '15-anos', nome: '15 anos', foto: 'bela', pra: 'Pra mãe e filha que imaginam festas diferentes.', resolvo: 'Escuto as duas e junto as ideias num desenho só, com a cor, a música e o vestido dela.', recebe: 'Mesa do bolo, painéis, luz e o 15 aceso, do jeito que as duas aprovaram.', ver: 'ver festas de 15'},
+  {id: 'infantil', nome: 'Festa infantil', kids: 1, foto: 'arca', pra: 'Pra mãe com pouco tempo e um filho que só fala de um assunto.', resolvo: 'O assunto dele vira painel, balão e mesa. Pode ser no salão ou na sala de casa.', recebe: 'A festa montada antes dos convidados e desmontada depois. Você só comemora.', ver: 'ver festas de criança'},
+  {id: 'empresas', nome: 'Festa de empresa', foto: 'empresa-lounge', pra: 'Pra quem cuida do evento e precisa que dê certo.', resolvo: 'Entrada, mesas e lounge nas cores da empresa.', recebe: 'Um projeto claro pra aprovar aí dentro, e a montagem no horário do espaço.', ver: 'ver eventos'},
+];
+/* fichas: só o que dá pra ver na foto ou já está contado nos textos dela */
+export const FICHAS = [
+  ['azul-royal', 'casamento', 'Azul royal com vime', 'Mesa de madeira, mesinhas de vime, malas antigas, folhagem e lâmpadas penduradas.', 'O azul aparece só na flor e em pouca coisa. Por isso ele manda na mesa sem pesar.'],
+  ['gemeas', '15-anos', 'Quinze anos de gêmeas', 'Mesas espelhadas, cortina de luzinhas, flores coral e o 15 aceso.', 'Duas irmãs com gostos diferentes. O bolo no meio junta os dois lados.'],
+  ['arca', 'infantil', 'Arca de Noé', 'Mesa em forma de barco, painel redondo, arco-íris e arco de balões, bichos de pelúcia.', 'O barco é uma mesa ripada vestida de outro jeito. O tema entrou na peça, não só no papel.'],
+  ['lavanda-mesa', 'casamento', 'Fileira de lavanda', 'Mesa espelhada, flor de ponta a ponta, cestos de vime e samambaias.', 'Uma fileira de flor no lugar de vários vasos. A mesa parece maior e mais calma.'],
+  ['empresa-lounge', 'empresas', 'Lounge de empresa', 'Bancos de madeira, almofadas vermelhas, mesinhas e folhagem.', 'Lugar pra sentar e conversar longe do palco. A cor da empresa fica na almofada.'],
+  ['setenta', 'adulto', 'Setenta anos em rosa', 'Parede em tecido rosa, folhagem e lâmpadas penduradas, mesa de madeira com doces.', 'O arranjo pendurado enche a parede sem ocupar o chão.'],
+];
+export const CADERNO = [
+  ['janeiro de 2020', 'cerejeira', 'O começo', 'Abri a Decor Dreams em janeiro. Semanas depois a pandemia fechou tudo, e eu achei que os meus projetos não iam dar certo.'],
+  ['na pandemia', 'arca-mesa', 'As festas em casa', 'Família pequena, mesa na sala. Aprendi a fazer caber em qualquer lugar.'],
+  ['2026', 'franciana-aula', 'O dia em que eu ensinei', 'Meu primeiro Workshop de Balões Orgânicos, em julho. Aprendi do zero e quis encurtar o caminho das outras.'],
+  ['2027', 'azul-royal', 'Sete anos', 'Da mesa na sala de casa até a festa no salão. O desenho no papel continua vindo primeiro.'],
+];
+export const GUIA = [
+  ['festas/', 'Festas', 'Pra ver o que pode ir na sua e o que me contar pra começar.'],
+  ['galeria/', 'Galeria', 'Pra ver foto real do que eu já montei, separada por tipo.'],
+  ['montar/', 'Projeto em 3D', 'Pra entender como você vê a sua festa pronta antes do dia.'],
+  ['blog/', 'Do meu caderno', 'Pra tirar dúvida de cor, flor, prazo e salão com calma.'],
+  ['franciana/', 'Sobre mim', 'Pra saber quem vai cuidar da sua festa.'],
+  ['orcamento/', 'Pedir orçamento', 'Pra me contar a sua. São seis perguntas, e a conversa segue no WhatsApp.'],
+];
+
+/* o caderno é organizado pela dúvida de quem lê. Cada dúvida tem um próximo passo e uma pergunta pronta. */
+export const DUVIDA = [
+  {id: 'comecar', q: 'Por onde eu começo?', s: ['por-onde-comecar', '7-coisas-antes-do-orcamento', 'por-que-o-valor-muda'], passo: 'Agora escreve num papel a data, o lugar e quantas pessoas. Com isso eu já consigo começar o desenho.', msg: 'Oi, Franciana! Li o seu caderno e quero começar a planejar. Tenho a data, o lugar e mais ou menos quantas pessoas. O que mais você precisa saber?'},
+  {id: 'cor', q: 'Que flor e que cor?', s: ['paleta-terracota', 'verde-com-lavanda', 'azul-serenity', 'rosa-e-branco', 'rosa-pink-no-casamento', 'aqua-splash-2027', 'arco-floral-com-flor-natural', 'salgueiro-chorao', 'mini-cerejeira', 'nao-jogue-fora-as-flores'], passo: 'Escolhe uma foto que você gosta e me fala só uma coisa: é a cor, a flor ou o jeito da mesa que te pegou?', msg: 'Oi, Franciana! Li o seu caderno e estou em dúvida de cor e flor. Tenho uma foto de referência, posso te mandar?'},
+  {id: 'lugar', q: 'E o meu lugar?', s: ['casamento-a-beira-mar', 'luz-da-tarde', 'casamento-no-lago-verde-oliva', 'mini-wedding-trinta-convidados', 'mini-wedding-rustico'], passo: 'Tira uma foto do lugar vazio, de frente pra parede onde vai a mesa, o mais de longe que der.', msg: 'Oi, Franciana! Li o seu caderno e já tenho o lugar da festa. Posso te mandar uma foto dele vazio pra você me falar o que cabe?'},
+  {id: 'errado', q: 'O que costuma dar errado?', s: ['casamento-ao-ar-livre-e-a-chuva', 'arranjo-suspenso-mesa-do-bolo', 'sacolinha-surpresa'], passo: 'Pergunta no seu espaço o que pode pendurar, a que horas dá pra entrar e pra onde a festa vai se chover.', msg: 'Oi, Franciana! Li o seu caderno e quero evitar problema na minha festa. O que eu preciso perguntar pro espaço antes de fechar?'},
+  {id: 'tema', q: 'Como o tema vira festa?', s: ['mesa-em-forma-de-arca', 'arca-de-noe', 'quinze-anos-de-gemeas', '15-anos-do-jeito-dela', 'a-bela-e-a-fera', 'evento-de-empresa'], passo: 'Me fala o tema e uma história por trás dele. É dela que sai a peça que ninguém mais tem.', msg: 'Oi, Franciana! Li o seu caderno e já tenho um tema. Quero te contar por que eu escolhi. Você tem um tempinho?'},
+  {id: 'bastidor', q: 'Como é por trás da festa?', s: ['a-parte-que-ninguem-ve', 'a-garagem-do-meu-pai', 'ficar-ate-a-crianca-chegar', 'workshop-de-baloes'], passo: 'Agora você já sabe quem vai estar lá no dia. Se quiser, me conta a sua.', msg: 'Oi, Franciana! Li o seu caderno e gostei do seu jeito de trabalhar. Quero te contar da minha festa.'},
+];
+export const PORQUE3 = [
+  ['Você vê antes', 'A mesa, a flor e o painel no lugar deles, antes de qualquer coisa sair do galpão.'],
+  ['Você aprova com calma', 'Abre no celular, mostra pra família e me responde quando tiver certeza.'],
+  ['Sem surpresa no dia', 'O que vai na festa é o que você viu e aprovou. Se alguma coisa mudar, eu te aviso antes.'],
+  ['Dá pra sentir o espaço', 'A festa entra na foto do seu próprio salão, no tamanho certo, com uma pessoa do lado pra comparar.'],
+  ['Você sabe no que está investindo', 'Você decide olhando pra sua festa, não pra uma lista.'],
+];
