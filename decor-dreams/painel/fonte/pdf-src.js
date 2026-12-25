@@ -3,7 +3,7 @@ import {jsPDF} from 'jspdf';
 const W = 210, H = 297, M = 20, b64 = async u => { const b = new Uint8Array(await (await fetch(u)).arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(s); };
 const img = src => new Promise(r => { if (!src) return r(null); const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
 const P1 = 'M0 2000V400A400 400 0 0 1 800 400V2000Z', P2 = 'M900 0A1500 1500 0 0 1 2400 1500V2000H1800V1500A900 900 0 0 0 900 600Z';
-const DEC = {f: '#BDA186', a: '#CAA869', b: '#5A4334', papel: '#F7F0E7', s: '#E7D8BD'}, KID = {f: '#F8BAC8', a: '#FDDD69', b: '#8FD6EA', papel: '#FFF6E4', s: '#B9E7F3'};
+const DEC = {f: '#BDA186', a: '#CAA869', b: '#5A4334', papel: '#F7F0E7', s: '#E7D8BD', arco: '#E7D8BD', bola: '#CAA869'}, KID = {f: '#F8BAC8', a: '#FDDD69', b: '#8FD6EA', papel: '#FFF6E4', s: '#B9E7F3', arco: '#FDDD69', bola: '#8FD6EA'};
 let fontes;
 export async function gera(o) {
   /* o: {kids, titulo, cliente, resumo:[[nome, valor]], ideia, cores:[hex], foto3d, refs:[src], grupos:[[nome, [linhas]]], servicos:[], valor, condicoes, sinal, validade, fora, zap} */
@@ -17,7 +17,7 @@ export async function gera(o) {
   const [i3, ...refs] = await Promise.all([img(o.foto3d), ...(o.refs || []).slice(0, 4).map(img)]), R = refs.filter(Boolean), capa = i3 || R[0], logo = await img(`l/${o.kids ? 'kids' : 'decor'}.png`), claro = await img(`l/${o.kids ? 'kids' : 'decor-claro'}.png`);
   const marca = (l, x, y, w) => l && d.addImage(l, 'PNG', x, y, w, w * l.height / l.width);
   /* capa */
-  d.addImage(arte(W, H, x => { x.fillStyle = C.f; x.fillRect(0, 0, W, H); const s = 170 / 2400; x.save(); x.translate(M, 52); x.scale(s, s); const p1 = new Path2D(P1), p2 = new Path2D(P2); x.fillStyle = C.papel; x.fill(p1); x.save(); x.clip(p1); if (capa) cobre(x, capa, 0, 0, 800, 2000, .55); else mosaico(x, 0, 0, 800, 2000, 2, cs); x.restore(); x.fillStyle = C.a; x.fill(p2); x.fillStyle = C.b; x.beginPath(); x.arc(1300, 1600, 400, 0, 7); x.fill(); x.restore(); const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(.2, '#fff0'); g.addColorStop(.42, '#ffffff38'); g.addColorStop(.6, '#fff0'); x.fillStyle = g; x.fillRect(0, 0, W, H); }, 7), 'JPEG', 0, 0, W, H);
+  d.addImage(arte(W, H, x => { x.fillStyle = C.f; x.fillRect(0, 0, W, H); const s = 170 / 2400; x.save(); x.translate(M, 52); x.scale(s, s); const p1 = new Path2D(P1), p2 = new Path2D(P2); x.fillStyle = C.papel; x.fill(p1); x.save(); x.clip(p1); if (capa) cobre(x, capa, 0, 0, 800, 2000, .55); else mosaico(x, 0, 0, 800, 2000, 2, cs); x.restore(); x.fillStyle = C.arco; x.fill(p2); x.fillStyle = C.bola; x.beginPath(); x.arc(1300, 1600, 400, 0, 7); x.fill(); x.restore(); const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(.2, '#fff0'); g.addColorStop(.42, '#ffffff38'); g.addColorStop(.6, '#fff0'); x.fillStyle = g; x.fillRect(0, 0, W, H); }, 7), 'JPEG', 0, 0, W, H);
   marca(claro, M, 20, 52); const esc = o.kids ? caf : [255, 253, 249]; let y = tx(o.titulo, M, 222, 44, {l: 1.05, c: esc}); y = tx(`pra ${o.cliente}`, M, y + 15, 26, {c: esc}); if (o.quando) tx(o.quando, M, y + 11, 15, {c: esc});
   const pag = t => { d.addPage(); d.setFillColor(C.papel); d.rect(0, 0, W, H, 'F'); marca(logo, W - M - 38, H - 20, 38); return tx(t, M, 38, 36, {l: 1.06}); };
   const linha = y => { d.setDrawColor(90, 67, 52); d.setLineWidth(.2); d.setGState(new d.GState({'stroke-opacity': .25})); d.line(M, y, W - M, y); d.setGState(new d.GState({'stroke-opacity': 1})); };
