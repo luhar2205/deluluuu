@@ -255,3 +255,20 @@ export const PORQUE3 = [
   ['Dá pra sentir o espaço', 'A festa entra na foto do seu próprio salão, no tamanho certo, com uma pessoa do lado pra comparar.'],
   ['Você sabe no que está investindo', 'Você decide olhando pra sua festa, não pra uma lista.'],
 ];
+
+/* feedbacks autorizados, texto igual ao que a cliente escreveu. "foto" e "post" só quando o material do Instagram confirma que é a mesma festa.
+   O de 15 anos vai sem @: o perfil parece ser da própria debutante, que é menor. */
+export const FEED = [
+  {w: '@fernandaconstanttino', t: 'casamento', n: 'casamento', q: 'Você arrasou em cada detalhe, fiquei encantada. Foi um dia mágico e você fez parte de tudo isso... Obrigada por todo o cuidado, por sua dedicação e por transformar meu sonho em realidade.', casa: 1},
+  {w: '@luccy_silvestre', t: 'infantil', n: 'festa de 1 ano', q: 'Pensa numa decoração perfeita que ficou do jeito que eu pedi! Só tenho que agradecer a fran! Pelo excelente trabalho!', casa: 1},
+  {w: '@gaby.de.paula.28', t: 'casamento', n: 'casamento', q: 'Eu amei, trabalho impecável, superou minhas expectativas', foto: 'coracao', casa: 1},
+  {w: '@j.u.h_gabrielly', t: 'casamento', n: 'casamento', q: 'O que falar dessa decoração impecável! gratidão por terem feito tudo com tanto amor, por cuidarem de cada detalhe! Ficou tudo perfeito!!', casa: 1},
+  {w: '@renataalves.gourmet', t: 'infantil', n: 'festa de 5 anos', q: 'Vc todos os anos arrasa com seu lindo trabalho, orgulho de ser sua cliente', post: 'ficar-ate-a-crianca-chegar', casa: 1},
+  {w: '@andrielysandrade', t: 'casamento', n: 'casamento', q: 'Tudo impecável... A decoração estava perfeita', foto: 'marsala', casa: 1},
+  {w: '', t: '15-anos', n: 'festa de 15 anos', q: 'Perfeição! Amamos cada detalhe', foto: 'cinderela'},
+  {w: '@laisa_r_silva', t: 'casamento', n: 'casamento', q: 'Essa decoração perfeita, arrasaram demais'},
+  {w: '@neves_mari_', t: 'casamento', n: 'casamento', q: 'Que perfeição, obrigada por cada detalhe'},
+  {w: '@karolbatista_', t: 'infantil', n: 'festa de 1 ano', q: 'Passando pra agradecer, ficou perfeito do jeito que eu te pedi, muitoo obrigada, até a próxima se Deus quiser'},
+  {w: '@marciia_rosa', t: '', n: 'cliente', q: 'Foi um prazer ter vc como decoradora, amamos... ficou TD muito lindooooooo do jeitinho que sonhei, gratidão'},
+  {w: '@personalthamyres', t: '', n: 'cliente', q: 'Tudo muito lindo, trabalho impecável, confiei em você e você me entregou tudo perfeito'},
+];

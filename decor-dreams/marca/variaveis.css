@@ -1,0 +1,13 @@
+/* Decor Dreams: cores e letra. Copiar pro que for feito de novo. */
+:root{
+  /* Decor Dreams */
+  --marfim:#F7F0E7;   /* fundo principal */
+  --papel:#FFFDF9;    /* cartões e respiro */
+  --areia:#E7D8BD;    /* faixas e destaque calmo */
+  --linho:#BDA186;    /* forma e detalhe, nunca texto pequeno */
+  --champanhe:#CAA869;/* luz e detalhe, texto só café por cima */
+  --cafe:#5A4334;     /* texto e botão */
+  /* Decor Dreams Kids: só em festa de criança */
+  --kids-rosa:#F8BAC8; --kids-amarelo:#FDDD69; --kids-azul:#8FD6EA;
+  --letra:"Decor Dreams Redonda",system-ui,sans-serif;
+}
